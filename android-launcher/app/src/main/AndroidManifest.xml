@@ -50,6 +50,18 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <!--
+          Raggiungibile solo con 5 tap nell'angolo + PIN: non è un launcher e non
+          compare nel task switcher dell'anziano.
+        -->
+        <activity
+            android:name=".ui.CaregiverActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/caregiver_title"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

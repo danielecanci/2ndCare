@@ -17,12 +17,16 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 
 ### Added
 
-- Rubrica contatti con foto e chiamata a un tocco. *(in corso)*
-- Pulsante SOS con conto alla rovescia. *(in corso)*
+- Rubrica contatti: griglia a 2 colonne (max 6), foto ridotte a 512 px con fallback
+  sull'iniziale, nome a 24 sp, TalkBack "Chiama &lt;nome&gt;", chiamata con `ACTION_DIAL`
+  senza permessi.
+- Schermata caregiver protetta da PIN (PBKDF2-HMAC-SHA1, salt casuale, blocco dopo 5
+  tentativi), raggiungibile con 5 tap nell'angolo; aggiunta e rimozione contatti con foto.
 - Modello `Contact` e `ContactRepository`: rubrica persistita in `filesDir/contacts/contacts.json`,
   con scritture atomiche, versione dello schema e rifiuto esplicito dei file corrotti.
-- Test unitari JVM su codec e repository (round trip, file corrotto, concorrenza, riavvio).
+- Test unitari JVM su modello, codec, repository, PIN, campionamento foto e 5 tap (38 test).
 - `ADR-002`: preferenze con `SharedPreferences` dietro wrapper, DataStore escluso.
+- Pulsante SOS con conto alla rovescia. *(in corso)*
 
 ## [0.1.0] - 2026-12-02
 

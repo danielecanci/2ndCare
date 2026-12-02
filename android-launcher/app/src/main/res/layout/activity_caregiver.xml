@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:padding="@dimen/space_l">
+
+    <!-- Ingresso col PIN -->
+    <LinearLayout
+        android:id="@+id/pin_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/pin_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/caregiver_enter_pin"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/pin_input"
+            style="@style/Widget.SecondCare.Input"
+            android:layout_marginTop="@dimen/space_l"
+            android:hint="@string/caregiver_pin_hint"
+            android:inputType="numberPassword"
+            android:maxLength="8" />
+
+        <EditText
+            android:id="@+id/pin_confirm_input"
+            style="@style/Widget.SecondCare.Input"
+            android:layout_marginTop="@dimen/space_m"
+            android:hint="@string/caregiver_confirm_pin"
+            android:inputType="numberPassword"
+            android:maxLength="8"
+            android:visibility="gone" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/pin_submit"
+            style="@style/Widget.SecondCare.ActionButton"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/caregiver_confirm" />
+
+        <TextView
+            android:id="@+id/pin_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:gravity="center"
+            android:textColor="@color/error"
+            android:textSize="@dimen/text_label"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Gestione contatti -->
+    <LinearLayout
+        android:id="@+id/manage_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/caregiver_title"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="@dimen/space_m"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/contact_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/limit_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_label"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/add_form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/caregiver_add_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/name_input"
+                        style="@style/Widget.SecondCare.Input"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:hint="@string/caregiver_name_hint"
+                        android:inputType="textPersonName"
+                        android:maxLength="60" />
+
+                    <EditText
+                        android:id="@+id/phone_input"
+                        style="@style/Widget.SecondCare.Input"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:hint="@string/caregiver_phone_hint"
+                        android:inputType="phone"
+                        android:maxLength="32" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/choose_photo"
+                        style="@style/Widget.SecondCare.SmallButton"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:text="@string/caregiver_choose_photo" />
+
+                    <ImageView
+                        android:id="@+id/photo_preview"
+                        android:layout_width="@dimen/thumbnail"
+                        android:layout_height="@dimen/thumbnail"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:contentDescription="@string/caregiver_photo_preview"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/save_contact"
+                        style="@style/Widget.SecondCare.SmallButton"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:text="@string/caregiver_save" />
+
+                    <TextView
+                        android:id="@+id/form_error"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:textColor="@color/error"
+                        android:textSize="@dimen/text_label"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/back_button"
+        style="@style/Widget.SecondCare.SmallButton"
+        android:layout_marginTop="@dimen/space_m"
+        android:text="@string/caregiver_back" />
+
+</LinearLayout>

@@ -4,6 +4,8 @@ import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import org.secondcare.launcher.data.AppPreferences
+import org.secondcare.launcher.data.ContactPhotoStore
 import org.secondcare.launcher.data.ContactRepository
 import java.io.File
 
@@ -39,9 +41,19 @@ object Graph {
         ContactRepository(File(context.filesDir, CONTACTS_DIRECTORY))
     }
 
+    /** Foto dei contatti: file separati, così la rubrica resta piccola e leggibile. */
+    val contactPhotoStore: ContactPhotoStore by lazy {
+        ContactPhotoStore(File(context.filesDir, PHOTOS_DIRECTORY))
+    }
+
+    val preferences: AppPreferences by lazy {
+        AppPreferences(context)
+    }
+
     fun init(context: Context) {
         appContext = context.applicationContext
     }
 
     private const val CONTACTS_DIRECTORY = "contacts"
+    private const val PHOTOS_DIRECTORY = "contact_photos"
 }

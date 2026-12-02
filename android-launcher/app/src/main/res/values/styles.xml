@@ -26,4 +26,28 @@
         <item name="android:stateListAnimator">@null</item>
     </style>
 
+    <!--
+      Variante compatta per la schermata caregiver: 88 dp bastano per un adulto che
+      conosce il compito, senza occupare mezza schermata come i pulsanti dell'anziano.
+    -->
+    <style name="Widget.SecondCare.SmallButton" parent="Widget.SecondCare.ActionButton">
+        <item name="android:minHeight">@dimen/touch_target_small</item>
+        <item name="android:paddingTop">@dimen/space_s</item>
+        <item name="android:paddingBottom">@dimen/space_s</item>
+        <item name="android:textSize">@dimen/text_label</item>
+    </style>
+
+    <!-- Campo di testo: bordo visibile, altezza da touch target, testo mai sotto 24 sp. -->
+    <style name="Widget.SecondCare.Input" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/touch_target_small</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:padding">@dimen/space_m</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
 </resources>

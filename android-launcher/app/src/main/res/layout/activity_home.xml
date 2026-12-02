@@ -1,38 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="@dimen/screen_padding">
+    android:background="@color/background">
 
-    <TextView
-        android:id="@+id/greeting"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/space_xl"
-        android:text="@string/home_greeting"
-        android:textColor="@color/text_primary"
-        android:textSize="@dimen/text_title"
-        android:textStyle="bold" />
+    <!--
+      Griglia costruita a runtime in righe da due: con al massimo 6 contatti una
+      RecyclerView sarebbe una dipendenza in più senza benefici (AGENTS.md §5.2).
+      Lo scroll esiste per il font di sistema al 200%: le celle crescono e devono
+      restare leggibili senza troncare i nomi.
+    -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="@dimen/space_m">
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/action_call"
-        style="@style/Widget.SecondCare.ActionButton"
-        android:layout_marginTop="@dimen/space_m"
-        android:text="@string/action_call" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/action_reminders"
-        style="@style/Widget.SecondCare.ActionButton"
-        android:layout_marginTop="@dimen/space_m"
-        android:text="@string/action_reminders" />
+            <LinearLayout
+                android:id="@+id/contact_grid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/action_help"
-        style="@style/Widget.SecondCare.ActionButton"
-        android:layout_marginTop="@dimen/space_m"
-        android:text="@string/action_help" />
+            <TextView
+                android:id="@+id/empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/space_l"
+                android:text="@string/home_empty"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_body" />
+        </LinearLayout>
+    </ScrollView>
 
-</LinearLayout>
+    <!--
+      Uscita caregiver: 5 tap, invisibile e non annunciata da TalkBack.
+      Non deve mai essere l'unico modo di uscire: il caregiver conosce anche il PIN.
+    -->
+    <View
+        android:id="@+id/corner_escape"
+        android:layout_width="@dimen/corner_escape"
+        android:layout_height="@dimen/corner_escape"
+        android:layout_gravity="bottom|end"
+        android:background="@android:color/transparent"
+        android:clickable="true"
+        android:focusable="false"
+        android:importantForAccessibility="no" />
+
+</FrameLayout>

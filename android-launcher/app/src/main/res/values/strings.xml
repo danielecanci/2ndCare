@@ -2,11 +2,43 @@
 <resources>
     <string name="app_name">2ndCare</string>
 
-    <string name="home_greeting">Buongiorno</string>
+    <!-- Home dell\'anziano -->
+    <string name="home_empty">Nessun contatto. Chiedi a un familiare di aggiungerne uno.</string>
+    <string name="contact_call_description">Chiama %1$s</string>
+    <string name="contact_call_failed">Non riesco a chiamare. Riprova.</string>
+    <string name="contacts_read_failed">Non riesco a leggere la rubrica. Riprova.</string>
 
-    <string name="action_call">Chiama un familiare</string>
-    <string name="action_reminders">I miei promemoria</string>
-    <string name="action_help">Ho bisogno di aiuto</string>
+    <!-- Schermata caregiver: PIN -->
+    <string name="caregiver_enter_pin">Inserisci il PIN del familiare</string>
+    <string name="caregiver_create_pin">Crea un PIN da 4 a 8 cifre</string>
+    <string name="caregiver_confirm_pin">Ripeti il PIN</string>
+    <string name="caregiver_pin_hint">PIN</string>
+    <string name="caregiver_confirm">Conferma</string>
+    <string name="caregiver_verifying">Verifica in corso…</string>
+    <string name="caregiver_pin_invalid">Il PIN deve avere da 4 a 8 cifre.</string>
+    <string name="caregiver_pin_mismatch">I due PIN non coincidono.</string>
+    <string name="caregiver_pin_wrong">PIN sbagliato. Riprova.</string>
+    <string name="caregiver_pin_locked">Troppi tentativi. Attendi 30 secondi.</string>
 
-    <string name="action_unavailable">Funzione in arrivo</string>
+    <!-- Schermata caregiver: gestione contatti -->
+    <string name="caregiver_title">Gestione contatti</string>
+    <string name="caregiver_add_title">Aggiungi un contatto</string>
+    <string name="caregiver_name_hint">Nome</string>
+    <string name="caregiver_phone_hint">Numero di telefono</string>
+    <string name="caregiver_choose_photo">Scegli foto</string>
+    <string name="caregiver_photo_chosen">Foto scelta</string>
+    <string name="caregiver_photo_preview">Anteprima della foto scelta</string>
+    <string name="caregiver_no_picker">Nessuna app per scegliere le foto. Puoi salvare senza foto.</string>
+    <string name="caregiver_save">Salva contatto</string>
+    <string name="caregiver_saved">Contatto salvato</string>
+    <string name="caregiver_required_fields">Inserisci nome e numero di telefono.</string>
+    <string name="caregiver_save_failed">Non riesco a salvare. Riprova.</string>
+    <string name="caregiver_max_contacts">Hai già %1$d contatti. Rimuovine uno per aggiungerne un altro.</string>
+    <string name="caregiver_remove">Rimuovi</string>
+    <string name="caregiver_remove_title">Rimuovere il contatto?</string>
+    <string name="caregiver_remove_question">Rimuovere %1$s dalla rubrica?</string>
+    <string name="caregiver_remove_description">Rimuovi %1$s</string>
+    <string name="caregiver_removed">Contatto rimosso</string>
+    <string name="caregiver_cancel">Annulla</string>
+    <string name="caregiver_back">Torna alla home</string>
 </resources>

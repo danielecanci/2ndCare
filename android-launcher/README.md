@@ -51,14 +51,19 @@ La procedura completa (debugging, launcher predefinito, modalità chiosco) è in
 ```
 app/src/main/java/org/secondcare/launcher/
 ├── SecondCareApp.kt   # Application: inizializza Graph
-├── core/              # Graph (DI manuale), utility
-└── ui/                # HomeActivity
+├── core/              # Graph (DI manuale), Result, Limits, TapCounter
+├── domain/            # Contact (modello puro)
+├── data/              # repository JSON, foto, PIN, preferenze
+└── ui/                # HomeActivity, CaregiverActivity, PhotoCache
 ```
 
-Le cartelle `domain/`, `data/`, `service/` e `kiosk/` previste da `AGENTS.md` §7
-verranno create quando ci sarà codice da metterci: non aggiungere package vuoti.
+I package `service/` e `kiosk/` previsti da `AGENTS.md` §7 verranno creati quando ci sarà
+codice da metterci: non aggiungere package vuoti.
 
 ## Stato
 
-Scheletro compilabile: una `HomeActivity` con tre azioni segnaposto, tema ad alto
-contrasto, icone launcher PNG (obbligatorie sotto API 26). Nessuna funzionalità reale.
+Fase 1 in corso. La home mostra una griglia di contatti (massimo 6) con foto o iniziale,
+e chiama con un tocco tramite `ACTION_DIAL`. La schermata del caregiver si apre con 5 tap
+nell'angolo in basso a destra e un PIN, e permette di aggiungere o rimuovere contatti con
+foto. Promemoria, SOS e kiosk non esistono ancora. La verifica sul Fire 7 della griglia e
+del PIN è in corso: fino ad allora non considerare queste funzioni "verificate su hardware".

@@ -10,4 +10,13 @@
 
     <color name="background">#FFFFFF</color>
     <color name="text_primary">#111111</color>
+
+    <!-- Stato premuto della tessera: stessa tinta del brand, molto chiara. -->
+    <color name="tile_pressed">#D6E4F7</color>
+
+    <!-- Errore: #B00020 su bianco = 7,3:1, leggibile anche daltonici (è un testo, non un colore). -->
+    <color name="error">#B00020</color>
+
+    <!-- Hint dei campi: #595959 su bianco = 7,0:1. -->
+    <color name="text_hint">#595959</color>
 </resources>
