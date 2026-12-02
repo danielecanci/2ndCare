@@ -1,0 +1,56 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548.1 116" width="548.1" height="116" id="maa77fb__root" data-diagram-type="ascii">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#maa77fb__root{--m-text:#1f1f1f;--m-line:#545454;--m-note-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#maa77fb__root.dark{--m-text:#e3e3e3;--m-line:#bfbfbf;--m-note-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#maa77fb__root .arrow-line,#maa77fb__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#maa77fb__root .annotation-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}</style>
+  <style data-mercat-style="diagram">#maa77fb__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
+  <g class="mercat mercat-ascii">
+    <defs>
+      <marker id="maa77fb__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-edge" id="maa77fb__edge__pt__a1__0" data-role="connector">
+      <line x1="19.25" y1="47" x2="36.25" y2="47" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="maa77fb__edge__a2__pt__0" data-role="connector">
+      <line x1="236" y1="47" x2="211.85" y2="47" class="m-path arrow-line" marker-end="url(#maa77fb__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="maa77fb__edge__pt__a3__0" data-role="connector">
+      <line x1="19.25" y1="69" x2="36.25" y2="69" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="maa77fb__edge__a4__pt__0" data-role="connector">
+      <line x1="236" y1="69" x2="211.85" y2="69" class="m-path arrow-line" marker-end="url(#maa77fb__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="maa77fb__edge__pt__a5__0" data-role="connector">
+      <line x1="19.25" y1="91" x2="36.25" y2="91" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="maa77fb__edge__a6__pt__0" data-role="connector">
+      <line x1="236" y1="91" x2="211.85" y2="91" class="m-path arrow-line" marker-end="url(#maa77fb__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="maa77fb__edge__pt__pt__0" data-role="connector">
+      <line x1="19.25" y1="47" x2="19.25" y2="91" class="m-path bus-line"/>
+    </g>
+    <g class="m-node m-note" id="maa77fb__note__a0" data-role="annotation">
+      <text x="15" y="25" class="m-label t-label annotation-text" text-anchor="start">ri-vicino/</text>
+    </g>
+    <g class="m-node m-note" id="maa77fb__note__a1" data-role="annotation">
+      <text x="49" y="47" class="m-label t-label annotation-text" text-anchor="start">AGENTS.md</text>
+    </g>
+    <g class="m-node m-note" id="maa77fb__note__a2" data-role="annotation">
+      <text x="244.5" y="47" class="m-label t-label annotation-text" text-anchor="start">File di istruzioni letto da OpenCode</text>
+    </g>
+    <g class="m-node m-note" id="maa77fb__note__a3" data-role="annotation">
+      <text x="49" y="69" class="m-label t-label annotation-text" text-anchor="start">android-launcher/</text>
+    </g>
+    <g class="m-node m-note" id="maa77fb__note__a4" data-role="annotation">
+      <text x="244.5" y="69" class="m-label t-label annotation-text" text-anchor="start">App Kotlin per il vecchio dispositivo</text>
+    </g>
+    <g class="m-node m-note" id="maa77fb__note__a5" data-role="annotation">
+      <text x="49" y="91" class="m-label t-label annotation-text" text-anchor="start">caregiver-web/</text>
+    </g>
+    <g class="m-node m-note" id="maa77fb__note__a6" data-role="annotation">
+      <text x="244.5" y="91" class="m-label t-label annotation-text" text-anchor="start">Pannello web per i familiari (fase 2)</text>
+    </g>
+  </g>
+</svg>
