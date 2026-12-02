@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:padding="@dimen/space_l">
 
-    <!-- Ingresso col PIN ------------------------------------------------------ -->
+    <!-- Ingresso col PIN -->
     <LinearLayout
         android:id="@+id/pin_container"
         android:layout_width="match_parent"
@@ -59,7 +59,7 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!-- Gestione contatti ------------------------------------------------------ -->
+    <!-- Gestione contatti -->
     <LinearLayout
         android:id="@+id/manage_container"
         android:layout_width="match_parent"
