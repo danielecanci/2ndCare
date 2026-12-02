@@ -2,11 +2,43 @@
 <resources>
     <string name="app_name">2ndCare</string>
 
-    <string name="home_greeting">Good morning</string>
+    <!-- Elderly home -->
+    <string name="home_empty">No contacts yet. Ask a family member to add one.</string>
+    <string name="contact_call_description">Call %1$s</string>
+    <string name="contact_call_failed">I can\'t make the call. Try again.</string>
+    <string name="contacts_read_failed">I can\'t read the contact list. Try again.</string>
 
-    <string name="action_call">Call a family member</string>
-    <string name="action_reminders">My reminders</string>
-    <string name="action_help">I need help</string>
+    <!-- Caregiver screen: PIN -->
+    <string name="caregiver_enter_pin">Enter the family PIN</string>
+    <string name="caregiver_create_pin">Create a PIN of 4 to 8 digits</string>
+    <string name="caregiver_confirm_pin">Repeat the PIN</string>
+    <string name="caregiver_pin_hint">PIN</string>
+    <string name="caregiver_confirm">Confirm</string>
+    <string name="caregiver_verifying">Checking…</string>
+    <string name="caregiver_pin_invalid">The PIN must have 4 to 8 digits.</string>
+    <string name="caregiver_pin_mismatch">The two PINs do not match.</string>
+    <string name="caregiver_pin_wrong">Wrong PIN. Try again.</string>
+    <string name="caregiver_pin_locked">Too many attempts. Wait 30 seconds.</string>
 
-    <string name="action_unavailable">Coming soon</string>
+    <!-- Caregiver screen: contacts -->
+    <string name="caregiver_title">Manage contacts</string>
+    <string name="caregiver_add_title">Add a contact</string>
+    <string name="caregiver_name_hint">Name</string>
+    <string name="caregiver_phone_hint">Phone number</string>
+    <string name="caregiver_choose_photo">Choose photo</string>
+    <string name="caregiver_photo_chosen">Photo chosen</string>
+    <string name="caregiver_photo_preview">Preview of the chosen photo</string>
+    <string name="caregiver_no_picker">No app can pick photos. You can save without a photo.</string>
+    <string name="caregiver_save">Save contact</string>
+    <string name="caregiver_saved">Contact saved</string>
+    <string name="caregiver_required_fields">Enter a name and a phone number.</string>
+    <string name="caregiver_save_failed">I can\'t save. Try again.</string>
+    <string name="caregiver_max_contacts">You already have %1$d contacts. Remove one to add another.</string>
+    <string name="caregiver_remove">Remove</string>
+    <string name="caregiver_remove_title">Remove this contact?</string>
+    <string name="caregiver_remove_question">Remove %1$s from the contacts?</string>
+    <string name="caregiver_remove_description">Remove %1$s</string>
+    <string name="caregiver_removed">Contact removed</string>
+    <string name="caregiver_cancel">Cancel</string>
+    <string name="caregiver_back">Back to home</string>
 </resources>

@@ -1,0 +1,367 @@
+package org.secondcare.launcher.ui
+
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.secondcare.launcher.R
+import org.secondcare.launcher.core.Graph
+import org.secondcare.launcher.core.Limits
+import org.secondcare.launcher.core.Result
+import org.secondcare.launcher.data.PinHasher
+import org.secondcare.launcher.data.PhotoSampling
+import org.secondcare.launcher.databinding.ActivityCaregiverBinding
+import org.secondcare.launcher.databinding.ItemCaregiverContactBinding
+import org.secondcare.launcher.domain.Contact
+import java.io.IOException
+
+/**
+ * Schermata del familiare: aggiunge e rimuove contatti, protetta da PIN.
+ *
+ * È una Activity separata, non una vista della home: l'anziano non deve poterci finire
+ * con il tasto Indietro, e la home deve restare un unico livello di navigazione
+ * (AGENTS.md §8). L'unico ingresso è la sequenza di 5 tap in `HomeActivity`.
+ *
+ * Il PIN viene verificato su [Dispatchers.Default]: PBKDF2 è volutamente lento e sul main
+ * thread bloccherebbe l'interfaccia.
+ */
+class CaregiverActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityCaregiverBinding
+    private val photoCache by lazy { PhotoCache(Graph.contactPhotoStore) }
+    private val repository get() = Graph.contactRepository
+    private val preferences by lazy { Graph.preferences }
+
+    private var creatingPin = false
+    private var failedAttempts = 0
+    private var pendingPhotoUri: Uri? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        binding = ActivityCaregiverBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.backButton.setOnClickListener { finish() }
+        binding.pinSubmit.setOnClickListener { onPinSubmit() }
+        binding.choosePhoto.setOnClickListener { choosePhoto() }
+        binding.saveContact.setOnClickListener { saveContact() }
+
+        if (preferences.pinCredential == null) {
+            showPinCreation()
+        } else {
+            showPinEntry()
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                repository.contacts.collect { contacts -> renderContacts(contacts) }
+            }
+        }
+    }
+
+    // --- PIN -----------------------------------------------------------------
+
+    private fun showPinCreation() {
+        creatingPin = true
+        binding.pinTitle.setText(R.string.caregiver_create_pin)
+        binding.pinConfirmInput.isVisible = true
+        binding.pinConfirmInput.text?.clear()
+        binding.pinInput.text?.clear()
+        binding.pinError.isVisible = false
+        binding.pinContainer.isVisible = true
+        binding.manageContainer.isVisible = false
+    }
+
+    private fun showPinEntry() {
+        creatingPin = false
+        binding.pinTitle.setText(R.string.caregiver_enter_pin)
+        binding.pinConfirmInput.isVisible = false
+        binding.pinInput.text?.clear()
+        binding.pinError.isVisible = false
+        binding.pinContainer.isVisible = true
+        binding.manageContainer.isVisible = false
+    }
+
+    private fun onPinSubmit() {
+        val now = System.currentTimeMillis()
+        if (now < preferences.pinLockedUntil) {
+            showPinError(R.string.caregiver_pin_locked)
+            return
+        }
+
+        val pin = binding.pinInput.text?.toString().orEmpty()
+        if (pin.length !in PinHasher.MIN_LENGTH..PinHasher.MAX_LENGTH) {
+            showPinError(R.string.caregiver_pin_invalid)
+            return
+        }
+
+        if (creatingPin) {
+            val confirmation = binding.pinConfirmInput.text?.toString().orEmpty()
+            if (pin != confirmation) {
+                showPinError(R.string.caregiver_pin_mismatch)
+                return
+            }
+            setPinBusy(true)
+            lifecycleScope.launch {
+                val credential = withContext(Dispatchers.Default) {
+                    PinHasher.create(pin.toCharArray())
+                }
+                preferences.pinCredential = credential
+                setPinBusy(false)
+                enterManagement()
+            }
+        } else {
+            verifyPin(pin)
+        }
+    }
+
+    private fun verifyPin(pin: String) {
+        val credential = preferences.pinCredential
+        if (credential == null) {
+            showPinCreation()
+            return
+        }
+
+        setPinBusy(true)
+        lifecycleScope.launch {
+            val valid = withContext(Dispatchers.Default) {
+                PinHasher.verify(pin.toCharArray(), credential)
+            }
+            setPinBusy(false)
+
+            if (valid) {
+                failedAttempts = 0
+                enterManagement()
+            } else {
+                onWrongPin()
+            }
+        }
+    }
+
+    private fun onWrongPin() {
+        failedAttempts++
+        binding.pinInput.text?.clear()
+
+        if (failedAttempts >= MAX_ATTEMPTS) {
+            failedAttempts = 0
+            preferences.pinLockedUntil = System.currentTimeMillis() + LOCK_MILLIS
+            showPinError(R.string.caregiver_pin_locked)
+        } else {
+            showPinError(R.string.caregiver_pin_wrong)
+        }
+    }
+
+    private fun enterManagement() {
+        binding.pinInput.text?.clear()
+        binding.pinConfirmInput.text?.clear()
+        binding.pinContainer.isVisible = false
+        binding.manageContainer.isVisible = true
+        lifecycleScope.launch { repository.refresh() }
+    }
+
+    private fun setPinBusy(busy: Boolean) {
+        binding.pinSubmit.isEnabled = !busy
+        binding.pinSubmit.setText(if (busy) R.string.caregiver_verifying else R.string.caregiver_confirm)
+    }
+
+    private fun showPinError(resId: Int) {
+        binding.pinError.setText(resId)
+        binding.pinError.isVisible = true
+    }
+
+    // --- Rubrica -------------------------------------------------------------
+
+    private fun renderContacts(contacts: List<Contact>) {
+        binding.contactList.removeAllViews()
+        contacts.forEach { contact ->
+            val row = ItemCaregiverContactBinding.inflate(layoutInflater, binding.contactList, false)
+            row.name.text = contact.name
+            row.phone.text = contact.phoneNumber
+            row.remove.contentDescription = getString(R.string.caregiver_remove_description, contact.name)
+            row.remove.setOnClickListener { confirmRemove(contact) }
+            row.initial.text = contact.initial
+
+            contact.photoPath?.let { photoPath ->
+                lifecycleScope.launch {
+                    val targetPx = (PHOTO_PREVIEW_DP * resources.displayMetrics.density).toInt()
+                    val bitmap = photoCache.get(photoPath, targetPx)
+                    if (bitmap != null) {
+                        row.photo.setImageBitmap(bitmap)
+                        row.photo.isVisible = true
+                        row.initial.isVisible = false
+                    }
+                }
+            }
+            binding.contactList.addView(row.root)
+        }
+
+        val full = contacts.size >= Limits.MAX_CONTACTS
+        binding.addForm.isVisible = !full
+        binding.limitMessage.isVisible = full
+    }
+
+    private fun confirmRemove(contact: Contact) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.caregiver_remove_title)
+            .setMessage(getString(R.string.caregiver_remove_question, contact.name))
+            .setNegativeButton(R.string.caregiver_cancel, null)
+            .setPositiveButton(R.string.caregiver_remove) { _, _ -> removeContact(contact) }
+            .show()
+    }
+
+    private fun removeContact(contact: Contact) {
+        lifecycleScope.launch {
+            val result = repository.remove(contact.id)
+            if (result is Result.Failure) {
+                showManageError(R.string.caregiver_save_failed)
+                return@launch
+            }
+            contact.photoPath?.let(Graph.contactPhotoStore::delete)
+            Toast.makeText(this@CaregiverActivity, R.string.caregiver_removed, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun saveContact() {
+        val name = binding.nameInput.text?.toString().orEmpty().trim()
+        val phone = binding.phoneInput.text?.toString().orEmpty().trim()
+        if (name.isEmpty() || phone.isEmpty()) {
+            showManageError(R.string.caregiver_required_fields)
+            return
+        }
+        if (repository.contacts.value.size >= Limits.MAX_CONTACTS) {
+            showManageError(R.string.caregiver_max_contacts, Limits.MAX_CONTACTS)
+            return
+        }
+
+        setSaveBusy(true)
+        lifecycleScope.launch {
+            val photoName = pendingPhotoUri?.let { uri -> storePhoto(uri) }
+
+            val added = repository.add(name = name, phoneNumber = phone, photoPath = photoName)
+            if (added is Result.Failure) {
+                // Nessun file orfano se il contatto non è stato salvato.
+                photoName?.let(Graph.contactPhotoStore::delete)
+                showManageError(R.string.caregiver_save_failed)
+            } else {
+                resetForm()
+                Toast.makeText(this@CaregiverActivity, R.string.caregiver_saved, Toast.LENGTH_SHORT).show()
+            }
+            setSaveBusy(false)
+        }
+    }
+
+    private suspend fun storePhoto(uri: Uri): String? {
+        val bytes = withContext(Dispatchers.IO) { readBytes(uri) } ?: return null
+        val stored = Graph.contactPhotoStore.save(bytes)
+        return stored.valueOrNull()
+    }
+
+    private fun readBytes(uri: Uri): ByteArray? = try {
+        contentResolver.openInputStream(uri)?.use { it.readBytes() }
+    } catch (e: IOException) {
+        // Il file scelto non è più leggibile: si salva il contatto senza foto.
+        null
+    } catch (e: SecurityException) {
+        null
+    }
+
+    private fun resetForm() {
+        pendingPhotoUri = null
+        binding.nameInput.text?.clear()
+        binding.phoneInput.text?.clear()
+        binding.photoPreview.isVisible = false
+        binding.photoPreview.setImageBitmap(null)
+        binding.choosePhoto.setText(R.string.caregiver_choose_photo)
+        binding.formError.isVisible = false
+    }
+
+    private fun setSaveBusy(busy: Boolean) {
+        binding.saveContact.isEnabled = !busy
+        binding.choosePhoto.isEnabled = !busy
+    }
+
+    private fun showManageError(resId: Int, vararg args: Any) {
+        binding.formError.text = getString(resId, *args)
+        binding.formError.isVisible = true
+    }
+
+    // --- Foto ----------------------------------------------------------------
+
+    @Suppress("DEPRECATION")
+    private fun choosePhoto() {
+        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            type = "image/*"
+            addCategory(Intent.CATEGORY_OPENABLE)
+        }
+        try {
+            startActivityForResult(intent, REQUEST_PHOTO)
+        } catch (e: ActivityNotFoundException) {
+            // Fire OS può non avere un'app per scegliere i file: il contatto si salva
+            // comunque, con l'iniziale al posto della foto.
+            showManageError(R.string.caregiver_no_picker)
+        }
+    }
+
+    @Deprecated("Il risultato è gestito da onActivityResult per non aggiungere dipendenze.")
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_PHOTO || resultCode != RESULT_OK) return
+
+        val uri = data?.data ?: return
+        pendingPhotoUri = uri
+        binding.choosePhoto.setText(R.string.caregiver_photo_chosen)
+        binding.formError.isVisible = false
+
+        lifecycleScope.launch {
+            val preview = loadPreview(uri)
+            if (preview != null) {
+                binding.photoPreview.setImageBitmap(preview)
+                binding.photoPreview.isVisible = true
+            }
+        }
+    }
+
+    private suspend fun loadPreview(uri: Uri): Bitmap? = withContext(Dispatchers.IO) {
+        try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@withContext null
+
+            val options = BitmapFactory.Options().apply {
+                inSampleSize = PhotoSampling.calculateInSampleSize(
+                    bounds.outWidth,
+                    bounds.outHeight,
+                    PREVIEW_TARGET_PX,
+                )
+                inPreferredConfig = Bitmap.Config.RGB_565
+            }
+            contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+        } catch (e: IOException) {
+            null
+        } catch (e: SecurityException) {
+            null
+        }
+    }
+
+    private companion object {
+        const val REQUEST_PHOTO = 1
+        const val MAX_ATTEMPTS = 5
+        const val LOCK_MILLIS = 30_000L
+        const val PHOTO_PREVIEW_DP = 64
+        const val PREVIEW_TARGET_PX = 240
+    }
+}

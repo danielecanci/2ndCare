@@ -1,0 +1,50 @@
+package org.secondcare.launcher.data
+
+import android.content.Context
+import android.content.SharedPreferences
+
+/**
+ * Unico punto di accesso alle preferenze (ADR-002): `SharedPreferences` dietro un wrapper,
+ * solo `apply()`, chiavi private.
+ *
+ * Le chiavi crescono con le funzioni: qui aggiungiamo solo ciò che serve davvero, il resto
+ * arriva con gli step che lo usano.
+ */
+class AppPreferences(context: Context) {
+
+    private val preferences: SharedPreferences =
+        context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE)
+
+    /** `null` finché il caregiver non ha creato un PIN. */
+    var pinCredential: PinCredential?
+        get() {
+            val salt = preferences.getString(KEY_PIN_SALT, null) ?: return null
+            val hash = preferences.getString(KEY_PIN_HASH, null) ?: return null
+            return PinCredential(saltHex = salt, hashHex = hash)
+        }
+        set(value) {
+            preferences.edit().apply {
+                if (value == null) {
+                    remove(KEY_PIN_SALT)
+                    remove(KEY_PIN_HASH)
+                } else {
+                    putString(KEY_PIN_SALT, value.saltHex)
+                    putString(KEY_PIN_HASH, value.hashHex)
+                }
+            }.apply()
+        }
+
+    /** Timestamp epoch ms fino al quale i tentativi PIN sono bloccati; `0` = libero. */
+    var pinLockedUntil: Long
+        get() = preferences.getLong(KEY_PIN_LOCKED_UNTIL, 0L)
+        set(value) {
+            preferences.edit().putLong(KEY_PIN_LOCKED_UNTIL, value).apply()
+        }
+
+    private companion object {
+        const val FILE_NAME = "secondcare_preferences"
+        const val KEY_PIN_SALT = "caregiver_pin_salt"
+        const val KEY_PIN_HASH = "caregiver_pin_hash"
+        const val KEY_PIN_LOCKED_UNTIL = "caregiver_pin_locked_until"
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sfondo della foto (o dell'iniziale): brand pieno, testo bianco a 8,6:1. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/brand" />
+    <corners android:radius="@dimen/corner_radius" />
+</shape>
