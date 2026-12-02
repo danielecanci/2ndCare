@@ -4,6 +4,8 @@ import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import org.secondcare.launcher.data.ContactRepository
+import java.io.File
 
 /**
  * Dependency injection manuale (AGENTS.md §7): niente Hilt, niente Dagger.
@@ -29,7 +31,17 @@ object Graph {
             "Graph non inizializzato: chiamare Graph.init() in Application.onCreate()"
         }
 
+    /**
+     * Rubrica condivisa da tutte le schermate. `lazy` e non `val` diretto perché
+     * `context` è disponibile solo dopo [init].
+     */
+    val contactRepository: ContactRepository by lazy {
+        ContactRepository(File(context.filesDir, CONTACTS_DIRECTORY))
+    }
+
     fun init(context: Context) {
         appContext = context.applicationContext
     }
+
+    private const val CONTACTS_DIRECTORY = "contacts"
 }
