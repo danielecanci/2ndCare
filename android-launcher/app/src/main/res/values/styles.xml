@@ -38,7 +38,7 @@
     </style>
 
     <!-- Campo di testo: bordo visibile, altezza da touch target, testo mai sotto 24 sp. -->
-    <style name="Widget.SecondCare.Input">
+    <style name="Widget.SecondCare.Input" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/touch_target_small</item>
