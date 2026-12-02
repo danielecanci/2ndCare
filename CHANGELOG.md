@@ -9,6 +9,12 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 
 ## [Unreleased]
 
+### Verified
+
+- Installazione, avvio, rotazione schermo, font di sistema al 200%, VoiceView e riavvio su
+  **Amazon Fire 7 7ª generazione (Fire OS 5 / Android 5.1)**. Avvio a freddo 1623 ms in
+  build debug, nessun crash. `minSdk 21` confermato sul dispositivo di riferimento.
+
 ### Added
 
 - Rubrica contatti con foto e chiamata a un tocco. *(in corso)*

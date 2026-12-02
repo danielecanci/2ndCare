@@ -5,6 +5,11 @@ Istruzioni operative per gli agenti AI (OpenCode) che lavorano su **2ndCare**.
 > Questo file è la fonte di verità tecnica del progetto. Se un'istruzione di questo documento
 > contraddice una richiesta puntuale, **fermati e chiedi**: non scegliere da solo.
 
+**Prima di iniziare una sessione:** se nella radice esiste `memory.md` (file **locale**, non
+versionato), leggilo. Contiene lo stato attuale, le metriche misurate, le decisioni già prese
+e il prossimo passo concreto. `AGENTS.md` dice *come* lavorare, `memory.md` dice *dove
+eravamo rimasti*. Chi clona il repository non lo troverà: è normale.
+
 ---
 
 ## 1. Ruolo e missione

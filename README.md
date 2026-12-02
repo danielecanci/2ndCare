@@ -99,6 +99,10 @@ da 1 GB di RAM, gira ovunque.
 
 `caregiver-web/` resta un segnaposto intenzionale fino alla Fase 2.
 
+**Verificato su hardware reale:** installazione, avvio, rotazione, font al 200%, VoiceView
+e riavvio su **Amazon Fire 7 7ª gen con Fire OS 5** — nessun crash, avvio a freddo 1623 ms
+in build debug. Il dispositivo di riferimento è supportato davvero, non solo sulla carta.
+
 ### Build rapida
 
 ```bash

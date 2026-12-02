@@ -57,3 +57,6 @@ desktop.ini
 # ---------------------------------------------------------------------------
 .opencode/
 *.local.md
+
+# Memoria di progetto: file locale del maintainer, non destinato al pubblico.
+/memory.md
