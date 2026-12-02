@@ -19,6 +19,10 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 
 - Rubrica contatti con foto e chiamata a un tocco. *(in corso)*
 - Pulsante SOS con conto alla rovescia. *(in corso)*
+- Modello `Contact` e `ContactRepository`: rubrica persistita in `filesDir/contacts/contacts.json`,
+  con scritture atomiche, versione dello schema e rifiuto esplicito dei file corrotti.
+- Test unitari JVM su codec e repository (round trip, file corrotto, concorrenza, riavvio).
+- `ADR-002`: preferenze con `SharedPreferences` dietro wrapper, DataStore escluso.
 
 ## [0.1.0] - 2026-12-02
 
