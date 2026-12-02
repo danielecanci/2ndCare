@@ -41,10 +41,21 @@ class AppPreferences(context: Context) {
             preferences.edit().putLong(KEY_PIN_LOCKED_UNTIL, value).apply()
         }
 
+    /**
+     * Id dei contatti di emergenza, in ordine di preferenza. Lista vuota = nessuna scelta
+     * esplicita: l'SOS usa il primo contatto completo della rubrica.
+     */
+    var emergencyContactIds: List<String>
+        get() = IdListCodec.decode(preferences.getString(KEY_EMERGENCY_CONTACT_IDS, null))
+        set(value) {
+            preferences.edit().putString(KEY_EMERGENCY_CONTACT_IDS, IdListCodec.encode(value)).apply()
+        }
+
     private companion object {
         const val FILE_NAME = "secondcare_preferences"
         const val KEY_PIN_SALT = "caregiver_pin_salt"
         const val KEY_PIN_HASH = "caregiver_pin_hash"
         const val KEY_PIN_LOCKED_UNTIL = "caregiver_pin_locked_until"
+        const val KEY_EMERGENCY_CONTACT_IDS = "emergency_contact_ids"
     }
 }
