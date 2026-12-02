@@ -288,9 +288,14 @@ class HomeActivity : AppCompatActivity() {
                         else -> getString(R.string.sos_countdown_message, name, seconds)
                     }
                     binding.sosMessage.text = message
-                    // Annuncio esplicito: il numero cambia ogni secondo e con TalkBack
-                    // deve essere udibile senza spostare il focus.
-                    binding.sosMessage.announceForAccessibility(message)
+                    // Il testo visivo resta corto per il font al 200%; l'istruzione su
+                    // ANNULLA serve solo a chi ascolta, che non vede il pulsante.
+                    val announcement = if (seconds == 3) {
+                        getString(R.string.sos_countdown_start_announcement, name)
+                    } else {
+                        message
+                    }
+                    binding.sosMessage.announceForAccessibility(announcement)
                 }
             }
 

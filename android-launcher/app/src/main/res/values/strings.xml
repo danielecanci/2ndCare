@@ -14,7 +14,8 @@
     <string name="sos_description_hold">Chiamata di emergenza. Tieni premuto per due secondi.</string>
     <string name="sos_description_tap">Chiamata di emergenza. Tocca due volte per avviare il conto alla rovescia.</string>
     <string name="sos_hold_message">Tieni premuto: chiamata a %1$s.</string>
-    <string name="sos_countdown_start">Chiamata di emergenza a %1$s tra 3 secondi. Tocca Annulla per fermare.</string>
+    <string name="sos_countdown_start">Chiamata di emergenza a %1$s tra 3 secondi.</string>
+    <string name="sos_countdown_start_announcement">Chiamata di emergenza a %1$s tra 3 secondi. Tocca Annulla per fermare.</string>
     <string name="sos_countdown_message">Chiamata di emergenza a %1$s tra %2$d secondi.</string>
     <string name="sos_countdown_one">Chiamata di emergenza a %1$s tra un secondo.</string>
     <string name="sos_cancel">ANNULLA</string>

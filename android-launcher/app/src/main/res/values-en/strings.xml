@@ -14,7 +14,8 @@
     <string name="sos_description_hold">Emergency call. Press and hold for two seconds.</string>
     <string name="sos_description_tap">Emergency call. Double tap to start the countdown.</string>
     <string name="sos_hold_message">Keep holding: calling %1$s.</string>
-    <string name="sos_countdown_start">Emergency call to %1$s in 3 seconds. Tap Cancel to stop.</string>
+    <string name="sos_countdown_start">Emergency call to %1$s in 3 seconds.</string>
+    <string name="sos_countdown_start_announcement">Emergency call to %1$s in 3 seconds. Tap Cancel to stop.</string>
     <string name="sos_countdown_message">Emergency call to %1$s in %2$d seconds.</string>
     <string name="sos_countdown_one">Emergency call to %1$s in one second.</string>
     <string name="sos_cancel">CANCEL</string>
