@@ -136,7 +136,7 @@ minSdk     = 21     // Android 5.0 — copre Fire OS 5 (API 22)
 | **Kotlin Coroutines** | concorrenza | `Dispatchers.IO` per I/O, `SupervisorJob` |
 | **OkHttp** | rete | unica libreria HTTP ammessa |
 | **kotlinx.serialization** | JSON | più leggero di Moshi/Gson |
-| **DataStore (Preferences)** | preferenze | al posto di SharedPreferences nei nuovi file |
+| **SharedPreferences** | preferenze | sempre dietro `data/AppPreferences.kt`, solo `apply()`; vedi ADR-002 |
 | **Android Keystore** | segreti | diretto, senza Tink |
 | **JUnit4 + Robolectric** | test | Robolectric solo per logica UI critica |
 
@@ -151,6 +151,7 @@ minSdk     = 21     // Android 5.0 — copre Fire OS 5 (API 22)
 | **Glide / Coil / Picasso** | decodifica manuale con `BitmapFactory` + `inSampleSize` |
 | **Retrofit** | OkHttp + una funzione di parsing basta |
 | **Room** | solo se i dati relazionali sono davvero necessari; altrimenti DataStore/JSON |
+| **DataStore (Preferences)** | ~10 valori scalari non osservati: aggiunge una dipendenza senza beneficio, vedi ADR-002 |
 | **WorkManager** | pesante; usa `AlarmManager` + `BroadcastReceiver` |
 | **Qualsiasi SDK di analytics, crash reporting, ads** | dati di persone fragili, mai |
 | **WebView per la UI principale** | lenta al primo avvio, dipende dal System WebView non aggiornato |
