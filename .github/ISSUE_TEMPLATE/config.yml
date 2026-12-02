@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Segnalare una vulnerabilità
+    url: https://github.com/danielecanci/2ndCare/security/advisories/new
+    about: Non aprire una issue pubblica per problemi di sicurezza. Usa un avviso privato.
+  - name: Come contribuire
+    url: https://github.com/danielecanci/2ndCare/blob/main/CONTRIBUTING.md
+    about: Setup, build, stile del codice e checklist per le pull request.
+  - name: Vincoli tecnici del progetto
+    url: https://github.com/danielecanci/2ndCare/blob/main/AGENTS.md
+    about: Hardware target, minSdk, dipendenze ammesse e vietate.

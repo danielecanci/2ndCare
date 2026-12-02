@@ -1,0 +1,71 @@
+name: Rapporto hardware
+description: Hai provato 2ndCare su un dispositivo? Raccontaci com'è andata
+title: "[hardware] "
+labels: ["hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questa è l'issue più utile che puoi aprire senza scrivere codice.
+
+        Il progetto deve funzionare su hardware vecchio e dimenticato: ogni modello provato
+        (o non provato) ci dice se la direzione è giusta. Anche un "non si installa" è un
+        dato prezioso.
+
+  - type: input
+    id: device
+    attributes:
+      label: Modello
+      placeholder: Amazon Fire HD 8 (8ª gen, 2018)
+    validations:
+      required: true
+
+  - type: input
+    id: ram
+    attributes:
+      label: RAM
+      placeholder: 1.5 GB
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Sistema operativo
+      placeholder: Fire OS 7 / Android 9 (API 28)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: L'app si installa?
+      options:
+        - Sì, si installa e si avvia
+        - Sì, ma si blocca all'avvio
+        - No, errore di installazione
+        - Non ho ancora provato
+    validations:
+      required: true
+
+  - type: textarea
+    id: works
+    attributes:
+      label: Cosa funziona
+      placeholder: La schermata principale si apre, i pulsanti rispondono, ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: broken
+    attributes:
+      label: Cosa non funziona
+      placeholder: Il testo è tagliato in landscape, il launcher non resta predefinito, ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Note
+      description: Latenza percepita, consumo batteria, calore, comportamenti strani del sistema.

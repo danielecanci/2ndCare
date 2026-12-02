@@ -1,0 +1,55 @@
+name: Proposta di funzionalità
+description: Un'idea per migliorare 2ndCare
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Prima di proporre, chiediti: **questa funzione aiuta una persona di 85 anni che non
+        ha mai usato uno smartphone?** Se la risposta è "sì, ma deve imparare qualcosa",
+        probabilmente non è pronta.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Quale problema risolve
+      description: Descrivi la persona e la situazione, non la soluzione tecnica.
+      placeholder: Mia nonna non riesce a ricordare se ha preso le medicine...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Come immagini la soluzione
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative considerate
+      description: Anche "nessuna, non so come si potrebbe fare altrimenti" va bene.
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Fase del progetto
+      options:
+        - Fase 1 — launcher, chiamate, promemoria, SOS
+        - Fase 2 — videochiamate, pannello caregiver
+        - Fase 3 — cadute, inattività
+        - Non lo so
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Vincoli
+      description: Spunta ciò che sai già essere compatibile con il progetto.
+      options:
+        - label: Funziona senza Google Play Services
+        - label: Funziona offline
+        - label: Non richiede hardware aggiuntivo

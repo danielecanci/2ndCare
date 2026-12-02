@@ -1,0 +1,75 @@
+name: Segnalazione bug
+description: Qualcosa non funziona come dovrebbe
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie. Più informazioni dai sul dispositivo, più è probabile che riusciamo a
+        riprodurre il problema: su hardware legacy quasi tutto dipende dal modello.
+
+  - type: input
+    id: device
+    attributes:
+      label: Dispositivo
+      placeholder: Amazon Fire 7 (7ª gen, 2017) / Samsung Galaxy S5
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Versione sistema operativo
+      description: Impostazioni → Informazioni sul dispositivo. Per Fire OS indica anche la versione Android.
+      placeholder: Fire OS 5.6.8.0 / Android 5.1 (API 22)
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Versione 2ndCare
+      placeholder: 0.1.0-debug (da Impostazioni → App, oppure nome del file APK)
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passi per riprodurre
+      placeholder: |
+        1. Apri l'app
+        2. Tocca "Chiama un familiare"
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento atteso
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamento effettivo
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log (opzionale)
+      description: 'Collega il tablet e lancia: adb logcat -d | grep -i secondcare'
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Conferme
+      options:
+        - label: Ho cercato tra le issue esistenti e non è un duplicato
+          required: true

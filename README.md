@@ -1,5 +1,10 @@
 # 2ndCare
 
+[![CI](https://github.com/danielecanci/2ndCare/actions/workflows/ci.yml/badge.svg)](https://github.com/danielecanci/2ndCare/actions/workflows/ci.yml)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+[![minSdk 21](https://img.shields.io/badge/minSdk-21-informational.svg)](docs/adr/001-minsdk-21.md)
+[![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#stato-del-progetto)
+
 > **Un secondo sguardo. Una seconda vita.**
 > Trasformiamo smartphone e tablet dismessi in dispositivi di assistenza per anziani.
 
@@ -119,9 +124,14 @@ e [`docs/provisioning.md`](docs/provisioning.md).
 Il progetto è aperto a sviluppatori Android, designer dell'accessibilità, geriatri,
 assistenti sociali e familiari che vogliono raccontare un caso d'uso reale.
 
+- Leggi [`CONTRIBUTING.md`](CONTRIBUTING.md) per setup, build e stile del codice.
 - Leggi [`AGENTS.md`](AGENTS.md) prima di scrivere codice: contiene i vincoli tecnici.
 - Apri una *issue* per proporre una funzione o segnalare un dispositivo non supportato.
+  Se hai provato l'app su un dispositivo, usa il template **Rapporto hardware**: anche un
+  "non si installa" è un dato utile.
 - I test su hardware reale (soprattutto Fire OS) valgono più di cento righe di codice.
+
+Per problemi di sicurezza **non** aprire una issue pubblica: vedi [`SECURITY.md`](SECURITY.md).
 
 ## Licenza
 
