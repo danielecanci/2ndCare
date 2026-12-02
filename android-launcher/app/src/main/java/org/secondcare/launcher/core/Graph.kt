@@ -1,0 +1,35 @@
+package org.secondcare.launcher.core
+
+import android.content.Context
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+
+/**
+ * Dependency injection manuale (AGENTS.md §7): niente Hilt, niente Dagger.
+ *
+ * Un solo punto di composizione, inizializzato da [org.secondcare.launcher.SecondCareApp].
+ * Se serve un repository, un client di rete o un orologio, si aggiunge qui — non come
+ * parametro costruttore sparso nelle Activity.
+ */
+object Graph {
+
+    private var appContext: Context? = null
+
+    /**
+     * Scope di processo: sopravvive alla ricreazione delle Activity e muore con il processo.
+     * `SupervisorJob` evita che il fallimento di un job annulli gli altri.
+     */
+    val appScope: CoroutineScope by lazy {
+        CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    }
+
+    val context: Context
+        get() = checkNotNull(appContext) {
+            "Graph non inizializzato: chiamare Graph.init() in Application.onCreate()"
+        }
+
+    fun init(context: Context) {
+        appContext = context.applicationContext
+    }
+}

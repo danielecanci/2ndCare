@@ -56,8 +56,17 @@ con la tecnologia e nessuna persona accanto in caso di problema. Un crash non è
 | Batteria | dispositivo sempre in carica | Non ottimizzare per il consumo, ottimizza per la stabilità |
 | Rete | Wi-Fi domestico instabile | Ogni chiamata di rete ha timeout, retry e fallback |
 
-**Dispositivi di riferimento per i test:** Amazon Fire 7 (9ª gen, 2 GB) come target comodo,
-Fire 7 (7ª gen, 1 GB) come **target reale**, emulatore API 24 con 1 GB di RAM come caso minimo.
+**Dispositivi di riferimento per i test:**
+
+| Ruolo | Dispositivo | Note |
+|---|---|---|
+| **Target reale (obbligatorio)** | **Amazon Fire 7, 7ª gen (2017)** | 1 GB RAM, quad-core 1.3 GHz, 1024×600, **Fire OS 5.6 = Android 5.1 / API 22** |
+| Target comodo | Fire 7 9ª gen (2 GB) | verifica che il codice non regredisca |
+| Caso minimo in CI | Emulatore **API 22**, 1 GB RAM, 600×1024 mdpi | nessuna GPU, nessun Play Services |
+| Regressione | Emulatore API 24 e API 34 | solo se il tempo lo consente |
+
+> Il Fire 7 7ª gen **non ha Google Play Services e non ha Play Store**. Ogni test va fatto con
+> APK sideloaded (`adb install`), non con *Run* di Android Studio sul device di produzione.
 
 ---
 
@@ -65,6 +74,9 @@ Fire 7 (7ª gen, 1 GB) come **target reale**, emulatore API 24 con 1 GB di RAM c
 
 ### 4.1 Fire OS: il vincolo che determina tutto
 
+- **Baseline: Fire OS 5 (Android 5.1, API 22).** È il sistema del dispositivo di test e della
+  maggior parte dei Fire usati. Tutto ciò che scrivi deve funzionare lì **prima** che su
+  Android moderno. Vedi `docs/adr/001-minsdk-21.md`.
 - **Nessun Google Play Services.** Niente FCM, niente Play Integrity, niente Maps, niente
   `com.google.android.gms.*`. Un `ClassNotFoundException` a runtime su Fire OS è un fallimento.
 - **Nessun Play Store.** La distribuzione avviene via **APK firmato** (GitHub Releases) o sideload.
@@ -82,14 +94,28 @@ Fire 7 (7ª gen, 1 GB) come **target reale**, emulatore API 24 con 1 GB di RAM c
 ```
 compileSdk = 34
 targetSdk  = 34
-minSdk     = 24     // Android 7.0
+minSdk     = 21     // Android 5.0 — copre Fire OS 5 (API 22)
 ```
 
-- `minSdk 24` esclude Fire OS 5 (Android 5.1). **Non abbassarlo senza un ADR approvato.**
-- Con `minSdk 24` serve **core library desugaring** per `java.time`, `java.util.stream`, ecc.
-  Attivalo sempre: `isCoreLibraryDesugaringEnabled = true`.
+- **`minSdk 21` è una decisione tracciata** in `docs/adr/001-minsdk-21.md`. Non alzarlo senza ADR.
+- Con `minSdk 21` il **multidex è nativo**: nessuna legacy multidex library.
+- Serve **core library desugaring** per `java.time`, `java.util.stream`, `java.util.function`:
+  `isCoreLibraryDesugaringEnabled = true` + `coreLibraryDesugaring(desugar_jdk_libs:2.x)`.
+  `desugar_jdk_libs` 2.x richiede `minSdk 21`: non scendere a 19.
 - Su API 34 i foreground service richiedono `android:foregroundServiceType` esplicito.
-- Non usare API > 24 senza `Build.VERSION.SDK_INT` guard o `@RequiresApi`.
+- **Non usare API > 21 senza `Build.VERSION.SDK_INT` guard o `@RequiresApi`.** Guardie minime:
+
+| API | Costrutto | Guardia |
+|---|---|---|
+| 23 | `setExactAndAllowWhileIdle`, Keystore AES | `SDK_INT >= 23` |
+| 26 | notification channels, `AdaptiveIconDrawable` | `SDK_INT >= 26` |
+| 29 | `foregroundServiceType` | dichiarato, obbligatorio da 34 |
+| 33 | `POST_NOTIFICATIONS` runtime | `SDK_INT >= 33` |
+
+- **TLS**: su API 21 usa OkHttp (abilita TLS 1.2 via `ConnectionSpec`). `HttpsURLConnection`
+  su Android 5.0 ha problemi noti con i cipher suite moderni.
+- **Vector drawable**: nativi da API 21, ma **non** usabili come icona launcher sotto API 26:
+  servono PNG in `mipmap-*`.
 
 ---
 
@@ -243,6 +269,9 @@ Non esiste FCM. Il modello è:
 - I dati di salute sono **categoria particolare (GDPR art. 9)**. Trattali come tali.
 - **Minimizzazione**: raccogli solo ciò che serve. Nessun log di contenuto delle chiamate.
 - **Conservazione locale di default**; il cloud è opt-in, esplicito, revocabile.
+- **Cifratura**: su API 21–22 il Keystore supporta solo RSA. Schema: chiave RSA nel Keystore
+  che protegge una chiave AES software. **Non** usare `EncryptedSharedPreferences` (richiede
+  API 23 e aggiunge Tink, ~1 MB).
 - Nessun identificatore pubblicitario, nessun fingerprinting, nessuna telemetria.
 - Log in release: **disabilitati** o solo su richiesta esplicita del caregiver.
 - Ogni nuova permission va giustificata in PR: la lista attesa è
@@ -295,7 +324,9 @@ Un task è concluso solo se:
 - [ ] `./gradlew lint` non introduce errori.
 - [ ] Nessuna nuova permission non giustificata.
 - [ ] Delta di dimensione APK misurato e riportato.
-- [ ] Testato su emulatore API 24 con 1 GB di RAM.
+- [ ] Testato su emulatore **API 22 (Fire OS 5)** con 1 GB di RAM.
+- [ ] Testato sul **Fire 7 7ª gen reale** quando la modifica tocca UI, permessi o servizi.
+- [ ] Nessuna API > 21 usata senza guardia `SDK_INT`.
 - [ ] Stringhe UI tradotte in italiano e in `strings.xml`.
 - [ ] `AGENTS.md` / ADR aggiornati se necessario.
 

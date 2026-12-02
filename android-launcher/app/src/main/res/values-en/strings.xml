@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">2ndCare</string>
+
+    <string name="home_greeting">Good morning</string>
+
+    <string name="action_call">Call a family member</string>
+    <string name="action_reminders">My reminders</string>
+    <string name="action_help">I need help</string>
+
+    <string name="action_unavailable">Coming soon</string>
+</resources>

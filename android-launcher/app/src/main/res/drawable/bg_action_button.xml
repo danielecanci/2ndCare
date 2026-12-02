@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Forma base del pulsante: il colore arriva dalla tint (res/color/action_button_tint.xml),
+     così lo stato premuto è gestito dal sistema senza drawable duplicati. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFFFFF" />
+    <corners android:radius="@dimen/corner_radius" />
+</shape>

@@ -49,7 +49,7 @@ da 1 GB di RAM, gira ovunque.
 | Vincolo | Valore target |
 |---|---|
 | RAM | **1 GB** (minimo assoluto), 2 GB consigliati |
-| Android | **7.0 (API 24)** e superiori |
+| Android | **5.0 (API 21)** e superiori |
 | CPU | ARMv7 / ARM64, anche dual-core |
 | Storage libero | ≥ 300 MB |
 | Schermo | 7"–10", 1024×600 accettato |
@@ -59,15 +59,15 @@ da 1 GB di RAM, gira ovunque.
 
 | Fire OS | Base Android | API | Supportato |
 |---|---|---|---|
-| Fire OS 5 | Android 5.1 | 22 | ❌ sotto `minSdk` (vedi nota) |
+| Fire OS 5 | Android 5.1 | 22 | ✅ **dispositivo di test** |
 | Fire OS 6 | Android 7.1.2 | 25 | ✅ |
 | Fire OS 7 | Android 9 | 28 | ✅ |
 | Fire OS 8 | Android 11 | 30 | ✅ |
 
-> **Nota di architettura.** Il target dichiarato è Android 7.0 (API 24), ma i tablet Fire più
-> diffusi sul mercato dell'usato (Fire 7 5ª–7ª gen) montano **Fire OS 5 = Android 5.1 (API 22)**.
-> Se la copertura di questi dispositivi diventa un requisito, valutare un `minSdk 21/22` con
-> guardie runtime sulle API: è una decisione tracciata in `docs/adr/`, non da prendere in autonomia.
+> **Dispositivo di riferimento:** Amazon **Fire 7 (7ª generazione, 2017)** — 1 GB di RAM,
+> 1024×600, Fire OS 5.6 su Android 5.1. È il banco di prova reale del progetto: se una
+> funzione gira lì, gira ovunque. La scelta di `minSdk 21` che lo rende possibile è
+> documentata in [`docs/adr/001-minsdk-21.md`](docs/adr/001-minsdk-21.md).
 
 ---
 
@@ -85,9 +85,25 @@ da 1 GB di RAM, gira ovunque.
 
 ## Stato del progetto
 
-**Fase 0 — Bootstrap.** Il repository contiene la struttura, le linee guida tecniche e la
-licenza. Nessun codice applicativo è ancora presente: le cartelle `android-launcher/` e
-`caregiver-web/` sono segnaposto intenzionali.
+**Fase 1 — avviata.** Il repository contiene:
+
+- lo scheletro Gradle/Kotlin compilabile di `android-launcher/` (Kotlin 1.9, AGP 8.5,
+  `minSdk 21`, R8 full mode, desugaring, ViewBinding, DI manuale);
+- una `HomeActivity` ad alto contrasto con tre azioni segnaposto;
+- la documentazione di provisioning per il Fire 7 7ª gen.
+
+`caregiver-web/` resta un segnaposto intenzionale fino alla Fase 2.
+
+### Build rapida
+
+```bash
+cd android-launcher
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Serve **JDK 17** e Android SDK 34. Dettagli in [`android-launcher/README.md`](android-launcher/README.md)
+e [`docs/provisioning.md`](docs/provisioning.md).
 
 ## Principi non negoziabili
 

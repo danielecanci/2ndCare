@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Touch target e tipografia da AGENTS.md §8: 88 dp è il minimo,
+         120 dp è il valore che usiamo davvero per le azioni primarie. -->
+    <dimen name="touch_target">120dp</dimen>
+    <dimen name="screen_padding">32dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">16dp</dimen>
+    <dimen name="space_xl">40dp</dimen>
+
+    <dimen name="text_title">40sp</dimen>
+    <dimen name="text_action">28sp</dimen>
+    <dimen name="corner_radius">16dp</dimen>
+</resources>

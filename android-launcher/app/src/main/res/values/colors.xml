@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Palette ad alto contrasto (AGENTS.md §8): bianco su #0D47A1 = 8.6:1,
+      nero su bianco = 18:1. Entrambi superano WCAG AAA (7:1).
+    -->
+    <color name="brand">#0D47A1</color>
+    <color name="brand_pressed">#062E6B</color>
+    <color name="on_brand">#FFFFFF</color>
+
+    <color name="background">#FFFFFF</color>
+    <color name="text_primary">#111111</color>
+</resources>
