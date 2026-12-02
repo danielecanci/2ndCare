@@ -7,6 +7,13 @@
     -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!--
+      Chiamata diretta dall'SOS. Senza questo permesso l'app apre il dialer e l'anziano
+      deve premere un altro tasto: è proprio il passaggio che l'SOS deve eliminare.
+      Il caregiver lo concede dalla sua schermata; se manca, il fallback mostra il numero.
+    -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
     <!-- Il tablet può non avere un modulo telefonico: l'app deve restare installabile. -->
     <uses-feature
         android:name="android.hardware.telephony"
@@ -14,6 +21,17 @@
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="true" />
+
+    <!--
+      Da Android 11 la visibilità dei pacchetti è filtrata: senza questa query
+      `resolveActivity` non vede il dialer e l'SOS sceglierebbe il fallback sbagliato.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>
 
     <application
         android:name=".SecondCareApp"

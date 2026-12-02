@@ -59,10 +59,23 @@
             android:textSize="@dimen/text_label" />
     </LinearLayout>
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/remove"
-        style="@style/Widget.SecondCare.SmallButton"
+    <LinearLayout
         android:layout_width="wrap_content"
-        android:text="@string/caregiver_remove" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/emergency"
+            style="@style/Widget.SecondCare.SmallButton"
+            android:layout_width="wrap_content"
+            android:text="@string/caregiver_emergency_add" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/remove"
+            style="@style/Widget.SecondCare.SmallButton"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:text="@string/caregiver_remove" />
+    </LinearLayout>
 
 </LinearLayout>

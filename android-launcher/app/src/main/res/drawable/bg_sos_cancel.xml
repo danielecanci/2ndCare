@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pulsante ANNULLA: bianco su rosso, testo scuro.
+  Premuto diventa grigio chiaro: il contrasto resta sopra 12:1.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/sos_cancel_pressed" />
+            <corners android:radius="@dimen/corner_radius" />
+            <stroke
+                android:width="4dp"
+                android:color="@color/sos" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/on_sos" />
+            <corners android:radius="@dimen/corner_radius" />
+            <stroke
+                android:width="4dp"
+                android:color="@color/sos" />
+        </shape>
+    </item>
+</selector>

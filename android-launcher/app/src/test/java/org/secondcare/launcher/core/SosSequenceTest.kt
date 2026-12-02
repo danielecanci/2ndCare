@@ -23,7 +23,17 @@ class SosSequenceTest {
 
         sos.press(0)
 
-        assertEquals(SosState.Idle, sos.release())
+        assertEquals(SosState.Idle, sos.release(1_999))
+    }
+
+    @Test
+    fun `releasing just after the hold threshold starts the countdown`() {
+        val sos = sequence()
+
+        sos.press(0)
+
+        // Nessun tick tra i 2 s e il rilascio: il tempo trascorso vale comunque.
+        assertEquals(SosState.Counting(2_000, 5_000), sos.release(2_050))
     }
 
     @Test
@@ -33,7 +43,7 @@ class SosSequenceTest {
         sos.press(0)
         sos.tick(2_000)
 
-        assertEquals(SosState.Counting(2_000, 5_000), sos.release())
+        assertEquals(SosState.Counting(2_000, 5_000), sos.release(2_500))
         assertEquals(SosState.Triggered(5_000), sos.tick(5_000))
     }
 

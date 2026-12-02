@@ -52,8 +52,12 @@ class SosSequence(
     /**
      * Fine della pressione. Durante la pressione annulla (il primo "sì" non è arrivato);
      * durante il countdown **non** annulla: il dito può scivolare, l'emergenza no.
+     *
+     * Avanza prima il tempo: chi rilascia a 2,05 s non deve perdere l'SOS solo perché il
+     * tick successivo non è ancora arrivato.
      */
-    fun release(): SosState {
+    fun release(now: Long): SosState {
+        state = advance(state, now)
         if (state is SosState.Holding) state = SosState.Idle
         return state
     }
