@@ -1,14 +1,19 @@
 package org.secondcare.launcher.ui
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -58,6 +63,8 @@ class CaregiverActivity : AppCompatActivity() {
         binding.pinSubmit.setOnClickListener { onPinSubmit() }
         binding.choosePhoto.setOnClickListener { choosePhoto() }
         binding.saveContact.setOnClickListener { saveContact() }
+        binding.callPermissionButton.setOnClickListener { requestCallPermission() }
+        updateCallPermission()
 
         if (preferences.pinCredential == null) {
             showPinCreation()
@@ -186,6 +193,8 @@ class CaregiverActivity : AppCompatActivity() {
 
     private fun renderContacts(contacts: List<Contact>) {
         binding.contactList.removeAllViews()
+        val emergencyIds = preferences.emergencyContactIds
+
         contacts.forEach { contact ->
             val row = ItemCaregiverContactBinding.inflate(layoutInflater, binding.contactList, false)
             row.name.text = contact.name
@@ -193,6 +202,22 @@ class CaregiverActivity : AppCompatActivity() {
             row.remove.contentDescription = getString(R.string.caregiver_remove_description, contact.name)
             row.remove.setOnClickListener { confirmRemove(contact) }
             row.initial.text = contact.initial
+
+            val position = emergencyIds.indexOf(contact.id)
+            if (position >= 0) {
+                row.emergency.text = getString(R.string.caregiver_emergency_selected, position + 1)
+                row.emergency.contentDescription = getString(
+                    R.string.caregiver_emergency_description_remove,
+                    contact.name,
+                )
+            } else {
+                row.emergency.setText(R.string.caregiver_emergency_add)
+                row.emergency.contentDescription = getString(
+                    R.string.caregiver_emergency_description_add,
+                    contact.name,
+                )
+            }
+            row.emergency.setOnClickListener { toggleEmergency(contact) }
 
             contact.photoPath?.let { photoPath ->
                 lifecycleScope.launch {
@@ -213,6 +238,20 @@ class CaregiverActivity : AppCompatActivity() {
         binding.limitMessage.isVisible = full
     }
 
+    /**
+     * L'ordine dei tap è l'ordine di chiamata: il primo scelto è il contatto preferito.
+     * Il numero sul pulsante rende visibile la posizione senza aggiungere icone.
+     */
+    private fun toggleEmergency(contact: Contact) {
+        val current = preferences.emergencyContactIds
+        preferences.emergencyContactIds = if (contact.id in current) {
+            current - contact.id
+        } else {
+            current + contact.id
+        }
+        renderContacts(repository.contacts.value)
+    }
+
     private fun confirmRemove(contact: Contact) {
         AlertDialog.Builder(this)
             .setTitle(R.string.caregiver_remove_title)
@@ -230,6 +269,10 @@ class CaregiverActivity : AppCompatActivity() {
                 return@launch
             }
             contact.photoPath?.let(Graph.contactPhotoStore::delete)
+            // Un id rimasto nelle preferenze non è pericoloso (viene ignorato), ma
+            // mostrerebbe "Emergenza 2" senza un "Emergenza 1": meglio ripulirlo.
+            preferences.emergencyContactIds = preferences.emergencyContactIds - contact.id
+            renderContacts(repository.contacts.value)
             Toast.makeText(this@CaregiverActivity, R.string.caregiver_removed, Toast.LENGTH_SHORT).show()
         }
     }
@@ -298,6 +341,52 @@ class CaregiverActivity : AppCompatActivity() {
         binding.formError.isVisible = true
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Il permesso può essere stato concesso o revocato dalle Impostazioni.
+        if (::binding.isInitialized) updateCallPermission()
+    }
+
+    // --- Permesso chiamata diretta -------------------------------------------
+
+    /**
+     * `CALL_PHONE` è pericoloso da API 23 in su. Va chiesto qui, dal caregiver, e mai
+     * durante l'SOS: una finestra di sistema in mezzo a un'emergenza è un ostacolo.
+     */
+    private fun updateCallPermission() {
+        val granted = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.CALL_PHONE,
+        ) == PackageManager.PERMISSION_GRANTED
+        binding.callPermissionBox.isVisible = !granted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+    }
+
+    private fun requestCallPermission() {
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(Manifest.permission.CALL_PHONE),
+            REQUEST_CALL_PERMISSION,
+        )
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQUEST_CALL_PERMISSION) return
+
+        updateCallPermission()
+        if (grantResults.firstOrNull() != PackageManager.PERMISSION_GRANTED) {
+            Toast.makeText(
+                this,
+                R.string.caregiver_call_permission_denied,
+                Toast.LENGTH_LONG,
+            ).show()
+        }
+    }
+
     // --- Foto ----------------------------------------------------------------
 
     @Suppress("DEPRECATION")
@@ -359,6 +448,7 @@ class CaregiverActivity : AppCompatActivity() {
 
     private companion object {
         const val REQUEST_PHOTO = 1
+        const val REQUEST_CALL_PERMISSION = 2
         const val MAX_ATTEMPTS = 5
         const val LOCK_MILLIS = 30_000L
         const val PHOTO_PREVIEW_DP = 64

@@ -19,4 +19,15 @@
 
     <!-- Hint dei campi: #595959 su bianco = 7,0:1. -->
     <color name="text_hint">#595959</color>
+
+    <!--
+      SOS: bianco su #B00020 = 7,3:1 (WCAG AAA). Lo stato premuto è più scuro,
+      il contrasto del testo bianco resta sopra 7:1.
+    -->
+    <color name="sos">#B00020</color>
+    <color name="sos_pressed">#7A0016</color>
+    <color name="on_sos">#FFFFFF</color>
+
+    <!-- Pulsante ANNULLA premuto: grigio chiaro, testo scuro sempre sopra 12:1. -->
+    <color name="sos_cancel_pressed">#E0E0E0</color>
 </resources>

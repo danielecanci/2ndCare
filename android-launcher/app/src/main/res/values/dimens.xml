@@ -22,4 +22,9 @@
 
     <!-- Zona dei 5 tap per l'accesso caregiver. -->
     <dimen name="corner_escape">88dp</dimen>
+
+    <!-- SOS: numero del countdown e numero da comporre quando non c'è un telefono. -->
+    <dimen name="sos_countdown">80sp</dimen>
+    <dimen name="sos_tile_text">56sp</dimen>
+    <dimen name="sos_number">44sp</dimen>
 </resources>
