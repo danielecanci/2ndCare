@@ -6,7 +6,8 @@ appcompat = "1.7.0"
 lifecycle = "2.8.4"
 coroutines = "1.8.1"
 okhttp = "4.12.0"
-serialization = "1.7.1"
+# 1.7.x richiede Kotlin 2.0: pin a 1.6.3 finché il compilatore resta 1.9.24.
+serialization = "1.6.3"
 desugar = "2.0.4"
 junit = "4.13.2"
 
