@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Prima tessera della griglia: stessa geometria di un contatto, così la home resta
+  una griglia sola. Il testo è bianco su rosso (7,3:1) e non c'è nessuna icona.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/space_s"
+    android:layout_weight="1"
+    android:background="@drawable/bg_sos_tile"
+    android:clickable="true"
+    android:contentDescription="@string/sos_description_hold"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:minHeight="@dimen/contact_cell_min_height"
+    android:orientation="vertical"
+    android:padding="@dimen/space_s">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:minHeight="@dimen/contact_photo"
+        android:text="@string/sos_tile_label"
+        android:textColor="@color/on_sos"
+        android:textSize="@dimen/sos_tile_text"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:text="@string/sos_tile_subtitle"
+        android:textColor="@color/on_sos"
+        android:textSize="@dimen/text_name"
+        android:textStyle="bold" />
+
+</LinearLayout>

@@ -5,8 +5,27 @@
     <!-- Home dell\'anziano -->
     <string name="home_empty">Nessun contatto. Chiedi a un familiare di aggiungerne uno.</string>
     <string name="contact_call_description">Chiama %1$s</string>
+    <string name="contact_number_description">Mostra il numero di %1$s</string>
     <string name="contact_call_failed">Non riesco a chiamare. Riprova.</string>
     <string name="contacts_read_failed">Non riesco a leggere la rubrica. Riprova.</string>
+
+    <!-- SOS -->
+    <string name="sos_tile_label">SOS</string>
+    <string name="sos_tile_subtitle">Emergenza</string>
+    <string name="sos_description_hold">Chiamata di emergenza. Tieni premuto per due secondi.</string>
+    <string name="sos_description_tap">Chiamata di emergenza. Tocca due volte per avviare il conto alla rovescia.</string>
+    <string name="sos_hold_message">Tieni premuto: chiamata a %1$s.</string>
+    <string name="sos_countdown_start">Chiamata di emergenza a %1$s tra 3 secondi.</string>
+    <string name="sos_countdown_start_announcement">Chiamata di emergenza a %1$s tra 3 secondi. Tocca Annulla per fermare.</string>
+    <string name="sos_countdown_message">Chiamata di emergenza a %1$s tra %2$d secondi.</string>
+    <string name="sos_countdown_one">Chiamata di emergenza a %1$s tra un secondo.</string>
+    <string name="sos_cancel">ANNULLA</string>
+    <string name="sos_cancelled">Chiamata di emergenza annullata.</string>
+    <string name="sos_no_contact">Nessun contatto di emergenza. Chiedi a un familiare di aggiungerne uno.</string>
+    <string name="sos_number_title">Chiama %1$s</string>
+    <string name="sos_number_hint">Numero da comporre</string>
+    <string name="sos_number_close">Chiudi</string>
+    <string name="sos_number_announcement">Chiama %1$s al numero %2$s.</string>
 
     <!-- Schermata caregiver: PIN -->
     <string name="caregiver_enter_pin">Inserisci il PIN del familiare</string>
@@ -41,4 +60,17 @@
     <string name="caregiver_removed">Contatto rimosso</string>
     <string name="caregiver_cancel">Annulla</string>
     <string name="caregiver_back">Torna alla home</string>
+
+    <!-- Schermata caregiver: contatti di emergenza -->
+    <string name="caregiver_emergency_title">Contatti di emergenza</string>
+    <string name="caregiver_emergency_hint">Il primo scelto viene chiamato per primo. Se nessuno è disponibile, l\'SOS usa il primo contatto della rubrica.</string>
+    <string name="caregiver_emergency_add">Emergenza</string>
+    <string name="caregiver_emergency_selected">Emergenza %1$d</string>
+    <string name="caregiver_emergency_description_add">Aggiungi %1$s ai contatti di emergenza</string>
+    <string name="caregiver_emergency_description_remove">Rimuovi %1$s dai contatti di emergenza</string>
+
+    <!-- Schermata caregiver: permesso chiamata diretta -->
+    <string name="caregiver_call_permission_explain">Per far partire la chiamata senza altri tocchi, l\'SOS ha bisogno del permesso telefono. Senza permesso mostrerà il numero da comporre.</string>
+    <string name="caregiver_call_permission_enable">Abilita chiamata diretta</string>
+    <string name="caregiver_call_permission_denied">Permesso non concesso. L\'SOS mostrerà il numero da chiamare.</string>
 </resources>

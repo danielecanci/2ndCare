@@ -94,10 +94,16 @@ da 1 GB di RAM, gira ovunque.
 
 - lo scheletro Gradle/Kotlin compilabile di `android-launcher/` (Kotlin 1.9, AGP 8.5,
   `minSdk 21`, R8 full mode, desugaring, ViewBinding, DI manuale);
-- una home ad alto contrasto con griglia di contatti (foto o iniziale, massimo 6) e
-  chiamata a un tocco tramite `ACTION_DIAL`, senza permessi;
+- una home ad alto contrasto con griglia di contatti (foto o iniziale, massimo 5) più la
+  tessera SOS, e chiamata a un tocco tramite `ACTION_DIAL` **solo se il dispositivo ha un
+  modulo telefonico**; senza modulo telefonico (Fire 7 solo Wi-Fi) mostra il numero in grande
+  invece di aprire Skype;
+- un SOS con doppia conferma (pressione 2 s + countdown 3 s annullabile) che chiama il
+  contatto di emergenza scelto; senza telefono o SIM mostra nome e numero in grande, con
+  beep e annuncio per TalkBack;
 - una schermata caregiver raggiungibile con 5 tap nell'angolo e protetta da PIN, per
-  aggiungere e rimuovere contatti con foto;
+  aggiungere e rimuovere contatti con foto, scegliere i contatti di emergenza e concedere
+  `CALL_PHONE`;
 - la documentazione di provisioning per il Fire 7 7ª gen.
 
 `caregiver-web/` resta un segnaposto intenzionale fino alla Fase 2.
@@ -105,8 +111,9 @@ da 1 GB di RAM, gira ovunque.
 **Verificato su hardware reale:** installazione, avvio, rotazione, font al 200%, VoiceView
 e riavvio su **Amazon Fire 7 7ª gen con Fire OS 5** — nessun crash, avvio a freddo 1623 ms
 in build debug. Il dispositivo di riferimento è supportato davvero, non solo sulla carta.
-La griglia contatti e il PIN sono compilati e coperti da test JVM, ma la verifica sul
-Fire 7 è in corso: non sono ancora dichiarati "verificati su hardware".
+Griglia contatti, foto, PIN caregiver e persistenza dopo il riavvio sono stati verificati sul
+Fire 7 reale (PR #10). L'SOS è compilato e coperto da test JVM; la sua verifica sul Fire 7 è
+in corso.
 
 ### Build rapida
 

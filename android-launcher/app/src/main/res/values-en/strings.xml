@@ -5,8 +5,27 @@
     <!-- Elderly home -->
     <string name="home_empty">No contacts yet. Ask a family member to add one.</string>
     <string name="contact_call_description">Call %1$s</string>
+    <string name="contact_number_description">Show %1$s\'s number</string>
     <string name="contact_call_failed">I can\'t make the call. Try again.</string>
     <string name="contacts_read_failed">I can\'t read the contact list. Try again.</string>
+
+    <!-- SOS -->
+    <string name="sos_tile_label">SOS</string>
+    <string name="sos_tile_subtitle">Emergency</string>
+    <string name="sos_description_hold">Emergency call. Press and hold for two seconds.</string>
+    <string name="sos_description_tap">Emergency call. Double tap to start the countdown.</string>
+    <string name="sos_hold_message">Keep holding: calling %1$s.</string>
+    <string name="sos_countdown_start">Emergency call to %1$s in 3 seconds.</string>
+    <string name="sos_countdown_start_announcement">Emergency call to %1$s in 3 seconds. Tap Cancel to stop.</string>
+    <string name="sos_countdown_message">Emergency call to %1$s in %2$d seconds.</string>
+    <string name="sos_countdown_one">Emergency call to %1$s in one second.</string>
+    <string name="sos_cancel">CANCEL</string>
+    <string name="sos_cancelled">Emergency call cancelled.</string>
+    <string name="sos_no_contact">No emergency contact. Ask a family member to add one.</string>
+    <string name="sos_number_title">Call %1$s</string>
+    <string name="sos_number_hint">Number to dial</string>
+    <string name="sos_number_close">Close</string>
+    <string name="sos_number_announcement">Call %1$s at %2$s.</string>
 
     <!-- Caregiver screen: PIN -->
     <string name="caregiver_enter_pin">Enter the family PIN</string>
@@ -41,4 +60,17 @@
     <string name="caregiver_removed">Contact removed</string>
     <string name="caregiver_cancel">Cancel</string>
     <string name="caregiver_back">Back to home</string>
+
+    <!-- Caregiver screen: emergency contacts -->
+    <string name="caregiver_emergency_title">Emergency contacts</string>
+    <string name="caregiver_emergency_hint">The first one you choose is called first. If none is available, SOS uses the first contact in the list.</string>
+    <string name="caregiver_emergency_add">Emergency</string>
+    <string name="caregiver_emergency_selected">Emergency %1$d</string>
+    <string name="caregiver_emergency_description_add">Add %1$s to the emergency contacts</string>
+    <string name="caregiver_emergency_description_remove">Remove %1$s from the emergency contacts</string>
+
+    <!-- Caregiver screen: direct call permission -->
+    <string name="caregiver_call_permission_explain">To start the call without any other tap, SOS needs the phone permission. Without it, SOS will show the number to dial.</string>
+    <string name="caregiver_call_permission_enable">Enable direct calling</string>
+    <string name="caregiver_call_permission_denied">Permission not granted. SOS will show the number to call.</string>
 </resources>

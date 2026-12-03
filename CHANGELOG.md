@@ -14,19 +14,35 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 - Installazione, avvio, rotazione schermo, font di sistema al 200%, VoiceView e riavvio su
   **Amazon Fire 7 7ª generazione (Fire OS 5 / Android 5.1)**. Avvio a freddo 1623 ms in
   build debug, nessun crash. `minSdk 21` confermato sul dispositivo di riferimento.
+- Griglia contatti, foto ridimensionate, accesso caregiver con PIN e persistenza dopo il
+  riavvio verificati sul Fire 7 reale (PR #10): nessun crash.
 
 ### Added
 
-- Rubrica contatti: griglia a 2 colonne (max 6), foto ridotte a 512 px con fallback
-  sull'iniziale, nome a 24 sp, TalkBack "Chiama &lt;nome&gt;", chiamata con `ACTION_DIAL`
-  senza permessi.
+- Rubrica contatti: griglia a 2 colonne (max 5 contatti + SOS), foto ridotte a 512 px con
+  fallback sull'iniziale, nome a 24 sp, TalkBack "Chiama &lt;nome&gt;" (o "Mostra il numero
+  di &lt;nome&gt;" su tablet senza telefono), chiamata con `ACTION_DIAL` solo se il
+  dispositivo ha un modulo telefonico.
 - Schermata caregiver protetta da PIN (PBKDF2-HMAC-SHA1, salt casuale, blocco dopo 5
   tentativi), raggiungibile con 5 tap nell'angolo; aggiunta e rimozione contatti con foto.
 - Modello `Contact` e `ContactRepository`: rubrica persistita in `filesDir/contacts/contacts.json`,
   con scritture atomiche, versione dello schema e rifiuto esplicito dei file corrotti.
-- Test unitari JVM su modello, codec, repository, PIN, campionamento foto e 5 tap (38 test).
+- SOS con doppia conferma: pressione di 2 secondi, countdown di 3 secondi annullabile e
+  annuncio per TalkBack. Contatti di emergenza in ordine di preferenza, con fallback al
+  primo contatto completo.
+- Fallback senza telefonia: se il dispositivo non ha modulo telefonico, l'SOS e il tocco su
+  un contatto mostrano nome e numero in grande, con beep e annuncio per TalkBack.
+- Permesso `CALL_PHONE` richiesto dalla schermata caregiver; se manca, l'SOS apre il dialer
+  (solo con modulo telefonico) o mostra il numero.
+- Test unitari JVM su modello, codec, repository, PIN, campionamento foto, 5 tap, sequenza
+  SOS e piano di chiamata (76 test).
 - `ADR-002`: preferenze con `SharedPreferences` dietro wrapper, DataStore escluso.
-- Pulsante SOS con conto alla rovescia. *(in corso)*
+- `ADR-003`: il dialer si apre solo sui dispositivi con `FEATURE_TELEPHONY`.
+
+### Fixed
+
+- Su Fire OS 5 un intent `tel:` veniva consegnato a Skype, preinstallato e dismesso, che si
+  fermava sul login Microsoft. Ora senza modulo telefonico il dialer non viene aperto.
 
 ## [0.1.0] - 2026-12-02
 

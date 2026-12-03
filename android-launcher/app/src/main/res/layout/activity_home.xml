@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background">
 
     <!--
-      Griglia costruita a runtime in righe da due: con al massimo 6 contatti una
+      Griglia costruita a runtime in righe da due: con al massimo 6 elementi una
       RecyclerView sarebbe una dipendenza in più senza benefici (AGENTS.md §5.2).
       Lo scroll esiste per il font di sistema al 200%: le celle crescono e devono
       restare leggibili senza troncare i nomi.
@@ -25,8 +26,7 @@
                 android:id="@+id/contact_grid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone" />
+                android:orientation="vertical" />
 
             <TextView
                 android:id="@+id/empty_state"
@@ -36,7 +36,8 @@
                 android:padding="@dimen/space_l"
                 android:text="@string/home_empty"
                 android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_body" />
+                android:textSize="@dimen/text_body"
+                android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
 
@@ -53,5 +54,110 @@
         android:clickable="true"
         android:focusable="false"
         android:importantForAccessibility="no" />
+
+    <!--
+      Overlay SOS: copre la home e intercetta i tocchi. L'unica uscita è ANNULLA
+      (o il tasto Indietro), così un tocco a caso non ferma l'emergenza.
+    -->
+    <LinearLayout
+        android:id="@+id/sos_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/sos"
+        android:clickable="true"
+        android:focusable="false"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:orientation="vertical"
+        android:padding="@dimen/space_l"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/sos_countdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:textColor="@color/on_sos"
+            android:textSize="@dimen/sos_countdown"
+            android:textStyle="bold"
+            tools:text="3" />
+
+        <TextView
+            android:id="@+id/sos_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:gravity="center"
+            android:textColor="@color/on_sos"
+            android:textSize="@dimen/text_label"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/sos_cancel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:background="@drawable/bg_sos_cancel"
+            android:backgroundTint="@null"
+            android:minHeight="@dimen/touch_target"
+            android:stateListAnimator="@null"
+            android:text="@string/sos_cancel"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_action"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!--
+      Fallback senza telefono: nome e numero in grande, così una persona accanto può
+      comporre da un altro apparecchio. Nessun intent, nessun permesso.
+    -->
+    <LinearLayout
+        android:id="@+id/sos_number_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background"
+        android:clickable="true"
+        android:focusable="false"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:orientation="vertical"
+        android:padding="@dimen/space_l"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/sos_number_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/sos_number_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:gravity="center"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/sos_number"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:gravity="center"
+            android:text="@string/sos_number_hint"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/sos_number_close"
+            style="@style/Widget.SecondCare.ActionButton"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/sos_number_close" />
+    </LinearLayout>
 
 </FrameLayout>
