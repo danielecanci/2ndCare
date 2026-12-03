@@ -87,6 +87,7 @@ class HomeActivity : AppCompatActivity() {
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setupBackNavigation()
+        clearKioskPause()
 
         binding.cornerEscape.setOnClickListener {
             if (cornerTaps.register(SystemClock.elapsedRealtime())) {
@@ -488,11 +489,25 @@ class HomeActivity : AppCompatActivity() {
         setIntent(intent)
         if (!::binding.isInitialized) return
 
+        // Aprire 2ndCare è un rientro esplicito: la pausa del caregiver finisce qui.
+        clearKioskPause()
+
         // HOME premuto mentre la home è già davanti: se è rimasta aperta la schermata
         // del numero, torna alla griglia. Il countdown SOS non si annulla da qui:
         // l'emergenza resta sotto il controllo esplicito di ANNULLA.
         if (binding.sosNumberOverlay.isVisible) hideNumberOverlay()
         if (isDefaultHome()) SystemPanels.collapse(this)
+    }
+
+    /**
+     * Non azzeriamo la pausa in `onResume`: durante l'uscita verso il launcher la home
+     * può tornare visibile per un istante e cancellerebbe la pausa prima che il launcher
+     * sia davanti. La azzeriamo solo quando 2ndCare viene aperta davvero.
+     */
+    private fun clearKioskPause() {
+        if (Graph.preferences.kioskPausedUntil != 0L) {
+            Graph.preferences.kioskPausedUntil = 0L
+        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

@@ -90,7 +90,7 @@
     <!-- Schermata caregiver: uscita temporanea dal kiosk -->
     <string name="caregiver_exit_kiosk">Esci temporaneamente da 2ndCare</string>
     <string name="caregiver_exit_title">Uscire da 2ndCare?</string>
-    <string name="caregiver_exit_message">Il tablet tornerà al launcher di sistema o alle Impostazioni per 5 minuti. Allo scadere 2ndCare torna davanti.</string>
+    <string name="caregiver_exit_message">Il tablet tornerà al launcher di sistema o alle Impostazioni. La pausa finisce quando rientri in 2ndCare o dopo 5 minuti.</string>
     <string name="caregiver_exit_confirm">Esci</string>
     <string name="caregiver_exit_failed">Non riesco ad aprire il launcher di sistema. Usa il tasto Home.</string>
 </resources>

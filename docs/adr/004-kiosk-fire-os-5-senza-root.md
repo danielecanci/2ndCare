@@ -59,8 +59,8 @@ per sostituire il launcher su questa versione di Fire OS.
 5. **Il caregiver può uscire temporaneamente.** Il pulsante *Esci temporaneamente da
    2ndCare* mette Home Guard in pausa per **5 minuti** e apre il launcher Amazon o le
    Impostazioni. La pausa è un timestamp in `SharedPreferences`, quindi sopravvive anche a
-   un riavvio; allo scadere, se il tablet è ancora su un launcher, Home Guard riporta
-   2ndCare davanti da solo.
+   un riavvio; finisce quando si rientra nella home o dopo 5 minuti. Allo scadere, se il
+   tablet è ancora su un launcher, Home Guard riporta 2ndCare davanti da solo.
 6. **La configurazione è sul tablet.** La schermata caregiver mostra lo stato di Home Guard
    e un pulsante che apre `Settings.ACTION_ACCESSIBILITY_SETTINGS`; non serve ADB né PC.
 7. **Device owner e lock task restano la strada futura** per i dispositivi nuovi o dopo un

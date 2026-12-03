@@ -90,7 +90,7 @@
     <!-- Caregiver screen: temporary kiosk exit -->
     <string name="caregiver_exit_kiosk">Temporarily leave 2ndCare</string>
     <string name="caregiver_exit_title">Leave 2ndCare?</string>
-    <string name="caregiver_exit_message">The tablet will return to the system launcher or Settings for 5 minutes. After that, 2ndCare comes back to the front.</string>
+    <string name="caregiver_exit_message">The tablet will return to the system launcher or Settings. The pause ends when you come back to 2ndCare or after 5 minutes.</string>
     <string name="caregiver_exit_confirm">Leave</string>
     <string name="caregiver_exit_failed">I can\'t open the system launcher. Use the Home button.</string>
 </resources>
