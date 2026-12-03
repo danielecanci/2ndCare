@@ -54,11 +54,12 @@ app/src/main/java/org/secondcare/launcher/
 ├── core/              # Graph, Result, Limits, TapCounter, sequenza SOS
 ├── domain/            # Contact, EmergencyContacts (modelli puri)
 ├── data/              # repository JSON, foto, PIN, preferenze
+├── kiosk/             # Home Guard, chiusura tendina
 └── ui/                # HomeActivity, CaregiverActivity, PhotoCache
 ```
 
-I package `service/` e `kiosk/` previsti da `AGENTS.md` §7 verranno creati quando ci sarà
-codice da metterci: non aggiungere package vuoti.
+Il package `service/` previsto da `AGENTS.md` §7 verrà creato quando ci sarà codice da
+metterci: non aggiungere package vuoti.
 
 ## Stato
 
@@ -69,5 +70,10 @@ annullabile; senza modulo telefonico o SIM mostra nome e numero in grande, con b
 per TalkBack, invece di aprire Skype (vedi `docs/adr/003-dialer-solo-con-telefonia.md`). La
 schermata del caregiver si apre con 5 tap nell'angolo in basso a destra e un PIN, e permette di
 aggiungere o rimuovere contatti con foto, scegliere i contatti di emergenza e concedere
-`CALL_PHONE`. Promemoria e kiosk non esistono ancora. Griglia, PIN e persistenza sono
-verificati sul Fire 7 reale (PR #10); la verifica dell'SOS è in corso.
+`CALL_PHONE`. La modalità kiosk di base usa 2ndCare come launcher dedicato: Indietro non
+chiude la home, **2ndCare Home Guard** intercetta il tasto Home tramite accessibilità e il
+caregiver ha un'uscita temporanea (vedi `docs/adr/004-kiosk-fire-os-5-senza-root.md`). I
+promemoria non esistono ancora. Griglia, PIN, persistenza e SOS sono verificati sul Fire 7
+reale (PR #10 e #11); anche Home Guard e il kiosk sono verificati sullo stesso dispositivo
+(PR #13), con il ritorno in primo piano dopo il tasto Home in ~2–3 s (ritardo standard di
+Android 5.1).

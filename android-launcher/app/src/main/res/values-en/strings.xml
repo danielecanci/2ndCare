@@ -73,4 +73,24 @@
     <string name="caregiver_call_permission_explain">To start the call without any other tap, SOS needs the phone permission. Without it, SOS will show the number to dial.</string>
     <string name="caregiver_call_permission_enable">Enable direct calling</string>
     <string name="caregiver_call_permission_denied">Permission not granted. SOS will show the number to call.</string>
+
+    <!-- Home Guard: accessibility service for the Home button -->
+    <string name="home_guard_label">2ndCare Home Guard</string>
+    <string name="home_guard_description">Brings 2ndCare back to the front when the system launcher opens. It blocks the Home button on Fire OS 5. It does not read screen content.</string>
+
+    <!-- Caregiver screen: Home Guard -->
+    <string name="caregiver_home_guard_title">Blocking the Home button</string>
+    <string name="caregiver_home_guard_explain">On Fire OS 5 the Amazon launcher cannot be disabled. Enable 2ndCare Home Guard in Accessibility: it only checks which app is in the foreground, it does not read the screen.</string>
+    <string name="caregiver_home_guard_active">2ndCare Home Guard: active</string>
+    <string name="caregiver_home_guard_inactive">2ndCare Home Guard: not active</string>
+    <string name="caregiver_home_guard_paused">2ndCare Home Guard: paused (5 minutes)</string>
+    <string name="caregiver_home_guard_open">Open Accessibility</string>
+    <string name="caregiver_home_guard_settings_failed">I can\'t open Settings. Open it from the tablet menu.</string>
+
+    <!-- Caregiver screen: temporary kiosk exit -->
+    <string name="caregiver_exit_kiosk">Temporarily leave 2ndCare</string>
+    <string name="caregiver_exit_title">Leave 2ndCare?</string>
+    <string name="caregiver_exit_message">The tablet will return to the system launcher or Settings. The pause ends when you come back to 2ndCare or after 5 minutes.</string>
+    <string name="caregiver_exit_confirm">Leave</string>
+    <string name="caregiver_exit_failed">I can\'t open the system launcher. Use the Home button.</string>
 </resources>

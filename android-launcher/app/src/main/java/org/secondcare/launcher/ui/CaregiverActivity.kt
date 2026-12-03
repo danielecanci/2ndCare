@@ -9,6 +9,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -30,6 +31,7 @@ import org.secondcare.launcher.data.PhotoSampling
 import org.secondcare.launcher.databinding.ActivityCaregiverBinding
 import org.secondcare.launcher.databinding.ItemCaregiverContactBinding
 import org.secondcare.launcher.domain.Contact
+import org.secondcare.launcher.kiosk.HomeGuardService
 import java.io.IOException
 
 /**
@@ -60,11 +62,14 @@ class CaregiverActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.backButton.setOnClickListener { finish() }
+        binding.exitKiosk.setOnClickListener { confirmExitKiosk() }
+        binding.homeGuardSettings.setOnClickListener { openAccessibilitySettings() }
         binding.pinSubmit.setOnClickListener { onPinSubmit() }
         binding.choosePhoto.setOnClickListener { choosePhoto() }
         binding.saveContact.setOnClickListener { saveContact() }
         binding.callPermissionButton.setOnClickListener { requestCallPermission() }
         updateCallPermission()
+        updateHomeGuardStatus()
 
         if (preferences.pinCredential == null) {
             showPinCreation()
@@ -343,8 +348,11 @@ class CaregiverActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Il permesso può essere stato concesso o revocato dalle Impostazioni.
-        if (::binding.isInitialized) updateCallPermission()
+        // Permesso e Home Guard possono essere cambiati dalle Impostazioni.
+        if (::binding.isInitialized) {
+            updateCallPermission()
+            updateHomeGuardStatus()
+        }
     }
 
     // --- Permesso chiamata diretta -------------------------------------------
@@ -385,6 +393,88 @@ class CaregiverActivity : AppCompatActivity() {
                 Toast.LENGTH_LONG,
             ).show()
         }
+    }
+
+    // --- Home Guard e uscita temporanea --------------------------------------
+
+    private fun updateHomeGuardStatus() {
+        val enabled = HomeGuardService.isEnabled(this)
+        val paused = enabled && preferences.kioskPausedUntil > System.currentTimeMillis()
+        binding.homeGuardStatus.setText(
+            when {
+                !enabled -> R.string.caregiver_home_guard_inactive
+                paused -> R.string.caregiver_home_guard_paused
+                else -> R.string.caregiver_home_guard_active
+            },
+        )
+    }
+
+    /**
+     * Su Fire OS 5 l'accessibilità è l'unico modo per bloccare il tasto Home: apriamo
+     * direttamente la schermata di sistema, così la configurazione iniziale non richiede
+     * un PC. Al ritorno `onResume` aggiorna lo stato del servizio.
+     */
+    private fun openAccessibilitySettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        } catch (e: ActivityNotFoundException) {
+            try {
+                startActivity(Intent(Settings.ACTION_SETTINGS))
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(
+                    this,
+                    R.string.caregiver_home_guard_settings_failed,
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+    }
+
+    /**
+     * Il kiosk non è una gabbia: il caregiver deve poter tornare al sistema per
+     * aggiornamenti o manutenzione. L'uscita sta dietro al PIN e chiede conferma,
+     * così un tocco distratto non apre il launcher davanti all'anziano.
+     */
+    private fun confirmExitKiosk() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.caregiver_exit_title)
+            .setMessage(R.string.caregiver_exit_message)
+            .setNegativeButton(R.string.caregiver_cancel, null)
+            .setPositiveButton(R.string.caregiver_exit_confirm) { _, _ -> exitToSystem() }
+            .show()
+    }
+
+    /**
+     * Sul Fire OS il launcher Amazon può essere disabilitato via ADB (vedi
+     * `docs/provisioning.md` §5.1): in quel caso l'intent non risolve e si apre
+     * Impostazioni, che resta sempre raggiungibile per la manutenzione.
+     */
+    private fun exitToSystem() {
+        // Home Guard non deve riportare il tablet dentro 2ndCare mentre il familiare
+        // usa Impostazioni o il launcher Amazon. La pausa scade da sola dopo 5 minuti.
+        if (HomeGuardService.isEnabled(this)) {
+            preferences.kioskPausedUntil = System.currentTimeMillis() + HomeGuardService.PAUSE_MILLIS
+        }
+
+        val targets = arrayOf(
+            Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_HOME)
+                .setPackage(FIRE_LAUNCHER_PACKAGE),
+            Intent(Settings.ACTION_SETTINGS),
+        )
+        for (target in targets) {
+            if (target == null) continue
+            try {
+                startActivity(target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                finish()
+                return
+            } catch (e: ActivityNotFoundException) {
+                // Prova il fallback successivo.
+            } catch (e: SecurityException) {
+                // Un pacchetto disabilitato può rifiutare l'avvio: stesso fallback.
+            }
+        }
+        Toast.makeText(this, R.string.caregiver_exit_failed, Toast.LENGTH_LONG).show()
     }
 
     // --- Foto ----------------------------------------------------------------
@@ -449,6 +539,7 @@ class CaregiverActivity : AppCompatActivity() {
     private companion object {
         const val REQUEST_PHOTO = 1
         const val REQUEST_CALL_PERMISSION = 2
+        const val FIRE_LAUNCHER_PACKAGE = "com.amazon.firelauncher"
         const val MAX_ATTEMPTS = 5
         const val LOCK_MILLIS = 30_000L
         const val PHOTO_PREVIEW_DP = 64

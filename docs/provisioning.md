@@ -40,17 +40,22 @@ Per disinstallare: `adb uninstall org.secondcare.launcher`.
 
 ## 3. Impostare 2ndCare come launcher predefinito
 
-Alla prima pressione del tasto Home, Fire OS chiede quale launcher usare.
-In alternativa, da ADB:
+Alla prima pressione del tasto Home, Fire OS chiede quale launcher usare: scegli
+**2ndCare** e conferma *Sempre*.
+
+Su Android 7 e superiori la scelta si può forzare da ADB:
 
 ```bash
 adb shell cmd package set-home-activity org.secondcare.launcher/.ui.HomeActivity
 ```
 
-Se il comando non è supportato su Fire OS 5, la selezione manuale è l'unica via.
+> Su **Fire OS 5 / API 22** il comando `cmd package` non esiste e il launcher Amazon non si
+> può disabilitare via ADB. Il tasto Home si blocca con **Home Guard**, il servizio di
+> accessibilità descritto nel §5.1: la selezione manuale del launcher non basta.
 
-> **Attenzione:** impostando 2ndCare come launcher predefinito, l'utente non vede più
-> l'interfaccia Amazon. Per tornare indietro serve ADB o la *kiosk escape* (Fase 1).
+> **Attenzione:** impostando 2ndCare come launcher predefinito l'utente non vede più
+> l'interfaccia Amazon. Per la manutenzione usa l'uscita temporanea dal caregiver
+> (*Gestione contatti → Esci temporaneamente da 2ndCare*).
 
 ## 4. Disattivare le ottimizzazioni della batteria
 
@@ -62,11 +67,52 @@ adb shell dumpsys deviceidle whitelist +org.secondcare.launcher
 
 Ripetere dopo ogni aggiornamento importante del sistema.
 
-## 5. Modalità chiosco (Fase 1, prevista)
+## 5. Modalità chiosco
 
-Due livelli, in ordine di preferenza.
+Il kiosk di 2ndCare ha tre livelli. Sul **Fire 7 7ª gen (Fire OS 5, senza root)** il livello
+operativo è il **5.1**; device owner e lock task restano opzioni per dispositivi nuovi o con
+factory reset disponibile.
 
-### 5.1 Device owner — il più solido
+### 5.1 Fire OS 5 senza root: Home Guard
+
+Su Fire OS 5 il launcher Amazon è un pacchetto protetto. I tentativi di disabilitarlo da ADB
+**non funzionano**: `pm disable-user` restituisce `SecurityException: Permission Denial`,
+`pm hide` lascia lo stato nascosto a `false` e `pm set-home-activity` non esiste su API 22.
+Non è un problema di sintassi: il sistema non permette di sostituire il launcher senza root
+o device owner.
+
+2ndCare usa quindi un **servizio di accessibilità** minimale, `2ndCare Home Guard`:
+
+- ascolta solo `TYPE_WINDOW_STATE_CHANGED`;
+- legge solo il package in primo piano (`canRetrieveWindowContent=false`, nessun testo);
+- quando vede un launcher di sistema (Fire launcher o un altro launcher installato) riapre
+  `HomeActivity` con `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_REORDER_TO_FRONT`;
+- non fa rete, non registra schermate e non usa Google Play Services.
+
+Configurazione sul tablet, senza PC:
+
+1. Apri la schermata caregiver (5 tap nell'angolo + PIN).
+2. Tocca **Apri Accessibilità** nella sezione *Blocco del tasto Home*.
+3. Attiva **2ndCare Home Guard** e conferma il dialogo di sistema.
+4. Torna indietro: lo stato deve dire **2ndCare Home Guard: attivo**.
+5. Premi Home: per **2–3 secondi** compare il launcher Amazon, poi 2ndCare torna in primo
+   piano da solo. È il ritardo standard di Android 5.1 per il rilancio dopo il tasto Home,
+   non un blocco: attendere senza premere altro.
+
+**Uscita temporanea:** *Esci temporaneamente da 2ndCare* mette Home Guard in pausa e apre
+il launcher Amazon o le Impostazioni. La pausa finisce quando si rientra nella home oppure
+dopo 5 minuti; allo scadere, se il tablet è ancora sul launcher, Home Guard riporta 2ndCare
+davanti da solo. Non è un interruttore permanente: per disattivare Home Guard usa
+Accessibilità.
+
+**Ripristino:** disattiva *2ndCare Home Guard* da Accessibilità. Non serve ADB.
+
+> **Cosa copre e cosa non copre.** Home Guard impedisce al tasto Home di uscire da 2ndCare
+> e l'app chiude la tendina quando riprende il focus. Non è un kiosk completo: su API 22,
+> senza device owner, barra di stato e Impostazioni restano raggiungibili. Per la chiusura
+> totale serve il §5.2.
+
+### 5.2 Device owner — il più solido
 
 Richiede un **factory reset** e nessun account configurato.
 
@@ -81,8 +127,11 @@ Se risponde `Success`, il dispositivo è in modalità gestita e l'app può usare
 
 > Il comando **fallisce** se sul dispositivo esiste già un account o un profilo di lavoro.
 > È l'errore più comune: rifai il factory reset.
+>
+> Il componente `SecondCareDeviceAdminReceiver` **non esiste ancora**: va implementato in
+> `kiosk/` prima di usare questo comando.
 
-### 5.2 Lock task senza device owner
+### 5.3 Lock task senza device owner
 
 Funziona solo se il package è nella allowlist di sistema: su Fire OS normalmente non lo è.
 È il fallback per i dispositivi dove il device owner non è ottenibile.
@@ -102,6 +151,7 @@ comportamento corretto.
 
 - [ ] Wi-Fi configurato e stabile
 - [ ] 2ndCare impostato come launcher predefinito
+- [ ] Home Guard attivo in Accessibilità: Home resta dentro 2ndCare (§5.1)
 - [ ] Esenzione batteria attiva
 - [ ] Luminosità fissa e blocco schermo disattivato
 - [ ] Volume al massimo (il feedback sonoro è parte dell'accessibilità)

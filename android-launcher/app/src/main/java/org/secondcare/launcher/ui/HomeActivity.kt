@@ -19,6 +19,7 @@ import android.view.accessibility.AccessibilityManager
 import android.widget.LinearLayout
 import android.widget.Space
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -44,6 +45,7 @@ import org.secondcare.launcher.databinding.ItemContactBinding
 import org.secondcare.launcher.databinding.ItemSosBinding
 import org.secondcare.launcher.domain.Contact
 import org.secondcare.launcher.domain.EmergencyContacts
+import org.secondcare.launcher.kiosk.SystemPanels
 
 /**
  * Schermata unica della Fase 1 (AGENTS.md §7, §8).
@@ -77,12 +79,15 @@ class HomeActivity : AppCompatActivity() {
     private var sosContact: Contact? = null
     private var lastSosSecond = -1
     private var toneGenerator: ToneGenerator? = null
+    private var lostWindowFocus = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupBackNavigation()
+        clearKioskPause()
 
         binding.cornerEscape.setOnClickListener {
             if (cornerTaps.register(SystemClock.elapsedRealtime())) {
@@ -457,15 +462,73 @@ class HomeActivity : AppCompatActivity() {
         )
     }
 
-    // --- Ciclo di vita -------------------------------------------------------
+    // --- Ciclo di vita e kiosk ----------------------------------------------
 
-    @Suppress("DEPRECATION")
-    override fun onBackPressed() {
-        when {
-            binding.sosNumberOverlay.isVisible -> hideNumberOverlay()
-            binding.sosOverlay.isVisible -> cancelSos()
-            else -> super.onBackPressed()
+    /**
+     * Indietro non chiude mai la home: l'unica uscita è la sequenza del caregiver.
+     * Durante SOS e schermata del numero lo stesso gesto serve ad annullare o chiudere,
+     * perché l'anziano non deve restare bloccato dietro un overlay.
+     */
+    private fun setupBackNavigation() {
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    when {
+                        binding.sosNumberOverlay.isVisible -> hideNumberOverlay()
+                        binding.sosOverlay.isVisible -> cancelSos()
+                        else -> Unit
+                    }
+                }
+            },
+        )
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (!::binding.isInitialized) return
+
+        // Aprire 2ndCare è un rientro esplicito: la pausa del caregiver finisce qui.
+        clearKioskPause()
+
+        // HOME premuto mentre la home è già davanti: se è rimasta aperta la schermata
+        // del numero, torna alla griglia. Il countdown SOS non si annulla da qui:
+        // l'emergenza resta sotto il controllo esplicito di ANNULLA.
+        if (binding.sosNumberOverlay.isVisible) hideNumberOverlay()
+        if (isDefaultHome()) SystemPanels.collapse(this)
+    }
+
+    /**
+     * Non azzeriamo la pausa in `onResume`: durante l'uscita verso il launcher la home
+     * può tornare visibile per un istante e cancellerebbe la pausa prima che il launcher
+     * sia davanti. La azzeriamo solo quando 2ndCare viene aperta davvero.
+     */
+    private fun clearKioskPause() {
+        if (Graph.preferences.kioskPausedUntil != 0L) {
+            Graph.preferences.kioskPausedUntil = 0L
         }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus) {
+            lostWindowFocus = true
+            return
+        }
+        if (!lostWindowFocus) return
+        lostWindowFocus = false
+
+        // Su API 21-22 una tendina può restare sopra la home. Al ritorno del focus
+        // la chiudiamo, ma solo se siamo davvero il launcher: durante la scelta del
+        // launcher il dialogo di sistema deve poter restare visibile.
+        if (isDefaultHome()) SystemPanels.collapse(this)
+    }
+
+    private fun isDefaultHome(): Boolean {
+        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        val resolved = packageManager.resolveActivity(home, PackageManager.MATCH_DEFAULT_ONLY)
+        return resolved?.activityInfo?.packageName == packageName
     }
 
     override fun onDestroy() {

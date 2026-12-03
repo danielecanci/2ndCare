@@ -73,4 +73,24 @@
     <string name="caregiver_call_permission_explain">Per far partire la chiamata senza altri tocchi, l\'SOS ha bisogno del permesso telefono. Senza permesso mostrerà il numero da comporre.</string>
     <string name="caregiver_call_permission_enable">Abilita chiamata diretta</string>
     <string name="caregiver_call_permission_denied">Permesso non concesso. L\'SOS mostrerà il numero da chiamare.</string>
+
+    <!-- Home Guard: servizio di accessibilità per il tasto Home -->
+    <string name="home_guard_label">2ndCare Home Guard</string>
+    <string name="home_guard_description">Riporta 2ndCare in primo piano quando viene aperto il launcher di sistema. Serve a bloccare il tasto Home su Fire OS 5. Non legge il contenuto delle schermate.</string>
+
+    <!-- Schermata caregiver: Home Guard -->
+    <string name="caregiver_home_guard_title">Blocco del tasto Home</string>
+    <string name="caregiver_home_guard_explain">Su Fire OS 5 il launcher Amazon non si può disabilitare. Attiva 2ndCare Home Guard in Accessibilità: controlla solo quale app è in primo piano, non legge lo schermo.</string>
+    <string name="caregiver_home_guard_active">2ndCare Home Guard: attivo</string>
+    <string name="caregiver_home_guard_inactive">2ndCare Home Guard: non attivo</string>
+    <string name="caregiver_home_guard_paused">2ndCare Home Guard: in pausa (5 minuti)</string>
+    <string name="caregiver_home_guard_open">Apri Accessibilità</string>
+    <string name="caregiver_home_guard_settings_failed">Non riesco ad aprire le Impostazioni. Aprilo dal menu del tablet.</string>
+
+    <!-- Schermata caregiver: uscita temporanea dal kiosk -->
+    <string name="caregiver_exit_kiosk">Esci temporaneamente da 2ndCare</string>
+    <string name="caregiver_exit_title">Uscire da 2ndCare?</string>
+    <string name="caregiver_exit_message">Il tablet tornerà al launcher di sistema o alle Impostazioni. La pausa finisce quando rientri in 2ndCare o dopo 5 minuti.</string>
+    <string name="caregiver_exit_confirm">Esci</string>
+    <string name="caregiver_exit_failed">Non riesco ad aprire il launcher di sistema. Usa il tasto Home.</string>
 </resources>
