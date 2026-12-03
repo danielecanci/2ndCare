@@ -99,8 +99,9 @@ Configurazione sul tablet, senza PC:
 
 **Uscita temporanea:** *Esci temporaneamente da 2ndCare* mette Home Guard in pausa per
 5 minuti e apre il launcher Amazon o le Impostazioni. In quei 5 minuti il tasto Home non
-riporta dentro l'app; dopo, il primo evento di Home riporta a 2ndCare. La pausa non è un
-interruttore permanente: per disattivare Home Guard usa Accessibilità.
+riporta dentro l'app; allo scadere, se il tablet è ancora sul launcher, Home Guard riporta
+2ndCare davanti da solo. La pausa non è un interruttore permanente: per disattivare Home
+Guard usa Accessibilità.
 
 **Ripristino:** disattiva *2ndCare Home Guard* da Accessibilità. Non serve ADB.
 

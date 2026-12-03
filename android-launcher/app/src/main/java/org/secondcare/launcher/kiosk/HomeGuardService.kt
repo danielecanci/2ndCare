@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityManager
@@ -24,7 +26,11 @@ import org.secondcare.launcher.ui.HomeActivity
  */
 class HomeGuardService : AccessibilityService() {
 
+    private val handler = Handler(Looper.getMainLooper())
+
     private var lastLaunchAt = 0L
+    private var lastForegroundPackage: String? = null
+    private var pauseCheckScheduled = false
 
     private val launcherPackages: Set<String> by lazy {
         val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
@@ -34,23 +40,57 @@ class HomeGuardService : AccessibilityService() {
         installed + FIRE_LAUNCHER_PACKAGE
     }
 
+    /**
+     * Alla scadenza della pausa non arriva un nuovo evento di finestra: se il tablet è
+     * rimasto sul launcher, senza questo controllo resterebbe lì finché qualcuno non
+     * preme Home. Il messaggio è uno solo e non tiene sveglio il dispositivo.
+     */
+    private val resumeAfterPause = Runnable {
+        pauseCheckScheduled = false
+        val foreground = lastForegroundPackage ?: return@Runnable
+        if (shouldReturnHome(foreground)) launchHome()
+    }
+
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val foreground = event.packageName?.toString() ?: return
+        lastForegroundPackage = foreground
 
-        val elapsed = SystemClock.elapsedRealtime()
-        if (lastLaunchAt != 0L && elapsed - lastLaunchAt < LAUNCH_DEBOUNCE_MILLIS) return
+        if (foreground == packageName) {
+            cancelPauseCheck()
+            return
+        }
 
-        val shouldReturn = HomeGuardPolicy.shouldReturnHome(
+        if (shouldReturnHome(foreground)) {
+            launchHome()
+        } else {
+            schedulePauseCheck(foreground)
+        }
+    }
+
+    override fun onInterrupt() {
+        // Il servizio non ha operazioni in corso: reagisce solo agli eventi di finestra.
+    }
+
+    override fun onDestroy() {
+        cancelPauseCheck()
+        super.onDestroy()
+    }
+
+    private fun shouldReturnHome(foreground: String): Boolean =
+        HomeGuardPolicy.shouldReturnHome(
             foregroundPackage = foreground,
             ownPackage = packageName,
             launcherPackages = launcherPackages,
             pausedUntil = Graph.preferences.kioskPausedUntil,
             now = System.currentTimeMillis(),
         )
-        if (!shouldReturn) return
 
+    private fun launchHome() {
+        val elapsed = SystemClock.elapsedRealtime()
+        if (lastLaunchAt != 0L && elapsed - lastLaunchAt < LAUNCH_DEBOUNCE_MILLIS) return
         lastLaunchAt = elapsed
+
         val intent = Intent(this, HomeActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
         }
@@ -63,8 +103,18 @@ class HomeGuardService : AccessibilityService() {
         }
     }
 
-    override fun onInterrupt() {
-        // Il servizio non ha operazioni in corso: reagisce solo agli eventi di finestra.
+    private fun schedulePauseCheck(foreground: String) {
+        if (pauseCheckScheduled || foreground !in launcherPackages) return
+        val pausedUntil = Graph.preferences.kioskPausedUntil
+        val remaining = pausedUntil - System.currentTimeMillis()
+        if (remaining <= 0L) return
+        pauseCheckScheduled = true
+        handler.postDelayed(resumeAfterPause, remaining)
+    }
+
+    private fun cancelPauseCheck() {
+        pauseCheckScheduled = false
+        handler.removeCallbacks(resumeAfterPause)
     }
 
     companion object {

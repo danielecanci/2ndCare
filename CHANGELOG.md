@@ -46,7 +46,8 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
   primo piano e riporta 2ndCare davanti quando compare il launcher di sistema. Su Fire OS 5
   è l'unico modo senza root, perché il launcher Amazon non si può disabilitare via ADB.
 - Schermata caregiver: stato di Home Guard, pulsante che apre le Impostazioni di
-  Accessibilità e pausa di 5 minuti quando si esce temporaneamente.
+  Accessibilità e pausa di 5 minuti quando si esce temporaneamente. Alla scadenza, se il
+  tablet è ancora sul launcher, Home Guard riporta 2ndCare davanti da solo.
 - Permesso normale `EXPAND_STATUS_BAR`, usato solo per chiudere la tendina di sistema:
   nessun prompt e nessun accesso a dati.
 - `ADR-002`: preferenze con `SharedPreferences` dietro wrapper, DataStore escluso.
