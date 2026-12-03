@@ -14,6 +14,13 @@
     -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
 
+    <!--
+      Permesso normale (nessun prompt, nessun dato): serve solo a chiudere la tendina
+      di sistema quando la home riprende il focus. Su Fire OS 5 StatusBarManager non
+      ha un'API pubblica, quindi la chiamata passa da reflection ed è best effort.
+    -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+
     <!-- Il tablet può non avere un modulo telefonico: l'app deve restare installabile. -->
     <uses-feature
         android:name="android.hardware.telephony"

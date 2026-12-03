@@ -40,8 +40,10 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 - Test unitari JVM su modello, codec, repository, PIN, campionamento foto, 5 tap, sequenza
   SOS e piano di chiamata (76 test).
 - Modalità kiosk di base: `HomeActivity` resta l'unico launcher (`singleTask`), il tasto
-  Indietro non chiude la home, tendine e popup vengono chiusi al ritorno del focus (best
-  effort su API 21–30) e il caregiver ha un'uscita temporanea protetta dal PIN.
+  Indietro non chiude la home, la tendina di sistema viene chiusa al ritorno del focus
+  (best effort su API 21–30) e il caregiver ha un'uscita temporanea protetta dal PIN.
+- Permesso normale `EXPAND_STATUS_BAR`, usato solo per chiudere la tendina di sistema:
+  nessun prompt e nessun accesso a dati.
 - Provisioning senza root per Fire OS 5: comandi ADB per disabilitare e ripristinare
   `com.amazon.firelauncher`, così il tasto Home resta dentro 2ndCare.
 - `ADR-002`: preferenze con `SharedPreferences` dietro wrapper, DataStore escluso.

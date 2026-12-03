@@ -34,9 +34,11 @@ ADB, **senza root**. Una volta disabilitato, l'unico handler dell'intent `HOME` 
    intercetta il gesto: chiude l'overlay del numero o annulla il countdown SOS, altrimenti
    non fa nulla. L'unica uscita è la sequenza a 5 tap più PIN.
 3. **`onNewIntent` e `onWindowFocusChanged` sono usati come rete di sicurezza.** Quando la
-   home torna in primo piano chiude la schermata del numero rimasta aperta e invia
-   `ACTION_CLOSE_SYSTEM_DIALOGS` (solo sotto API 31) per chiudere tendine e pannelli di
-   sistema. Il broadcast viene inviato **solo se 2ndCare è davvero il launcher predefinito**:
+   home torna in primo piano chiude la schermata del numero rimasta aperta e, tramite
+   `SystemPanels`, richiama `StatusBarManager.collapsePanels()` per chiudere la tendina di
+   sistema. Non esiste un'API pubblica: la chiamata passa da reflection, richiede il
+   permesso **normale** `EXPAND_STATUS_BAR` (nessun prompt, nessun accesso a dati) e sotto
+   API 31 è best effort. Viene tentata **solo se 2ndCare è davvero il launcher predefinito**:
    durante la scelta del launcher il dialogo di sistema deve restare visibile.
 4. **Il caregiver ha un'uscita esplicita** nella schermata di gestione: *Esci temporaneamente
    da 2ndCare* apre il launcher Amazon se disponibile, altrimenti le Impostazioni. L'azione
@@ -55,13 +57,17 @@ ADB, **senza root**. Una volta disabilitato, l'unico handler dell'intent `HOME` 
 - Home e Indietro non portano più al launcher Amazon: il tablet resta su 2ndCare.
 - L'uscita per manutenzione è esplicita, protetta e reversibile: il kiosk non è una gabbia.
 - Il provisioning è una sequenza ADB copiabile, ripetibile e documentata.
-- Nessuna nuova dipendenza, nessun permesso nuovo, nessun SDK di terze parti.
+- Nessuna nuova dipendenza e nessun SDK di terze parti; un solo permesso **normale**,
+  `EXPAND_STATUS_BAR`, che non dà accesso a dati e non richiede prompt.
 
 ### Negative / costi
 
 - **Non è un kiosk completo.** Su API 22, senza device owner, la barra di stato, le
   Impostazioni e il pannello notifiche restano raggiungibili con gesti di sistema. La
-  chiusura delle tendine è un *best effort*, non un blocco.
+  chiusura della tendina è un *best effort*, non un blocco.
+- **La chiusura della tendina usa un'API nascosta** (`StatusBarManager.collapsePanels()`)
+  via reflection. Su Android 12+ le API nascoste sono limitate: lì la chiamata è un no-op
+  e il codice non deve contare su di essa per la sicurezza.
 - Disabilitare il launcher Amazon è una modifica **fuori dall'app**: un aggiornamento di
   Fire OS può riabilitarla e va riapplicata.
 - Se il tablet resta senza un handler `HOME` (per esempio 2ndCare disinstallata), serve ADB
@@ -90,5 +96,6 @@ ADB, **senza root**. Una volta disabilitato, l'unico handler dell'intent `HOME` 
 - `AGENTS.md` §9 (modalità chiosco e ciclo di vita)
 - `docs/provisioning.md` §3 e §5.1
 - `ui/HomeActivity.kt` (back, `onNewIntent`, `onWindowFocusChanged`)
+- `kiosk/SystemPanels.kt` (chiusura best effort della tendina)
 - `ui/CaregiverActivity.kt` (uscita temporanea)
 - `memory.md` §7 (sessione 9), §8 (prossimi passi)

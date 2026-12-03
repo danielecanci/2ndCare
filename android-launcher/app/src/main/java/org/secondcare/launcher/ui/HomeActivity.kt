@@ -9,7 +9,6 @@ import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.telephony.TelephonyManager
@@ -46,6 +45,7 @@ import org.secondcare.launcher.databinding.ItemContactBinding
 import org.secondcare.launcher.databinding.ItemSosBinding
 import org.secondcare.launcher.domain.Contact
 import org.secondcare.launcher.domain.EmergencyContacts
+import org.secondcare.launcher.kiosk.SystemPanels
 
 /**
  * Schermata unica della Fase 1 (AGENTS.md §7, §8).
@@ -492,7 +492,7 @@ class HomeActivity : AppCompatActivity() {
         // del numero, torna alla griglia. Il countdown SOS non si annulla da qui:
         // l'emergenza resta sotto il controllo esplicito di ANNULLA.
         if (binding.sosNumberOverlay.isVisible) hideNumberOverlay()
-        if (isDefaultHome()) closeSystemDialogs()
+        if (isDefaultHome()) SystemPanels.collapse(this)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -504,21 +504,10 @@ class HomeActivity : AppCompatActivity() {
         if (!lostWindowFocus) return
         lostWindowFocus = false
 
-        // Su API 21-22 una tendina o un popup può restare sopra la home. Al ritorno
-        // del focus la chiudiamo, ma solo se siamo davvero il launcher: durante la
-        // scelta del launcher il dialogo di sistema deve poter restare visibile.
-        if (isDefaultHome()) closeSystemDialogs()
-    }
-
-    /**
-     * Best effort: su API 21-30 chiede a SystemUI di chiudere tendina e pannelli;
-     * da Android 12 il broadcast è ignorato per le app normali. La prova sul Fire 7
-     * è ancora da fare, quindi non lo consideriamo una garanzia.
-     */
-    @Suppress("DEPRECATION")
-    private fun closeSystemDialogs() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return
-        sendBroadcast(Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS))
+        // Su API 21-22 una tendina può restare sopra la home. Al ritorno del focus
+        // la chiudiamo, ma solo se siamo davvero il launcher: durante la scelta del
+        // launcher il dialogo di sistema deve poter restare visibile.
+        if (isDefaultHome()) SystemPanels.collapse(this)
     }
 
     private fun isDefaultHome(): Boolean {
