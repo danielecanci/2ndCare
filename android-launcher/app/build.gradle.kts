@@ -47,6 +47,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            // La release pubblica è firmata con la chiave di debug (decisione 7 in
+            // memory.md): serve a misurare R8 e il cold start su hardware reale.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
