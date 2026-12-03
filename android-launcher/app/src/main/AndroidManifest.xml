@@ -31,6 +31,9 @@
             <action android:name="android.intent.action.DIAL" />
             <data android:scheme="tel" />
         </intent>
+
+        <!-- Il caregiver deve poter tornare al launcher Amazon per manutenzione. -->
+        <package android:name="com.amazon.firelauncher" />
     </queries>
 
     <application

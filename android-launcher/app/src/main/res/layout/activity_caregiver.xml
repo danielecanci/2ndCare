@@ -205,6 +205,13 @@
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>
+
+        <!-- Manutenzione: riporta al launcher di sistema o alle Impostazioni. -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/exit_kiosk"
+            style="@style/Widget.SecondCare.SmallButton"
+            android:layout_marginTop="@dimen/space_m"
+            android:text="@string/caregiver_exit_kiosk" />
     </LinearLayout>
 
     <androidx.appcompat.widget.AppCompatButton

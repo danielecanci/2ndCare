@@ -9,6 +9,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -60,6 +61,7 @@ class CaregiverActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.backButton.setOnClickListener { finish() }
+        binding.exitKiosk.setOnClickListener { confirmExitKiosk() }
         binding.pinSubmit.setOnClickListener { onPinSubmit() }
         binding.choosePhoto.setOnClickListener { choosePhoto() }
         binding.saveContact.setOnClickListener { saveContact() }
@@ -387,6 +389,49 @@ class CaregiverActivity : AppCompatActivity() {
         }
     }
 
+    // --- Uscita temporanea ---------------------------------------------------
+
+    /**
+     * Il kiosk non è una gabbia: il caregiver deve poter tornare al sistema per
+     * aggiornamenti o manutenzione. L'uscita sta dietro al PIN e chiede conferma,
+     * così un tocco distratto non apre il launcher davanti all'anziano.
+     */
+    private fun confirmExitKiosk() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.caregiver_exit_title)
+            .setMessage(R.string.caregiver_exit_message)
+            .setNegativeButton(R.string.caregiver_cancel, null)
+            .setPositiveButton(R.string.caregiver_exit_confirm) { _, _ -> exitToSystem() }
+            .show()
+    }
+
+    /**
+     * Sul Fire OS il launcher Amazon può essere disabilitato via ADB (vedi
+     * `docs/provisioning.md` §5.1): in quel caso l'intent non risolve e si apre
+     * Impostazioni, che resta sempre raggiungibile per la manutenzione.
+     */
+    private fun exitToSystem() {
+        val targets = arrayOf(
+            Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_HOME)
+                .setPackage(FIRE_LAUNCHER_PACKAGE),
+            Intent(Settings.ACTION_SETTINGS),
+        )
+        for (target in targets) {
+            if (target == null) continue
+            try {
+                startActivity(target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                finish()
+                return
+            } catch (e: ActivityNotFoundException) {
+                // Prova il fallback successivo.
+            } catch (e: SecurityException) {
+                // Un pacchetto disabilitato può rifiutare l'avvio: stesso fallback.
+            }
+        }
+        Toast.makeText(this, R.string.caregiver_exit_failed, Toast.LENGTH_LONG).show()
+    }
+
     // --- Foto ----------------------------------------------------------------
 
     @Suppress("DEPRECATION")
@@ -449,6 +494,7 @@ class CaregiverActivity : AppCompatActivity() {
     private companion object {
         const val REQUEST_PHOTO = 1
         const val REQUEST_CALL_PERMISSION = 2
+        const val FIRE_LAUNCHER_PACKAGE = "com.amazon.firelauncher"
         const val MAX_ATTEMPTS = 5
         const val LOCK_MILLIS = 30_000L
         const val PHOTO_PREVIEW_DP = 64

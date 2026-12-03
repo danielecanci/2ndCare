@@ -104,6 +104,9 @@ da 1 GB di RAM, gira ovunque.
 - una schermata caregiver raggiungibile con 5 tap nell'angolo e protetta da PIN, per
   aggiungere e rimuovere contatti con foto, scegliere i contatti di emergenza e concedere
   `CALL_PHONE`;
+- una modalità kiosk di base: 2ndCare resta l'unico launcher (il launcher Amazon si
+  disabilita via ADB senza root), il tasto Indietro non chiude la home e il caregiver ha
+  un'uscita temporanea protetta dal PIN;
 - la documentazione di provisioning per il Fire 7 7ª gen.
 
 `caregiver-web/` resta un segnaposto intenzionale fino alla Fase 2.
@@ -114,7 +117,8 @@ in build debug. Il dispositivo di riferimento è supportato davvero, non solo su
 Griglia contatti, foto, PIN caregiver e persistenza dopo il riavvio sono stati verificati sul
 Fire 7 reale (PR #10). Anche l'SOS è stato verificato sullo stesso dispositivo (PR #11):
 pressione di 2 secondi, countdown annullabile e, senza modulo telefonico, nome e numero in
-grande con beep al posto del dialer.
+grande con beep al posto del dialer. La modalità kiosk è implementata e documentata; la
+prova sul Fire 7 è il prossimo passo.
 
 ### Build rapida
 

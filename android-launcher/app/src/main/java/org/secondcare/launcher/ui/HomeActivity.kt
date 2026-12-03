@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.telephony.TelephonyManager
@@ -19,6 +20,7 @@ import android.view.accessibility.AccessibilityManager
 import android.widget.LinearLayout
 import android.widget.Space
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -77,12 +79,14 @@ class HomeActivity : AppCompatActivity() {
     private var sosContact: Contact? = null
     private var lastSosSecond = -1
     private var toneGenerator: ToneGenerator? = null
+    private var lostWindowFocus = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setupBackNavigation()
 
         binding.cornerEscape.setOnClickListener {
             if (cornerTaps.register(SystemClock.elapsedRealtime())) {
@@ -457,15 +461,70 @@ class HomeActivity : AppCompatActivity() {
         )
     }
 
-    // --- Ciclo di vita -------------------------------------------------------
+    // --- Ciclo di vita e kiosk ----------------------------------------------
 
-    @Suppress("DEPRECATION")
-    override fun onBackPressed() {
-        when {
-            binding.sosNumberOverlay.isVisible -> hideNumberOverlay()
-            binding.sosOverlay.isVisible -> cancelSos()
-            else -> super.onBackPressed()
+    /**
+     * Indietro non chiude mai la home: l'unica uscita è la sequenza del caregiver.
+     * Durante SOS e schermata del numero lo stesso gesto serve ad annullare o chiudere,
+     * perché l'anziano non deve restare bloccato dietro un overlay.
+     */
+    private fun setupBackNavigation() {
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    when {
+                        binding.sosNumberOverlay.isVisible -> hideNumberOverlay()
+                        binding.sosOverlay.isVisible -> cancelSos()
+                        else -> Unit
+                    }
+                }
+            },
+        )
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (!::binding.isInitialized) return
+
+        // HOME premuto mentre la home è già davanti: se è rimasta aperta la schermata
+        // del numero, torna alla griglia. Il countdown SOS non si annulla da qui:
+        // l'emergenza resta sotto il controllo esplicito di ANNULLA.
+        if (binding.sosNumberOverlay.isVisible) hideNumberOverlay()
+        if (isDefaultHome()) closeSystemDialogs()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus) {
+            lostWindowFocus = true
+            return
         }
+        if (!lostWindowFocus) return
+        lostWindowFocus = false
+
+        // Su API 21-22 una tendina o un popup può restare sopra la home. Al ritorno
+        // del focus la chiudiamo, ma solo se siamo davvero il launcher: durante la
+        // scelta del launcher il dialogo di sistema deve poter restare visibile.
+        if (isDefaultHome()) closeSystemDialogs()
+    }
+
+    /**
+     * Best effort: su API 21-30 chiede a SystemUI di chiudere tendina e pannelli;
+     * da Android 12 il broadcast è ignorato per le app normali. La prova sul Fire 7
+     * è ancora da fare, quindi non lo consideriamo una garanzia.
+     */
+    @Suppress("DEPRECATION")
+    private fun closeSystemDialogs() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return
+        sendBroadcast(Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS))
+    }
+
+    private fun isDefaultHome(): Boolean {
+        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        val resolved = packageManager.resolveActivity(home, PackageManager.MATCH_DEFAULT_ONLY)
+        return resolved?.activityInfo?.packageName == packageName
     }
 
     override fun onDestroy() {

@@ -39,8 +39,14 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
   (solo con modulo telefonico) o mostra il numero.
 - Test unitari JVM su modello, codec, repository, PIN, campionamento foto, 5 tap, sequenza
   SOS e piano di chiamata (76 test).
+- Modalità kiosk di base: `HomeActivity` resta l'unico launcher (`singleTask`), il tasto
+  Indietro non chiude la home, tendine e popup vengono chiusi al ritorno del focus (best
+  effort su API 21–30) e il caregiver ha un'uscita temporanea protetta dal PIN.
+- Provisioning senza root per Fire OS 5: comandi ADB per disabilitare e ripristinare
+  `com.amazon.firelauncher`, così il tasto Home resta dentro 2ndCare.
 - `ADR-002`: preferenze con `SharedPreferences` dietro wrapper, DataStore escluso.
 - `ADR-003`: il dialer si apre solo sui dispositivi con `FEATURE_TELEPHONY`.
+- `ADR-004`: kiosk su Fire OS 5 senza root, con launcher unico e uscita caregiver.
 
 ### Fixed
 

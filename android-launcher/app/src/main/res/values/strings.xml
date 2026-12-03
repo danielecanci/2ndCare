@@ -73,4 +73,11 @@
     <string name="caregiver_call_permission_explain">Per far partire la chiamata senza altri tocchi, l\'SOS ha bisogno del permesso telefono. Senza permesso mostrerà il numero da comporre.</string>
     <string name="caregiver_call_permission_enable">Abilita chiamata diretta</string>
     <string name="caregiver_call_permission_denied">Permesso non concesso. L\'SOS mostrerà il numero da chiamare.</string>
+
+    <!-- Schermata caregiver: uscita temporanea dal kiosk -->
+    <string name="caregiver_exit_kiosk">Esci temporaneamente da 2ndCare</string>
+    <string name="caregiver_exit_title">Uscire da 2ndCare?</string>
+    <string name="caregiver_exit_message">Il tablet tornerà al launcher di sistema o alle Impostazioni. Per rientrare, apri 2ndCare o premi Home.</string>
+    <string name="caregiver_exit_confirm">Esci</string>
+    <string name="caregiver_exit_failed">Non riesco ad aprire il launcher di sistema. Usa il tasto Home.</string>
 </resources>

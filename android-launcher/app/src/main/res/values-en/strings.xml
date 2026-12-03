@@ -73,4 +73,11 @@
     <string name="caregiver_call_permission_explain">To start the call without any other tap, SOS needs the phone permission. Without it, SOS will show the number to dial.</string>
     <string name="caregiver_call_permission_enable">Enable direct calling</string>
     <string name="caregiver_call_permission_denied">Permission not granted. SOS will show the number to call.</string>
+
+    <!-- Caregiver screen: temporary kiosk exit -->
+    <string name="caregiver_exit_kiosk">Temporarily leave 2ndCare</string>
+    <string name="caregiver_exit_title">Leave 2ndCare?</string>
+    <string name="caregiver_exit_message">The tablet will return to the system launcher or Settings. To come back, open 2ndCare or press Home.</string>
+    <string name="caregiver_exit_confirm">Leave</string>
+    <string name="caregiver_exit_failed">I can\'t open the system launcher. Use the Home button.</string>
 </resources>
