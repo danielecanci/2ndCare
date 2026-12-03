@@ -16,8 +16,6 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
   build debug, nessun crash. `minSdk 21` confermato sul dispositivo di riferimento.
 - Griglia contatti, foto ridimensionate, accesso caregiver con PIN e persistenza dopo il
   riavvio verificati sul Fire 7 reale (PR #10): nessun crash.
-- Su Fire OS 5 senza modulo telefonico l'app non apre Skype: mostra nome e numero in
-  grande, sia per l'SOS sia per il tocco su un contatto.
 
 ### Added
 
