@@ -95,7 +95,9 @@ Configurazione sul tablet, senza PC:
 2. Tocca **Apri Accessibilità** nella sezione *Blocco del tasto Home*.
 3. Attiva **2ndCare Home Guard** e conferma il dialogo di sistema.
 4. Torna indietro: lo stato deve dire **2ndCare Home Guard: attivo**.
-5. Premi Home: 2ndCare deve restare o tornare in primo piano.
+5. Premi Home: per **2–3 secondi** compare il launcher Amazon, poi 2ndCare torna in primo
+   piano da solo. È il ritardo standard di Android 5.1 per il rilancio dopo il tasto Home,
+   non un blocco: attendere senza premere altro.
 
 **Uscita temporanea:** *Esci temporaneamente da 2ndCare* mette Home Guard in pausa e apre
 il launcher Amazon o le Impostazioni. La pausa finisce quando si rientra nella home oppure

@@ -19,6 +19,12 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 - SOS verificato sul Fire 7 reale (PR #11, APK della run CI `47002287408`): pressione di 2 s,
   countdown annullabile, scadenza senza SIM con nome e numero in grande e beep, nessuna
   apertura di Skype; con VoiceView attivo l'hold viene saltato e parte il countdown.
+- Modalità kiosk e **2ndCare Home Guard** verificate sul Fire 7 reale (PR #13, APK della run CI
+  `47131290758`): tutti gli 8 punti della checklist passano, nessun crash. Premendo Home il
+  launcher Amazon resta visibile per **circa 2–3 secondi**, poi 2ndCare torna in primo piano
+  da solo: è il ritardo standard di Android 5.1 per il rilancio dopo il tasto Home, non
+  un'attesa di 2ndCare. Anche la pausa del caregiver scade correttamente e il tablet rientra
+  nel kiosk da solo.
 
 ### Added
 
@@ -44,7 +50,9 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
   (best effort su API 21–30) e il caregiver ha un'uscita temporanea protetta dal PIN.
 - **2ndCare Home Guard**: `AccessibilityService` minimale che osserva solo il package in
   primo piano e riporta 2ndCare davanti quando compare il launcher di sistema. Su Fire OS 5
-  è l'unico modo senza root, perché il launcher Amazon non si può disabilitare via ADB.
+  è l'unico modo senza root, perché il launcher Amazon non si può disabilitare via ADB. Dopo
+  il tasto Home il ritorno in primo piano richiede ~2–3 s (comportamento standard di
+  Android 5.1 / Fire OS 5).
 - Schermata caregiver: stato di Home Guard, pulsante che apre le Impostazioni di
   Accessibilità e pausa quando si esce temporaneamente. La pausa finisce quando si rientra
   nella home o dopo 5 minuti; allo scadere, se il tablet è ancora sul launcher, Home Guard

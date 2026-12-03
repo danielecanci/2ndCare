@@ -117,8 +117,10 @@ in build debug. Il dispositivo di riferimento è supportato davvero, non solo su
 Griglia contatti, foto, PIN caregiver e persistenza dopo il riavvio sono stati verificati sul
 Fire 7 reale (PR #10). Anche l'SOS è stato verificato sullo stesso dispositivo (PR #11):
 pressione di 2 secondi, countdown annullabile e, senza modulo telefonico, nome e numero in
-grande con beep al posto del dialer. La modalità kiosk è implementata e documentata; la
-prova di Home Guard sul Fire 7 è il prossimo passo.
+grande con beep al posto del dialer. La modalità kiosk è verificata sullo stesso Fire 7
+(PR #13): tutti gli 8 punti della checklist passano; premendo Home il launcher Amazon resta
+visibile per **circa 2–3 secondi**, poi 2ndCare torna in primo piano da solo (ritardo standard
+di Android 5.1, non dell'app).
 
 ### Build rapida
 

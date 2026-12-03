@@ -74,4 +74,6 @@ aggiungere o rimuovere contatti con foto, scegliere i contatti di emergenza e co
 chiude la home, **2ndCare Home Guard** intercetta il tasto Home tramite accessibilità e il
 caregiver ha un'uscita temporanea (vedi `docs/adr/004-kiosk-fire-os-5-senza-root.md`). I
 promemoria non esistono ancora. Griglia, PIN, persistenza e SOS sono verificati sul Fire 7
-reale (PR #10 e #11); la verifica di Home Guard è in corso.
+reale (PR #10 e #11); anche Home Guard e il kiosk sono verificati sullo stesso dispositivo
+(PR #13), con il ritorno in primo piano dopo il tasto Home in ~2–3 s (ritardo standard di
+Android 5.1).

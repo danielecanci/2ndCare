@@ -93,8 +93,30 @@ per sostituire il launcher su questa versione di Fire OS.
   servizio, il blocco del tasto Home decade; non c'è modo di auto-riattivarlo senza root.
 - **La pausa di 5 minuti è un compromesso.** Se il caregiver esce e non rientra, dopo la
   scadenza il tablet può restare sul launcher Amazon finché qualcuno non preme Home.
-- La verifica sul Fire 7 reale del nuovo servizio è ancora da fare: questa ADR descrive il
-  comportamento implementato, non un esito misurato.
+- **Il ritorno in primo piano non è istantaneo.** Premendo Home il launcher Amazon resta
+  visibile per **circa 2–3 secondi**, poi Home Guard riporta 2ndCare davanti. È il ritardo
+  standard di Android 5.1 per il rilancio di un'activity dopo la pressione del tasto Home,
+  non un'attesa introdotta da 2ndCare; il debounce del servizio aggiunge al massimo 500 ms.
+  Su Android più recenti il comportamento può essere più rapido.
+
+## Verifica sul dispositivo
+
+Tutti gli 8 punti della checklist della PR #13 sono stati provati sul **Fire 7 7ª gen reale**
+(Fire OS 5.6 / Android 5.1 / API 22, senza root), con l'APK della run CI `47131290758`:
+
+| # | Verifica | Esito |
+|---|---|---|
+| 1 | Caregiver → **Apri Accessibilità** → attivazione di *2ndCare Home Guard* | ✅ |
+| 2 | Stato **2ndCare Home Guard: attivo** nella schermata caregiver | ✅ |
+| 3 | Tasto Home: 2ndCare torna in primo piano da solo (launcher Amazon visibile ~2–3 s) | ✅ |
+| 4 | Indietro sulla griglia principale: bloccato, non esce dall'app | ✅ |
+| 5 | Indietro durante countdown SOS o schermata numero: annulla/chiude, non esce | ✅ |
+| 6 | Tendina di sistema: si chiude tornando sulla home | ✅ |
+| 7 | *Esci temporaneamente*: apre il launcher Amazon / Impostazioni senza rientrare subito | ✅ |
+| 8 | Pausa: rientro prima dei 5 minuti la termina subito; alla scadenza 2ndCare torna davanti. Disattivando Home Guard da Accessibilità il tasto Home torna al launcher Amazon | ✅ |
+
+Nessun crash. Il comportamento del punto 8 conferma che la pausa non è una via di fuga
+permanente: allo scadere il dispositivo rientra da solo nel kiosk.
 
 ## Alternative scartate
 
