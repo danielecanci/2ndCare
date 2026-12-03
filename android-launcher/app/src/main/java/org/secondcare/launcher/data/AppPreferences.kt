@@ -51,11 +51,22 @@ class AppPreferences(context: Context) {
             preferences.edit().putString(KEY_EMERGENCY_CONTACT_IDS, IdListCodec.encode(value)).apply()
         }
 
+    /**
+     * Timestamp epoch ms fino al quale Home Guard non deve riportare 2ndCare in primo piano.
+     * Serve all'uscita temporanea del caregiver; `0` = nessuna pausa.
+     */
+    var kioskPausedUntil: Long
+        get() = preferences.getLong(KEY_KIOSK_PAUSED_UNTIL, 0L)
+        set(value) {
+            preferences.edit().putLong(KEY_KIOSK_PAUSED_UNTIL, value).apply()
+        }
+
     private companion object {
         const val FILE_NAME = "secondcare_preferences"
         const val KEY_PIN_SALT = "caregiver_pin_salt"
         const val KEY_PIN_HASH = "caregiver_pin_hash"
         const val KEY_PIN_LOCKED_UNTIL = "caregiver_pin_locked_until"
         const val KEY_EMERGENCY_CONTACT_IDS = "emergency_contact_ids"
+        const val KEY_KIOSK_PAUSED_UNTIL = "kiosk_paused_until"
     }
 }

@@ -49,12 +49,12 @@ Su Android 7 e superiori la scelta si può forzare da ADB:
 adb shell cmd package set-home-activity org.secondcare.launcher/.ui.HomeActivity
 ```
 
-> Su **Fire OS 5 / API 22** il comando `cmd package` non esiste. La selezione manuale è
-> l'unica via, oppure si disabilita il launcher Amazon come descritto nel §5.1: resta
-> 2ndCare come unico handler di Home e la scelta non serve più.
+> Su **Fire OS 5 / API 22** il comando `cmd package` non esiste e il launcher Amazon non si
+> può disabilitare via ADB. Il tasto Home si blocca con **Home Guard**, il servizio di
+> accessibilità descritto nel §5.1: la selezione manuale del launcher non basta.
 
 > **Attenzione:** impostando 2ndCare come launcher predefinito l'utente non vede più
-> l'interfaccia Amazon. Per tornare indietro serve ADB o l'uscita temporanea dal caregiver
+> l'interfaccia Amazon. Per la manutenzione usa l'uscita temporanea dal caregiver
 > (*Gestione contatti → Esci temporaneamente da 2ndCare*).
 
 ## 4. Disattivare le ottimizzazioni della batteria
@@ -73,52 +73,41 @@ Il kiosk di 2ndCare ha tre livelli. Sul **Fire 7 7ª gen (Fire OS 5, senza root)
 operativo è il **5.1**; device owner e lock task restano opzioni per dispositivi nuovi o con
 factory reset disponibile.
 
-### 5.1 Fire OS 5 senza root: disabilitare il launcher Amazon
+### 5.1 Fire OS 5 senza root: Home Guard
 
-2ndCare dichiara già l'intent `HOME` e `singleTask`. Se il launcher Amazon viene disabilitato
-per l'utente, resta 2ndCare come unico handler di Home: il tasto Home non può più uscire
-dall'app. Non serve root e non serve alcun factory reset.
+Su Fire OS 5 il launcher Amazon è un pacchetto protetto. I tentativi di disabilitarlo da ADB
+**non funzionano**: `pm disable-user` restituisce `SecurityException: Permission Denial`,
+`pm hide` lascia lo stato nascosto a `false` e `pm set-home-activity` non esiste su API 22.
+Non è un problema di sintassi: il sistema non permette di sostituire il launcher senza root
+o device owner.
 
-```bash
-# 1. Verifica che il pacchetto esista
-adb shell pm list packages | findstr firelauncher   # Windows
-adb shell pm list packages | grep firelauncher      # Linux / macOS
+2ndCare usa quindi un **servizio di accessibilità** minimale, `2ndCare Home Guard`:
 
-# 2. Disabilita il launcher Amazon per l'utente corrente
-adb shell pm disable-user --user 0 com.amazon.firelauncher
+- ascolta solo `TYPE_WINDOW_STATE_CHANGED`;
+- legge solo il package in primo piano (`canRetrieveWindowContent=false`, nessun testo);
+- quando vede un launcher di sistema (Fire launcher o un altro launcher installato) riapre
+  `HomeActivity` con `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_REORDER_TO_FRONT`;
+- non fa rete, non registra schermate e non usa Google Play Services.
 
-# 3. Verifica: deve comparire tra i pacchetti disabilitati
-adb shell pm list packages -d
-# package:com.amazon.firelauncher
+Configurazione sul tablet, senza PC:
 
-# 4. Prova il tasto Home (oppure invialo da ADB)
-adb shell input keyevent KEYCODE_HOME
-```
+1. Apri la schermata caregiver (5 tap nell'angolo + PIN).
+2. Tocca **Apri Accessibilità** nella sezione *Blocco del tasto Home*.
+3. Attiva **2ndCare Home Guard** e conferma il dialogo di sistema.
+4. Torna indietro: lo stato deve dire **2ndCare Home Guard: attivo**.
+5. Premi Home: 2ndCare deve restare o tornare in primo piano.
 
-Se `pm disable-user` risponde con un errore (alcune build Fire OS proteggono il pacchetto),
-usa il fallback:
+**Uscita temporanea:** *Esci temporaneamente da 2ndCare* mette Home Guard in pausa per
+5 minuti e apre il launcher Amazon o le Impostazioni. In quei 5 minuti il tasto Home non
+riporta dentro l'app; dopo, il primo evento di Home riporta a 2ndCare. La pausa non è un
+interruttore permanente: per disattivare Home Guard usa Accessibilità.
 
-```bash
-adb shell pm hide --user 0 com.amazon.firelauncher
-```
+**Ripristino:** disattiva *2ndCare Home Guard* da Accessibilità. Non serve ADB.
 
-**Ripristino** — da fare prima di un aggiornamento di Fire OS o della disinstallazione di
-2ndCare:
-
-```bash
-adb shell pm enable com.amazon.firelauncher
-adb shell pm unhide com.amazon.firelauncher
-adb shell am start -n com.amazon.firelauncher/.Launcher
-```
-
-Se dopo il ripristino il tablet sembra senza home, riavvialo o reinstalla il launcher Amazon.
-Un aggiornamento di Fire OS può riabilitare il pacchetto: ricontrolla `pm list packages -d`
-dopo ogni aggiornamento.
-
-> **Cosa copre e cosa non copre.** Con il launcher Amazon disabilitato, Home e Indietro non
-> escono da 2ndCare; l'app prova anche a chiudere le tendine di sistema quando riprende il
-> focus. Non è un kiosk completo: su API 22, senza device owner, la barra di stato e le
-> Impostazioni di sistema restano raggiungibili. Per la chiusura totale serve il §5.2.
+> **Cosa copre e cosa non copre.** Home Guard impedisce al tasto Home di uscire da 2ndCare
+> e l'app chiude la tendina quando riprende il focus. Non è un kiosk completo: su API 22,
+> senza device owner, barra di stato e Impostazioni restano raggiungibili. Per la chiusura
+> totale serve il §5.2.
 
 ### 5.2 Device owner — il più solido
 
@@ -159,7 +148,7 @@ comportamento corretto.
 
 - [ ] Wi-Fi configurato e stabile
 - [ ] 2ndCare impostato come launcher predefinito
-- [ ] Launcher Amazon disabilitato: Home resta dentro 2ndCare (§5.1)
+- [ ] Home Guard attivo in Accessibilità: Home resta dentro 2ndCare (§5.1)
 - [ ] Esenzione batteria attiva
 - [ ] Luminosità fissa e blocco schermo disattivato
 - [ ] Volume al massimo (il feedback sonoro è parte dell'accessibilità)

@@ -41,6 +41,12 @@
 
         <!-- Il caregiver deve poter tornare al launcher Amazon per manutenzione. -->
         <package android:name="com.amazon.firelauncher" />
+
+        <!-- Home Guard deve vedere tutti i launcher installati per riconoscerli. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
     </queries>
 
     <application
@@ -90,6 +96,26 @@
             android:exported="false"
             android:label="@string/caregiver_title"
             android:windowSoftInputMode="adjustResize" />
+
+        <!--
+          Home Guard: su Fire OS 5 il launcher Amazon è protetto e non si può disabilitare
+          via ADB. Il servizio osserva solo il package in primo piano e riporta 2ndCare
+          davanti quando compare un launcher. Non legge il contenuto delle schermate.
+        -->
+        <service
+            android:name=".kiosk.HomeGuardService"
+            android:exported="true"
+            android:label="@string/home_guard_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/home_guard_service" />
+        </service>
     </application>
 
 </manifest>

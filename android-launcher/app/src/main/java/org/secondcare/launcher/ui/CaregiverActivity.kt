@@ -31,6 +31,7 @@ import org.secondcare.launcher.data.PhotoSampling
 import org.secondcare.launcher.databinding.ActivityCaregiverBinding
 import org.secondcare.launcher.databinding.ItemCaregiverContactBinding
 import org.secondcare.launcher.domain.Contact
+import org.secondcare.launcher.kiosk.HomeGuardService
 import java.io.IOException
 
 /**
@@ -62,11 +63,13 @@ class CaregiverActivity : AppCompatActivity() {
 
         binding.backButton.setOnClickListener { finish() }
         binding.exitKiosk.setOnClickListener { confirmExitKiosk() }
+        binding.homeGuardSettings.setOnClickListener { openAccessibilitySettings() }
         binding.pinSubmit.setOnClickListener { onPinSubmit() }
         binding.choosePhoto.setOnClickListener { choosePhoto() }
         binding.saveContact.setOnClickListener { saveContact() }
         binding.callPermissionButton.setOnClickListener { requestCallPermission() }
         updateCallPermission()
+        updateHomeGuardStatus()
 
         if (preferences.pinCredential == null) {
             showPinCreation()
@@ -345,8 +348,11 @@ class CaregiverActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Il permesso può essere stato concesso o revocato dalle Impostazioni.
-        if (::binding.isInitialized) updateCallPermission()
+        // Permesso e Home Guard possono essere cambiati dalle Impostazioni.
+        if (::binding.isInitialized) {
+            updateCallPermission()
+            updateHomeGuardStatus()
+        }
     }
 
     // --- Permesso chiamata diretta -------------------------------------------
@@ -389,7 +395,40 @@ class CaregiverActivity : AppCompatActivity() {
         }
     }
 
-    // --- Uscita temporanea ---------------------------------------------------
+    // --- Home Guard e uscita temporanea --------------------------------------
+
+    private fun updateHomeGuardStatus() {
+        val enabled = HomeGuardService.isEnabled(this)
+        val paused = enabled && preferences.kioskPausedUntil > System.currentTimeMillis()
+        binding.homeGuardStatus.setText(
+            when {
+                !enabled -> R.string.caregiver_home_guard_inactive
+                paused -> R.string.caregiver_home_guard_paused
+                else -> R.string.caregiver_home_guard_active
+            },
+        )
+    }
+
+    /**
+     * Su Fire OS 5 l'accessibilità è l'unico modo per bloccare il tasto Home: apriamo
+     * direttamente la schermata di sistema, così la configurazione iniziale non richiede
+     * un PC. Al ritorno `onResume` aggiorna lo stato del servizio.
+     */
+    private fun openAccessibilitySettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        } catch (e: ActivityNotFoundException) {
+            try {
+                startActivity(Intent(Settings.ACTION_SETTINGS))
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(
+                    this,
+                    R.string.caregiver_home_guard_settings_failed,
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+    }
 
     /**
      * Il kiosk non è una gabbia: il caregiver deve poter tornare al sistema per
@@ -411,6 +450,12 @@ class CaregiverActivity : AppCompatActivity() {
      * Impostazioni, che resta sempre raggiungibile per la manutenzione.
      */
     private fun exitToSystem() {
+        // Home Guard non deve riportare il tablet dentro 2ndCare mentre il familiare
+        // usa Impostazioni o il launcher Amazon. La pausa scade da sola dopo 5 minuti.
+        if (HomeGuardService.isEnabled(this)) {
+            preferences.kioskPausedUntil = System.currentTimeMillis() + HomeGuardService.PAUSE_MILLIS
+        }
+
         val targets = arrayOf(
             Intent(Intent.ACTION_MAIN)
                 .addCategory(Intent.CATEGORY_HOME)

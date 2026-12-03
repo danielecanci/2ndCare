@@ -203,6 +203,38 @@
                         android:textSize="@dimen/text_label"
                         android:visibility="gone" />
                 </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/caregiver_home_guard_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/caregiver_home_guard_explain"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_label" />
+
+                <TextView
+                    android:id="@+id/home_guard_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_label"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/home_guard_settings"
+                    style="@style/Widget.SecondCare.SmallButton"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/caregiver_home_guard_open" />
             </LinearLayout>
         </ScrollView>
 
