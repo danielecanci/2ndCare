@@ -16,6 +16,9 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
   build debug, nessun crash. `minSdk 21` confermato sul dispositivo di riferimento.
 - Griglia contatti, foto ridimensionate, accesso caregiver con PIN e persistenza dopo il
   riavvio verificati sul Fire 7 reale (PR #10): nessun crash.
+- SOS verificato sul Fire 7 reale (PR #11, APK della run CI `47002287408`): pressione di 2 s,
+  countdown annullabile, scadenza senza SIM con nome e numero in grande e beep, nessuna
+  apertura di Skype; con VoiceView attivo l'hold viene saltato e parte il countdown.
 
 ### Added
 

@@ -112,8 +112,9 @@ da 1 GB di RAM, gira ovunque.
 e riavvio su **Amazon Fire 7 7ª gen con Fire OS 5** — nessun crash, avvio a freddo 1623 ms
 in build debug. Il dispositivo di riferimento è supportato davvero, non solo sulla carta.
 Griglia contatti, foto, PIN caregiver e persistenza dopo il riavvio sono stati verificati sul
-Fire 7 reale (PR #10). L'SOS è compilato e coperto da test JVM; la sua verifica sul Fire 7 è
-in corso.
+Fire 7 reale (PR #10). Anche l'SOS è stato verificato sullo stesso dispositivo (PR #11):
+pressione di 2 secondi, countdown annullabile e, senza modulo telefonico, nome e numero in
+grande con beep al posto del dialer.
 
 ### Build rapida
 
