@@ -70,7 +70,7 @@ annullabile; senza modulo telefonico o SIM mostra nome e numero in grande, con b
 per TalkBack, invece di aprire Skype (vedi `docs/adr/003-dialer-solo-con-telefonia.md`). La
 schermata del caregiver si apre con 5 tap nell'angolo in basso a destra e un PIN, e permette di
 aggiungere o rimuovere contatti con foto, scegliere i contatti di emergenza e concedere
-`CALL_PHONE`. La modalità kiosk di base tiene 2ndCare come unico launcher: Indietro non
+`CALL_PHONE`. La modalità kiosk di base usa 2ndCare come launcher dedicato: Indietro non
 chiude la home, **2ndCare Home Guard** intercetta il tasto Home tramite accessibilità e il
 caregiver ha un'uscita temporanea (vedi `docs/adr/004-kiosk-fire-os-5-senza-root.md`). I
 promemoria non esistono ancora. Griglia, PIN, persistenza e SOS sono verificati sul Fire 7
