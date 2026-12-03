@@ -38,8 +38,8 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 - Permesso `CALL_PHONE` richiesto dalla schermata caregiver; se manca, l'SOS apre il dialer
   (solo con modulo telefonico) o mostra il numero.
 - Test unitari JVM su modello, codec, repository, PIN, campionamento foto, 5 tap, sequenza
-  SOS e piano di chiamata (76 test).
-- Modalità kiosk di base: `HomeActivity` resta l'unico launcher (`singleTask`), il tasto
+  SOS, piano di chiamata e Home Guard (82 test).
+- Modalità kiosk di base: `HomeActivity` è il launcher dedicato (`singleTask`), il tasto
   Indietro non chiude la home, la tendina di sistema viene chiusa al ritorno del focus
   (best effort su API 21–30) e il caregiver ha un'uscita temporanea protetta dal PIN.
 - **2ndCare Home Guard**: `AccessibilityService` minimale che osserva solo il package in
