@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
@@ -74,6 +76,7 @@ class HomeActivity : AppCompatActivity() {
     private var sosTicker: Job? = null
     private var sosContact: Contact? = null
     private var lastSosSecond = -1
+    private var toneGenerator: ToneGenerator? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -138,8 +141,13 @@ class HomeActivity : AppCompatActivity() {
     private fun createTile(contact: Contact, parent: LinearLayout): ItemContactBinding {
         val tile = ItemContactBinding.inflate(layoutInflater, parent, false)
         tile.name.text = contact.name
-        // TalkBack: "Chiama Maria", non solo "Maria".
-        tile.root.contentDescription = getString(R.string.contact_call_description, contact.name)
+        // TalkBack deve dire cosa succede davvero: su un Fire senza telefono il tocco
+        // mostra il numero, non apre Skype.
+        val canDial = currentCapabilities().canOpenDialer
+        tile.root.contentDescription = getString(
+            if (canDial) R.string.contact_call_description else R.string.contact_number_description,
+            contact.name,
+        )
         tile.root.setOnClickListener { dial(contact) }
 
         showInitial(tile, contact)
@@ -163,14 +171,16 @@ class HomeActivity : AppCompatActivity() {
         tile.photo.isVisible = false
     }
 
+    /**
+     * Tocco normale su un contatto: il dialer si apre solo se il dispositivo ha un modulo
+     * telefonico. Su un Fire 7 senza SIM `tel:` viene catturato da Skype, che è dismesso e
+     * si ferma sul login Microsoft: meglio mostrare il numero in grande.
+     */
     private fun dial(contact: Contact) {
-        // ACTION_DIAL non richiede permessi e funziona anche senza modulo telefonico;
-        // su un Fire senza dialer l'assenza dell'app viene gestita, non nascosta.
-        val intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", contact.phoneNumber, null))
-        try {
-            startActivity(intent)
-        } catch (e: ActivityNotFoundException) {
-            showMessage(R.string.contact_call_failed)
+        when (val plan = SosDialPlan.forContactTap(contact, currentCapabilities())) {
+            is SosDialPlan.Dial -> startPhoneIntent(Intent.ACTION_DIAL, plan)
+            is SosDialPlan.ShowNumber -> showNumber(plan)
+            else -> showMessage(R.string.contact_call_failed)
         }
     }
 
@@ -353,6 +363,7 @@ class HomeActivity : AppCompatActivity() {
         binding.sosNumberValue.text = plan.phoneNumber
         binding.sosNumberOverlay.isVisible = true
         setHomeAccessible(false)
+        playAttentionTone()
     }
 
     private fun hideNumberOverlay() {
@@ -368,6 +379,28 @@ class HomeActivity : AppCompatActivity() {
         }
         binding.contactGrid.importantForAccessibility = mode
         binding.emptyState.importantForAccessibility = mode
+    }
+
+    /**
+     * Beep breve quando compare il numero: l'anziano può non accorgersi del cambio di
+     * schermata, ma sente che è successo qualcosa. È un rinforzo, non l'unico feedback:
+     * nome e numero restano in grande. Se l'audio non è disponibile si prosegue.
+     */
+    private fun playAttentionTone() {
+        var generator = toneGenerator
+        if (generator == null) {
+            generator = try {
+                ToneGenerator(AudioManager.STREAM_MUSIC, TONE_VOLUME)
+            } catch (e: RuntimeException) {
+                null
+            }
+            toneGenerator = generator
+        }
+        try {
+            generator?.startTone(ToneGenerator.TONE_PROP_BEEP2, TONE_MILLIS)
+        } catch (e: RuntimeException) {
+            // Audio non disponibile: resta il feedback visivo.
+        }
     }
 
     private fun currentCapabilities(): DeviceCapabilities {
@@ -437,6 +470,8 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         stopSosTicker()
+        toneGenerator?.release()
+        toneGenerator = null
         super.onDestroy()
     }
 
@@ -448,5 +483,7 @@ class HomeActivity : AppCompatActivity() {
         const val COLUMNS = 2
         const val PHOTO_TARGET_DP = 120
         const val TICK_MILLIS = 100L
+        const val TONE_VOLUME = 80
+        const val TONE_MILLIS = 250
     }
 }

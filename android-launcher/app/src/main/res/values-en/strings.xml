@@ -5,6 +5,7 @@
     <!-- Elderly home -->
     <string name="home_empty">No contacts yet. Ask a family member to add one.</string>
     <string name="contact_call_description">Call %1$s</string>
+    <string name="contact_number_description">Show %1$s\'s number</string>
     <string name="contact_call_failed">I can\'t make the call. Try again.</string>
     <string name="contacts_read_failed">I can\'t read the contact list. Try again.</string>
 

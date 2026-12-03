@@ -16,4 +16,14 @@ data class DeviceCapabilities(
     /** Chiamata diretta: serve telefono, SIM pronta e permesso `CALL_PHONE`. */
     val canCallDirectly: Boolean
         get() = hasTelephony && hasSim && canPlaceCalls
+
+    /**
+     * Il dialer va aperto **solo** se il dispositivo ha davvero un modulo telefonico.
+     *
+     * Su Fire OS 5 senza telefono `resolveActivity(ACTION_DIAL)` trova comunque Skype,
+     * registrato su `tel:` ma dismesso: apre il login Microsoft e blocca l'anziano.
+     * `hasDialer` da solo non basta a distinguere un telefono da un tablet Wi-Fi.
+     */
+    val canOpenDialer: Boolean
+        get() = hasTelephony && hasDialer
 }

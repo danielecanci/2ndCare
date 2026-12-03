@@ -5,6 +5,7 @@
     <!-- Home dell\'anziano -->
     <string name="home_empty">Nessun contatto. Chiedi a un familiare di aggiungerne uno.</string>
     <string name="contact_call_description">Chiama %1$s</string>
+    <string name="contact_number_description">Mostra il numero di %1$s</string>
     <string name="contact_call_failed">Non riesco a chiamare. Riprova.</string>
     <string name="contacts_read_failed">Non riesco a leggere la rubrica. Riprova.</string>
 

@@ -39,10 +39,11 @@ class SosDialPlanTest {
     }
 
     @Test
-    fun `a device without telephony falls back to the dialer`() {
+    fun `without telephony the number is shown even if an app handles tel`() {
+        // Fire OS 5: Skype si registra su tel: anche senza modulo telefonico. Non va aperto.
         val plan = SosDialPlan.forContact(maria, capabilities(hasTelephony = false))
 
-        assertTrue(plan is SosDialPlan.Dial)
+        assertTrue(plan is SosDialPlan.ShowNumber)
     }
 
     @Test
@@ -67,6 +68,27 @@ class SosDialPlanTest {
     @Test
     fun `without sim and without a dialer the number is shown`() {
         val plan = SosDialPlan.forContact(maria, capabilities(hasSim = false, hasDialer = false))
+
+        assertTrue(plan is SosDialPlan.ShowNumber)
+    }
+
+    @Test
+    fun `a contact tap never places a direct call`() {
+        val plan = SosDialPlan.forContactTap(maria, capabilities())
+
+        assertTrue(plan is SosDialPlan.Dial)
+    }
+
+    @Test
+    fun `a contact tap without telephony shows the number`() {
+        val plan = SosDialPlan.forContactTap(maria, capabilities(hasTelephony = false))
+
+        assertTrue(plan is SosDialPlan.ShowNumber)
+    }
+
+    @Test
+    fun `a contact tap without a dialer shows the number`() {
+        val plan = SosDialPlan.forContactTap(maria, capabilities(hasDialer = false))
 
         assertTrue(plan is SosDialPlan.ShowNumber)
     }
