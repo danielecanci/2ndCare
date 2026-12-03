@@ -63,10 +63,11 @@ codice da metterci: non aggiungere package vuoti.
 ## Stato
 
 Fase 1 in corso. La home mostra una griglia con la tessera SOS e al massimo 5 contatti, con
-foto o iniziale, e chiama con un tocco tramite `ACTION_DIAL`. L'SOS richiede una pressione di
-2 secondi e un countdown di 3 secondi annullabile; se il dispositivo non ha telefono, SIM o
-dialer (Fire 7), mostra il numero in grande invece di fallire. La schermata del caregiver si
-apre con 5 tap nell'angolo in basso a destra e un PIN, e permette di aggiungere o rimuovere
-contatti con foto, scegliere i contatti di emergenza e concedere `CALL_PHONE`. Promemoria e
-kiosk non esistono ancora. La verifica sul Fire 7 di griglia, PIN e SOS è in corso: fino ad
-allora non considerare queste funzioni "verificate su hardware".
+foto o iniziale, e chiama con un tocco tramite `ACTION_DIAL` solo se il dispositivo dichiara
+`FEATURE_TELEPHONY`. L'SOS richiede una pressione di 2 secondi e un countdown di 3 secondi
+annullabile; senza modulo telefonico o SIM mostra nome e numero in grande, con beep e annuncio
+per TalkBack, invece di aprire Skype (vedi `docs/adr/003-dialer-solo-con-telefonia.md`). La
+schermata del caregiver si apre con 5 tap nell'angolo in basso a destra e un PIN, e permette di
+aggiungere o rimuovere contatti con foto, scegliere i contatti di emergenza e concedere
+`CALL_PHONE`. Promemoria e kiosk non esistono ancora. Griglia, PIN e persistenza sono
+verificati sul Fire 7 reale (PR #10); la verifica dell'SOS è in corso.

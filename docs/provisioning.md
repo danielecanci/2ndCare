@@ -87,7 +87,18 @@ Se risponde `Success`, il dispositivo è in modalità gestita e l'app può usare
 Funziona solo se il package è nella allowlist di sistema: su Fire OS normalmente non lo è.
 È il fallback per i dispositivi dove il device owner non è ottenibile.
 
-## 6. Checklist finale
+## 6. Nota di campo: Skype su Fire OS 5
+
+Sul Fire 7 7ª gen (solo Wi-Fi) un `Intent.ACTION_DIAL` con `tel:` **non** apre un dialer:
+Fire OS lo consegna a Skype, preinstallato e dismesso, che si ferma sul login Microsoft.
+`resolveActivity` restituisce Skype, quindi la sola presenza di un handler non basta.
+
+2ndCare evita il problema: se il dispositivo non dichiara `FEATURE_TELEPHONY`, non lancia
+mai `ACTION_DIAL` e mostra nome e numero in grande, sia per l'SOS sia per i contatti
+(vedi ADR-003). Quando provi a mano su Fire 7, non aspettarti il dialer: è il
+comportamento corretto.
+
+## 7. Checklist finale
 
 - [ ] Wi-Fi configurato e stabile
 - [ ] 2ndCare impostato come launcher predefinito
