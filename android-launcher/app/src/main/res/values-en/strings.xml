@@ -44,6 +44,12 @@
     <string name="caregiver_add_title">Add a contact</string>
     <string name="caregiver_name_hint">Name</string>
     <string name="caregiver_phone_hint">Phone number</string>
+    <string name="caregiver_wifi_hint">Wi-Fi address (e.g. sip:name@example.org)</string>
+    <string name="caregiver_wifi_invalid">Enter a valid SIP address, for example sip:name@example.org, or leave it blank.</string>
+    <string name="caregiver_wifi_edit">Edit Wi-Fi</string>
+    <string name="caregiver_wifi_edit_description">Edit %1$s\'s Wi-Fi address</string>
+    <string name="caregiver_wifi_edit_title">%1$s\'s Wi-Fi address</string>
+    <string name="caregiver_wifi_save">Save</string>
     <string name="caregiver_choose_photo">Choose photo</string>
     <string name="caregiver_photo_chosen">Photo chosen</string>
     <string name="caregiver_photo_preview">Preview of the chosen photo</string>

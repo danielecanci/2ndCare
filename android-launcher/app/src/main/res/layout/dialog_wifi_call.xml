@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/space_m">
+
+    <EditText
+        android:id="@+id/wifi_call_input"
+        style="@style/Widget.SecondCare.Input"
+        android:hint="@string/caregiver_wifi_hint"
+        android:inputType="textUri"
+        android:maxLength="255" />
+
+    <TextView
+        android:id="@+id/wifi_call_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_m"
+        android:textColor="@color/error"
+        android:textSize="@dimen/text_label"
+        android:visibility="gone" />
+</LinearLayout>

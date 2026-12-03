@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.media.ToneGenerator
+import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
@@ -148,9 +149,13 @@ class HomeActivity : AppCompatActivity() {
         tile.name.text = contact.name
         // TalkBack deve dire cosa succede davvero: su un Fire senza telefono il tocco
         // mostra il numero, non apre Skype.
-        val canDial = currentCapabilities().canOpenDialer
+        val plan = SosDialPlan.forContactTap(contact, currentCapabilities())
         tile.root.contentDescription = getString(
-            if (canDial) R.string.contact_call_description else R.string.contact_number_description,
+            if (plan is SosDialPlan.Dial || plan is SosDialPlan.WifiCall) {
+                R.string.contact_call_description
+            } else {
+                R.string.contact_number_description
+            },
             contact.name,
         )
         tile.root.setOnClickListener { dial(contact) }
@@ -182,11 +187,8 @@ class HomeActivity : AppCompatActivity() {
      * si ferma sul login Microsoft: meglio mostrare il numero in grande.
      */
     private fun dial(contact: Contact) {
-        when (val plan = SosDialPlan.forContactTap(contact, currentCapabilities())) {
-            is SosDialPlan.Dial -> startPhoneIntent(Intent.ACTION_DIAL, plan)
-            is SosDialPlan.ShowNumber -> showNumber(plan)
-            else -> showMessage(R.string.contact_call_failed)
-        }
+        val plan = SosDialPlan.forContactTap(contact, currentCapabilities())
+        if (plan == null) showMessage(R.string.contact_call_failed) else launchPlan(plan)
     }
 
     // --- SOS -----------------------------------------------------------------
@@ -408,6 +410,7 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
+    @Suppress("DEPRECATION")
     private fun currentCapabilities(): DeviceCapabilities {
         val hasTelephony = packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
         val hasSim = if (hasTelephony) {
@@ -426,12 +429,25 @@ class HomeActivity : AppCompatActivity() {
             dialIntent,
             PackageManager.MATCH_DEFAULT_ONLY,
         ) != null
+        val connectivity = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+        val hasNetwork = connectivity?.activeNetworkInfo?.isConnected == true
+        val hasWifiCallApp = try {
+            val client = packageManager.getPackageInfo(LINPHONE_PACKAGE, 0)
+            client.versionCode == LINPHONE_VERSION_CODE && packageManager.resolveActivity(
+                wifiCallIntent("sip:test@example.org"),
+                PackageManager.MATCH_DEFAULT_ONLY,
+            ) != null
+        } catch (e: PackageManager.NameNotFoundException) {
+            false
+        }
 
         return DeviceCapabilities(
             hasTelephony = hasTelephony,
             hasSim = hasSim,
             canPlaceCalls = canPlaceCalls,
             hasDialer = hasDialer,
+            hasNetwork = hasNetwork,
+            hasWifiCallApp = hasWifiCallApp,
         )
     }
 
@@ -439,7 +455,27 @@ class HomeActivity : AppCompatActivity() {
         when (plan) {
             is SosDialPlan.Call -> startPhoneIntent(Intent.ACTION_CALL, plan)
             is SosDialPlan.Dial -> startPhoneIntent(Intent.ACTION_DIAL, plan)
+            is SosDialPlan.WifiCall -> startWifiCall(plan)
             is SosDialPlan.ShowNumber -> showNumber(plan)
+        }
+    }
+
+    private fun wifiCallIntent(uri: String): Intent =
+        Intent(LINPHONE_CALL_ACTION).setPackage(LINPHONE_PACKAGE).putExtra("NumberToCall", uri)
+
+    private fun startWifiCall(plan: SosDialPlan.WifiCall) {
+        val fallback = SosDialPlan.ShowNumber(plan.contactName, plan.phoneNumber)
+        val capabilities = currentCapabilities()
+        if (!capabilities.hasNetwork || !capabilities.hasWifiCallApp) {
+            showNumber(fallback)
+            return
+        }
+        try {
+            startActivity(wifiCallIntent(plan.uri))
+        } catch (e: ActivityNotFoundException) {
+            showNumber(fallback)
+        } catch (e: SecurityException) {
+            showNumber(fallback)
         }
     }
 
@@ -548,5 +584,8 @@ class HomeActivity : AppCompatActivity() {
         const val TICK_MILLIS = 100L
         const val TONE_VOLUME = 80
         const val TONE_MILLIS = 250
+        const val LINPHONE_PACKAGE = "org.linphone"
+        const val LINPHONE_CALL_ACTION = "org.linphone.intent.action.CallLaunched"
+        const val LINPHONE_VERSION_CODE = 4310
     }
 }

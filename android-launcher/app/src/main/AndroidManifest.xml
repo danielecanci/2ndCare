@@ -6,6 +6,8 @@
       (vedi AGENTS.md §11): il dispositivo è di una persona fragile.
     -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Network availability is checked before handing an SOS to the SIP client. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!--
       Chiamata diretta dall'SOS. Senza questo permesso l'app apre il dialer e l'anziano
@@ -34,6 +36,7 @@
       `resolveActivity` non vede il dialer e l'SOS sceglierebbe il fallback sbagliato.
     -->
     <queries>
+        <package android:name="org.linphone" />
         <intent>
             <action android:name="android.intent.action.DIAL" />
             <data android:scheme="tel" />
