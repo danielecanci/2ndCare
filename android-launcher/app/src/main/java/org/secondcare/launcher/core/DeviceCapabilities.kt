@@ -12,6 +12,8 @@ data class DeviceCapabilities(
     val hasSim: Boolean,
     val canPlaceCalls: Boolean,
     val hasDialer: Boolean,
+    val hasNetwork: Boolean = false,
+    val hasWifiCallApp: Boolean = false,
 ) {
     /** Chiamata diretta: serve telefono, SIM pronta e permesso `CALL_PHONE`. */
     val canCallDirectly: Boolean

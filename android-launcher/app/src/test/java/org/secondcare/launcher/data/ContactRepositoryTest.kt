@@ -137,4 +137,38 @@ class ContactRepositoryTest {
         assertEquals(10, stored.size)
         assertEquals((1..10).map { "Persona $it" }.toSet(), stored.map { it.name }.toSet())
     }
+
+    @Test
+    fun `wifi address can be added updated and cleared without changing other fields`() = runBlocking {
+        val repository = repository()
+        val contact = repository.add("Maria", "333", "photo.jpg", " sip:maria@example.org ").requireValue()
+        assertEquals("sip:maria@example.org", contact.wifiCallUri)
+
+        repository.updateWifiCallUri(contact.id, "sip:other@example.org").requireValue()
+        val updated = repository().refresh().requireValue().single()
+        assertEquals(contact.copy(wifiCallUri = "sip:other@example.org"), updated)
+
+        repository.updateWifiCallUri(contact.id, "").requireValue()
+        assertNull(repository().refresh().requireValue().single().wifiCallUri)
+    }
+
+    @Test
+    fun `invalid wifi address and unknown contact do not modify storage`() = runBlocking {
+        val repository = repository()
+        val contact = repository.add("Maria", "333").requireValue()
+        val before = storedFile().readText()
+        assertEquals(
+            Result.Reason.INVALID_INPUT,
+            repository.updateWifiCallUri(contact.id, "https://example.org").requireFailure().reason,
+        )
+        assertEquals(
+            Result.Reason.NOT_FOUND,
+            repository.updateWifiCallUri("missing", "sip:maria@example.org").requireFailure().reason,
+        )
+        assertEquals(
+            Result.Reason.INVALID_INPUT,
+            repository.add("Other", "444", wifiCallUri = "sip:bad").requireFailure().reason,
+        )
+        assertEquals(before, storedFile().readText())
+    }
 }

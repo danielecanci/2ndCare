@@ -37,10 +37,10 @@ funzionamento anche offline per le funzioni locali.
 
 | Funzione | Fase | Note |
 |---|---|---|
-| Chiamata rapida ai familiari (foto grandi) | 1 | Rubrica curata dal caregiver |
+| Chiamata rapida ai familiari (foto grandi) | 1 | Rubrica curata dal caregiver; su Wi-Fi tramite client SIP esterno |
 | Promemoria farmaci e appuntamenti | 1 | Locali, con sveglia anche a schermo spento |
 | Pulsante SOS | 1 | Chiamata + notifica ai contatti |
-| Videochiamata semplificata | 2 | WebRTC, senza account |
+| Videochiamata semplificata | 2 | WebRTC integrato, senza account; oggi possibile via client SIP esterno |
 | Pannello caregiver (web) | 2 | Stato dispositivo, configurazione remota |
 | Rilevamento cadute | 3 | Solo se l'hardware lo consente |
 
@@ -107,20 +107,31 @@ da 1 GB di RAM, gira ovunque.
 - una modalità kiosk di base: il tasto Indietro non chiude la home, il tasto Home viene
   intercettato da **2ndCare Home Guard** (servizio di accessibilità che osserva solo il
   package in primo piano) e il caregiver ha un'uscita temporanea protetta dal PIN;
-- la documentazione di provisioning per il Fire 7 7ª gen.
+- le **chiamate Wi-Fi senza SIM** tramite Linphone 4.3.1 installato a parte: indirizzo SIP
+  opzionale per contatto, avvio diretto da contatto e da SOS, con fallback a nome e numero
+  quando client, rete o indirizzo non sono disponibili (integrazione sperimentale, vedi
+  [`docs/adr/005-chiamate-wifi-senza-sim.md`](docs/adr/005-chiamate-wifi-senza-sim.md));
+- la documentazione di provisioning per il Fire 7 7ª gen, incluse le impostazioni audio,
+  trasporto e codec del client SIP.
 
 `caregiver-web/` resta un segnaposto intenzionale fino alla Fase 2.
 
 **Verificato su hardware reale:** installazione, avvio, rotazione, font al 200%, VoiceView
 e riavvio su **Amazon Fire 7 7ª gen con Fire OS 5** — nessun crash, avvio a freddo 1623 ms
-in build debug. Il dispositivo di riferimento è supportato davvero, non solo sulla carta.
+in build debug e **473–925 ms in build release** (R8 full mode, APK da 0,95 MB, PSS 20 MB
+con rubrica vuota). Il dispositivo di riferimento è supportato davvero, non solo sulla carta.
 Griglia contatti, foto, PIN caregiver e persistenza dopo il riavvio sono stati verificati sul
 Fire 7 reale (PR #10). Anche l'SOS è stato verificato sullo stesso dispositivo (PR #11):
 pressione di 2 secondi, countdown annullabile e, senza modulo telefonico, nome e numero in
 grande con beep al posto del dialer. La modalità kiosk è verificata sullo stesso Fire 7
 (PR #13): tutti gli 8 punti della checklist passano; premendo Home il launcher Amazon resta
 visibile per **circa 2–3 secondi**, poi 2ndCare torna in primo piano da solo (ritardo standard
-di Android 5.1, non dell'app).
+di Android 5.1, non dell'app). Anche le **chiamate Wi-Fi** sono state verificate sullo stesso
+Fire 7 (PR #14) con Linphone 4.3.1: audio e video bidirezionali, avvio diretto da contatto e
+da SOS, Home Guard che non interrompe la conversazione e ritorno pulito a 2ndCare. Servono
+trasporto, cifratura media e codec allineati tra i due client per evitare l'errore SIP 488;
+per l'altoparlante debole del tablet il guadagno di riproduzione di Linphone va a +10/+15 dB
+(dettagli in `docs/adr/005-chiamate-wifi-senza-sim.md`).
 
 ### Build rapida
 

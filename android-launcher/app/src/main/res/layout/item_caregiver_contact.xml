@@ -71,6 +71,13 @@
             android:text="@string/caregiver_emergency_add" />
 
         <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/edit_wifi"
+            style="@style/Widget.SecondCare.SmallButton"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:text="@string/caregiver_wifi_edit" />
+
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/remove"
             style="@style/Widget.SecondCare.SmallButton"
             android:layout_width="wrap_content"

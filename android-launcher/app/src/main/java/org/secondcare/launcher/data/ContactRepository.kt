@@ -9,6 +9,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.secondcare.launcher.core.Result
+import org.secondcare.launcher.core.WifiCallAddress
 import org.secondcare.launcher.domain.Contact
 import java.io.File
 import java.io.IOException
@@ -61,10 +62,14 @@ class ContactRepository(
         name: String,
         phoneNumber: String,
         photoPath: String? = null,
+        wifiCallUri: String? = null,
     ): Result<Contact> {
         val cleanName = name.trim()
         val cleanPhone = phoneNumber.trim()
-        if (cleanName.isEmpty() || cleanPhone.isEmpty()) {
+        val cleanWifi = wifiCallUri?.trim()?.takeIf { it.isNotEmpty() }
+        if (cleanName.isEmpty() || cleanPhone.isEmpty() ||
+            (cleanWifi != null && !WifiCallAddress.isValid(cleanWifi))
+        ) {
             return Result.Failure(Result.Reason.INVALID_INPUT)
         }
 
@@ -76,9 +81,30 @@ class ContactRepository(
                         name = cleanName,
                         phoneNumber = cleanPhone,
                         photoPath = photoPath?.trim()?.takeIf { it.isNotEmpty() },
+                        wifiCallUri = cleanWifi,
                     )
                     saveOrThrow(loadOrThrow() + contact)
                     contact
+                }
+            }
+        }
+    }
+
+    suspend fun updateWifiCallUri(id: String, wifiCallUri: String?): Result<Unit> {
+        val cleanWifi = wifiCallUri?.trim()?.takeIf { it.isNotEmpty() }
+        if (cleanWifi != null && !WifiCallAddress.isValid(cleanWifi)) {
+            return Result.Failure(Result.Reason.INVALID_INPUT)
+        }
+        return withContext(ioDispatcher) {
+            mutex.withLock {
+                guard {
+                    val contacts = loadOrThrow()
+                    if (contacts.none { it.id == id }) {
+                        throw ContactDataException(Result.Reason.NOT_FOUND)
+                    }
+                    saveOrThrow(contacts.map {
+                        if (it.id == id) it.copy(wifiCallUri = cleanWifi) else it
+                    })
                 }
             }
         }

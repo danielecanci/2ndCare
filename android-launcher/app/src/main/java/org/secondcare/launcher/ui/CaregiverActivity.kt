@@ -26,9 +26,11 @@ import org.secondcare.launcher.R
 import org.secondcare.launcher.core.Graph
 import org.secondcare.launcher.core.Limits
 import org.secondcare.launcher.core.Result
+import org.secondcare.launcher.core.WifiCallAddress
 import org.secondcare.launcher.data.PinHasher
 import org.secondcare.launcher.data.PhotoSampling
 import org.secondcare.launcher.databinding.ActivityCaregiverBinding
+import org.secondcare.launcher.databinding.DialogWifiCallBinding
 import org.secondcare.launcher.databinding.ItemCaregiverContactBinding
 import org.secondcare.launcher.domain.Contact
 import org.secondcare.launcher.kiosk.HomeGuardService
@@ -206,6 +208,8 @@ class CaregiverActivity : AppCompatActivity() {
             row.phone.text = contact.phoneNumber
             row.remove.contentDescription = getString(R.string.caregiver_remove_description, contact.name)
             row.remove.setOnClickListener { confirmRemove(contact) }
+            row.editWifi.contentDescription = getString(R.string.caregiver_wifi_edit_description, contact.name)
+            row.editWifi.setOnClickListener { editWifiCallUri(contact) }
             row.initial.text = contact.initial
 
             val position = emergencyIds.indexOf(contact.id)
@@ -285,8 +289,13 @@ class CaregiverActivity : AppCompatActivity() {
     private fun saveContact() {
         val name = binding.nameInput.text?.toString().orEmpty().trim()
         val phone = binding.phoneInput.text?.toString().orEmpty().trim()
+        val wifiUri = binding.wifiCallInput.text?.toString().orEmpty().trim()
         if (name.isEmpty() || phone.isEmpty()) {
             showManageError(R.string.caregiver_required_fields)
+            return
+        }
+        if (wifiUri.isNotEmpty() && !WifiCallAddress.isValid(wifiUri)) {
+            showManageError(R.string.caregiver_wifi_invalid)
             return
         }
         if (repository.contacts.value.size >= Limits.MAX_CONTACTS) {
@@ -298,7 +307,7 @@ class CaregiverActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val photoName = pendingPhotoUri?.let { uri -> storePhoto(uri) }
 
-            val added = repository.add(name = name, phoneNumber = phone, photoPath = photoName)
+            val added = repository.add(name = name, phoneNumber = phone, photoPath = photoName, wifiCallUri = wifiUri)
             if (added is Result.Failure) {
                 // Nessun file orfano se il contatto non è stato salvato.
                 photoName?.let(Graph.contactPhotoStore::delete)
@@ -309,6 +318,40 @@ class CaregiverActivity : AppCompatActivity() {
             }
             setSaveBusy(false)
         }
+    }
+
+    private fun editWifiCallUri(contact: Contact) {
+        val form = DialogWifiCallBinding.inflate(layoutInflater)
+        form.wifiCallInput.setText(contact.wifiCallUri.orEmpty())
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.caregiver_wifi_edit_title, contact.name))
+            .setView(form.root)
+            .setNegativeButton(R.string.caregiver_cancel, null)
+            .setPositiveButton(R.string.caregiver_wifi_save, null)
+            .create()
+        dialog.setOnShowListener {
+            val save = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+            save.setOnClickListener {
+                val uri = form.wifiCallInput.text?.toString().orEmpty().trim()
+                if (uri.isNotEmpty() && !WifiCallAddress.isValid(uri)) {
+                    form.wifiCallError.setText(R.string.caregiver_wifi_invalid)
+                    form.wifiCallError.isVisible = true
+                } else {
+                    save.isEnabled = false
+                    lifecycleScope.launch {
+                        when (repository.updateWifiCallUri(contact.id, uri)) {
+                            is Result.Success -> dialog.dismiss()
+                            is Result.Failure -> {
+                                form.wifiCallError.setText(R.string.caregiver_save_failed)
+                                form.wifiCallError.isVisible = true
+                                save.isEnabled = true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        dialog.show()
     }
 
     private suspend fun storePhoto(uri: Uri): String? {
@@ -330,6 +373,7 @@ class CaregiverActivity : AppCompatActivity() {
         pendingPhotoUri = null
         binding.nameInput.text?.clear()
         binding.phoneInput.text?.clear()
+        binding.wifiCallInput.text?.clear()
         binding.photoPreview.isVisible = false
         binding.photoPreview.setImageBitmap(null)
         binding.choosePhoto.setText(R.string.caregiver_choose_photo)

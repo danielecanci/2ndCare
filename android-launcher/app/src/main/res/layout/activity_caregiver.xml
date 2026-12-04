@@ -173,6 +173,14 @@
                         android:inputType="phone"
                         android:maxLength="32" />
 
+                    <EditText
+                        android:id="@+id/wifi_call_input"
+                        style="@style/Widget.SecondCare.Input"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:hint="@string/caregiver_wifi_hint"
+                        android:inputType="textUri"
+                        android:maxLength="255" />
+
                     <androidx.appcompat.widget.AppCompatButton
                         android:id="@+id/choose_photo"
                         style="@style/Widget.SecondCare.SmallButton"

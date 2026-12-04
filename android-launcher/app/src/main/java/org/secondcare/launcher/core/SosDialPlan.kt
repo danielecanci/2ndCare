@@ -6,14 +6,9 @@ import org.secondcare.launcher.domain.Contact
  * Cosa fare quando bisogna comporre un numero: il countdown SOS è arrivato a zero oppure
  * l'anziano ha toccato un contatto della home.
  *
- * L'ordine è deliberato:
- * 1. [Call] se il dispositivo può chiamare davvero (telefono + SIM + permesso): è l'unico
- *    caso in cui l'anziano non deve fare altro che aspettare;
- * 2. [Dial] se il dispositivo ha un modulo telefonico e un'app che gestisce `tel:`: apre
- *    il numero, ma l'ultimo tocco resta a chi ha il telefono in mano. Un tablet Wi-Fi non
- *    deve aprire Skype solo perché si registra su `tel:`;
- * 3. [ShowNumber] se manca il modulo telefonico o il dialer: nome e numero restano
- *    visibili in grande, così una persona accanto può comporre.
+ * A ready SIM takes precedence over Wi-Fi. Without one, a configured SIP address can
+ * be handed to the supported client only when a network and the client are available.
+ * Otherwise the phone number remains visible for someone nearby to use.
  */
 sealed interface SosDialPlan {
 
@@ -31,6 +26,12 @@ sealed interface SosDialPlan {
         override val phoneNumber: String,
     ) : SosDialPlan
 
+    data class WifiCall(
+        override val contactName: String,
+        override val phoneNumber: String,
+        val uri: String,
+    ) : SosDialPlan
+
     data class ShowNumber(
         override val contactName: String,
         override val phoneNumber: String,
@@ -46,9 +47,12 @@ sealed interface SosDialPlan {
             val number = contact.phoneNumber.trim()
             if (number.isEmpty()) return null
             val name = contact.name.trim()
+            val wifiUri = contact.wifiCallUri?.trim()
             return when {
                 capabilities.canCallDirectly -> Call(name, number)
-                capabilities.canOpenDialer -> Dial(name, number)
+                capabilities.hasSim && capabilities.canOpenDialer -> Dial(name, number)
+                !capabilities.hasSim && wifiUri != null && WifiCallAddress.isValid(wifiUri) &&
+                    capabilities.hasNetwork && capabilities.hasWifiCallApp -> WifiCall(name, number, wifiUri)
                 else -> ShowNumber(name, number)
             }
         }

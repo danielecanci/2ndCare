@@ -48,6 +48,19 @@ class HomeGuardPolicyTest {
     }
 
     @Test
+    fun `does not bring home over the SIP client during a call`() {
+        assertFalse(
+            HomeGuardPolicy.shouldReturnHome(
+                foregroundPackage = "org.linphone",
+                ownPackage = OWN_PACKAGE,
+                launcherPackages = launchers,
+                pausedUntil = 0L,
+                now = 1_000L,
+            ),
+        )
+    }
+
+    @Test
     fun `ignores missing package names`() {
         assertFalse(
             HomeGuardPolicy.shouldReturnHome(

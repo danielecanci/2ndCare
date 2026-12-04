@@ -16,6 +16,7 @@ data class Contact(
     val name: String,
     val phoneNumber: String,
     val photoPath: String? = null,
+    val wifiCallUri: String? = null,
 ) {
     /**
      * Iniziale mostrata al posto della foto quando manca o non è decodificabile

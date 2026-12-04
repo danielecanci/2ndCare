@@ -25,9 +25,28 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
   da solo: è il ritardo standard di Android 5.1 per il rilancio dopo il tasto Home, non
   un'attesa di 2ndCare. Anche la pausa del caregiver scade correttamente e il tablet rientra
   nel kiosk da solo.
+- Build **release** (R8 full mode + `shrinkResources`) firmata con la chiave di debug e
+  installata sul Fire 7 reale: APK **998 963 byte**, avvio a freddo **473–925 ms** e PSS
+  **20,2 MB** con rubrica vuota. Tutti i budget di `AGENTS.md` §6 sono rispettati.
+- **Chiamate e videochiamate Wi-Fi** verificate sul Fire 7 reale (PR #14) con **Linphone
+  4.3.1** installato a parte: avvio diretto da un contatto e dalla scadenza dell'SOS, audio
+  e video bidirezionali stabili su 1 GB di RAM, Home Guard che non interrompe la
+  conversazione e ritorno pulito a 2ndCare a fine chiamata, con il kiosk ancora attivo.
+  Per evitare l'errore **SIP 488** servono trasporto, cifratura media e codec allineati tra
+  i due client; per l'altoparlante debole del tablet il guadagno di riproduzione di Linphone
+  va a **+10/+15 dB**. Dettagli in `docs/adr/005-chiamate-wifi-senza-sim.md`.
 
 ### Added
 
+- Chiamate Wi-Fi senza SIM tramite **Linphone 4.3.1**: indirizzo SIP opzionale per contatto,
+  compatibile con il JSON esistente, modificabile dalla schermata caregiver. Il piano di
+  chiamata preferisce la SIM e usa il client solo con rete connessa, indirizzo valido e
+  versione `4310` installata; altrimenti mostra nome e numero.
+- `core/CallAudio.kt`: prima di ogni chiamata 2ndCare porta al massimo
+  `STREAM_VOICE_CALL`, `STREAM_MUSIC` e `STREAM_RING`. Permesso normale
+  `MODIFY_AUDIO_SETTINGS`, nessun prompt e nessun accesso a dati.
+- `docs/adr/005-chiamate-wifi-senza-sim.md`: scelta del client esterno, limiti di sicurezza,
+  configurazione verificata e checklist per un nuovo dispositivo.
 - Rubrica contatti: griglia a 2 colonne (max 5 contatti + SOS), foto ridotte a 512 px con
   fallback sull'iniziale, nome a 24 sp, TalkBack "Chiama &lt;nome&gt;" (o "Mostra il numero
   di &lt;nome&gt;" su tablet senza telefono), chiamata con `ACTION_DIAL` solo se il
@@ -44,7 +63,7 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 - Permesso `CALL_PHONE` richiesto dalla schermata caregiver; se manca, l'SOS apre il dialer
   (solo con modulo telefonico) o mostra il numero.
 - Test unitari JVM su modello, codec, repository, PIN, campionamento foto, 5 tap, sequenza
-  SOS, piano di chiamata e Home Guard (82 test).
+  SOS, piano di chiamata, indirizzo SIP e Home Guard (90 test).
 - Modalità kiosk di base: `HomeActivity` è il launcher dedicato (`singleTask`), il tasto
   Indietro non chiude la home, la tendina di sistema viene chiusa al ritorno del focus
   (best effort su API 21–30) e il caregiver ha un'uscita temporanea protetta dal PIN.

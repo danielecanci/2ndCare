@@ -19,8 +19,15 @@ class ContactsCodecTest {
 
     @Test
     fun `encode and decode keep every field`() {
-        val decoded = ContactsCodec.decode(ContactsCodec.encode(listOf(maria, giuseppe)))
-        assertEquals(listOf(maria, giuseppe), decoded)
+        val contacts = listOf(maria.copy(wifiCallUri = "sip:maria@example.org"), giuseppe)
+        val decoded = ContactsCodec.decode(ContactsCodec.encode(contacts))
+        assertEquals(contacts, decoded)
+    }
+
+    @Test
+    fun `legacy contact without wifi field remains readable`() {
+        val raw = """{"version":1,"contacts":[{"id":"a","name":"Maria","phoneNumber":"333"}]}"""
+        assertEquals(Contact(id = "a", name = "Maria", phoneNumber = "333"), ContactsCodec.decode(raw).single())
     }
 
     @Test
