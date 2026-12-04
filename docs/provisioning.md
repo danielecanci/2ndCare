@@ -147,13 +147,84 @@ mai `ACTION_DIAL` e mostra nome e numero in grande, sia per l'SOS sia per i cont
 (vedi ADR-003). Quando provi a mano su Fire 7, non aspettarti il dialer: è il
 comportamento corretto.
 
-## 7. Checklist finale
+## 7. Chiamate Wi-Fi con Linphone 4.3.1
+
+Sul Fire 7 senza modulo telefonico 2ndCare può avviare una chiamata audio/video a un
+contatto che ha un **indirizzo SIP**, usando un client esterno. L'integrazione è
+sperimentale: leggi [`docs/adr/005-chiamate-wifi-senza-sim.md`](adr/005-chiamate-wifi-senza-sim.md)
+prima di usarla con una persona reale.
+
+### 7.1 Installare il client
+
+Serve **Linphone 4.3.1** (`org.linphone`, versionCode `4310`), l'ultima versione compatibile
+con API 22 e senza Google Play Services. Non è sul Play Store del Fire e non si aggiorna da
+sola.
+
+```bash
+adb install linphone-4.3.1.apk
+adb shell dumpsys package org.linphone | findstr versionCode
+```
+
+Verifica provenienza e firma dell'APK prima dell'installazione: è una versione legacy e non
+mantenuta. Non installare build da fonti non identificate e non abilitare OpenH264 se la
+licenza non è stata valutata (vedi ADR-005).
+
+### 7.2 Configurare account, trasporto e codec
+
+Nel client del tablet e in quello del familiare, con lo stesso server SIP:
+
+1. **Transport**: TLS; se il server non lo supporta, TCP o UDP — ma **uguale sui due client**.
+2. **Cifratura media**: Nessuna oppure SRTP, **la stessa su entrambi i lati**.
+3. **Codec audio**: PCMU, PCMA, Opus. **Codec video**: VP8, H264. Disattiva quello che
+   l'altro client non supporta.
+4. Verifica squillo e risposta reali sul dispositivo del familiare, anche con l'app in
+   background.
+
+Una discordanza tra trasporto, cifratura o codec produce l'errore **SIP 488 ("Parametri
+multimediali incompatibili")**: la chiamata parte ma non si stabilisce. Non è un problema di
+2ndCare.
+
+### 7.3 Audio per l'anziano ipoacusico
+
+L'altoparlante interno del Fire 7 è debole in VoIP. In **Linphone → Impostazioni → Audio**
+porta **Guadagno riproduzione (Playback gain)** a **+10 dB** e, solo se serve, a **+15 dB**;
+durante la chiamata alza il volume con i tasti fisici fino al massimo. 2ndCare porta già al
+massimo i flussi `STREAM_VOICE_CALL`, `STREAM_MUSIC` e `STREAM_RING` prima di ogni chiamata,
+ma il guadagno di Linphone è la regolazione che conta davvero. Tieni il tablet in modalità
+suoneria normale, non silenziosa.
+
+### 7.4 Configurare il contatto in 2ndCare
+
+1. Apri la schermata caregiver (5 tap nell'angolo + PIN).
+2. In **Aggiungi un contatto** compila nome, numero di telefono e, se vuoi, **Indirizzo
+   Wi-Fi** nel formato `sip:nome@dominio` (porta opzionale, nessuna password).
+3. Per un contatto esistente usa **Modifica Wi-Fi** nella sua riga.
+4. Senza indirizzo SIP, o senza client/rete, 2ndCare mostra nome e numero in grande: il
+   fallback resta sempre disponibile.
+
+2ndCare non chiede permessi di microfono o fotocamera: li chiede Linphone al primo uso.
+L'SOS resta una chiamata a un familiare, **non** un servizio di emergenza garantito.
+
+### 7.5 Verifica sul dispositivo
+
+- Tocco su un contatto → Linphone parte direttamente, senza Skype.
+- SOS fino alla scadenza del countdown → stessa chiamata.
+- Durante la conversazione Home Guard **non** deve riportare 2ndCare davanti.
+- A fine chiamata il tablet torna su 2ndCare e il kiosk resta attivo.
+- Prova anche il video bidirezionale se configurato.
+
+## 8. Checklist finale
 
 - [ ] Wi-Fi configurato e stabile
 - [ ] 2ndCare impostato come launcher predefinito
 - [ ] Home Guard attivo in Accessibilità: Home resta dentro 2ndCare (§5.1)
 - [ ] Esenzione batteria attiva
 - [ ] Luminosità fissa e blocco schermo disattivato
-- [ ] Volume al massimo (il feedback sonoro è parte dell'accessibilità)
+- [ ] Volume al massimo e modalità suoneria normale (il feedback sonoro è parte
+      dell'accessibilità)
 - [ ] Contatti di emergenza inseriti dal caregiver
+- [ ] Linphone 4.3.1 installato e configurato, se si usano le chiamate Wi-Fi (§7)
+- [ ] Trasporto, cifratura media e codec allineati con il client del familiare (§7.2)
+- [ ] Guadagno di riproduzione di Linphone a +10/+15 dB per l'anziano ipoacusico (§7.3)
+- [ ] Prova di chiamata reale da contatto e da SOS, con ritorno a 2ndCare (§7.5)
 - [ ] Prova di riavvio: l'app deve tornare su da sola entro pochi secondi
