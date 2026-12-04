@@ -22,7 +22,7 @@ deve essere presentato come un servizio di emergenza garantito.
 
 ## Decisione sperimentale
 
-Prototipo con **Linphone 4.3.1**, package `org.linphone`, versionCode `4310`,
+Integrazione con **Linphone 4.3.1**, package `org.linphone`, versionCode `4310`,
 APK F-Droid archiviato, da installare separatamente e configurare prima dell'uso.
 Il [build upstream](https://github.com/BelledonneCommunications/linphone-android/blob/4.3.1/app/build.gradle)
 dichiara minSdk 21 e disabilita Firebase se non è presente `google-services.json`;

@@ -118,7 +118,7 @@ da 1 GB di RAM, gira ovunque.
 
 **Verificato su hardware reale:** installazione, avvio, rotazione, font al 200%, VoiceView
 e riavvio su **Amazon Fire 7 7ª gen con Fire OS 5** — nessun crash, avvio a freddo 1623 ms
-in build debug e **473–925 ms in build release** (R8 full mode, APK da 0,95 MB, PSS 20 MB
+in build debug e **473–925 ms in build release** (R8 full mode, APK da circa 1 MB, PSS 20 MB
 con rubrica vuota). Il dispositivo di riferimento è supportato davvero, non solo sulla carta.
 Griglia contatti, foto, PIN caregiver e persistenza dopo il riavvio sono stati verificati sul
 Fire 7 reale (PR #10). Anche l'SOS è stato verificato sullo stesso dispositivo (PR #11):

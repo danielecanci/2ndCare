@@ -156,7 +156,7 @@ prima di usarla con una persona reale.
 
 ### 7.1 Installare il client
 
-Serve **Linphone 4.3.1** (`org.linphone`, versionCode `4310`), l'ultima versione compatibile
+Serve **Linphone 4.3.1** (`org.linphone`, versionCode `4310`), una versione compatibile
 con API 22 e senza Google Play Services. Non è sul Play Store del Fire e non si aggiorna da
 sola.
 
