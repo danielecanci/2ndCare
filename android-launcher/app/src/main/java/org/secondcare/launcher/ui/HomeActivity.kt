@@ -32,6 +32,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.secondcare.launcher.R
+import org.secondcare.launcher.core.CallAudio
 import org.secondcare.launcher.core.DeviceCapabilities
 import org.secondcare.launcher.core.Graph
 import org.secondcare.launcher.core.Limits
@@ -451,11 +452,26 @@ class HomeActivity : AppCompatActivity() {
         )
     }
 
+    /**
+     * Prima di ogni chiamata i flussi audio vanno al massimo: l'altoparlante del Fire 7
+     * è debole e il client SIP non alza il volume da solo. Se il sistema rifiuta la
+     * modifica la chiamata parte lo stesso: il guadagno di Linphone resta la regolazione
+     * principale.
+     */
     private fun launchPlan(plan: SosDialPlan) {
         when (plan) {
-            is SosDialPlan.Call -> startPhoneIntent(Intent.ACTION_CALL, plan)
-            is SosDialPlan.Dial -> startPhoneIntent(Intent.ACTION_DIAL, plan)
+            is SosDialPlan.Call -> {
+                CallAudio.raiseForCall(this)
+                startPhoneIntent(Intent.ACTION_CALL, plan)
+            }
+
+            is SosDialPlan.Dial -> {
+                CallAudio.raiseForCall(this)
+                startPhoneIntent(Intent.ACTION_DIAL, plan)
+            }
+
             is SosDialPlan.WifiCall -> startWifiCall(plan)
+
             is SosDialPlan.ShowNumber -> showNumber(plan)
         }
     }
@@ -470,6 +486,7 @@ class HomeActivity : AppCompatActivity() {
             showNumber(fallback)
             return
         }
+        CallAudio.raiseForCall(this)
         try {
             startActivity(wifiCallIntent(plan.uri))
         } catch (e: ActivityNotFoundException) {

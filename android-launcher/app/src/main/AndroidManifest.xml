@@ -23,6 +23,13 @@
     -->
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
 
+    <!--
+      Permesso normale (nessun prompt, nessun dato): prima di consegnare una chiamata al
+      dialer o al client SIP l'app porta al massimo i flussi audio. Serve perché
+      l'altoparlante del Fire 7 è debole e l'anziano può essere ipoacusico.
+    -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
     <!-- Il tablet può non avere un modulo telefonico: l'app deve restare installabile. -->
     <uses-feature
         android:name="android.hardware.telephony"
