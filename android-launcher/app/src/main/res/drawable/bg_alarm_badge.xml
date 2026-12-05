@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Badge dell'allarme: bianco pieno su sfondo scuro, testo nero ad alto contrasto. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/background" />
+    <corners android:radius="@dimen/corner_radius" />
+    <stroke
+        android:width="3dp"
+        android:color="@color/text_primary" />
+</shape>

@@ -105,4 +105,65 @@
     <string name="caregiver_exit_message">The tablet will return to the system launcher or Settings. The pause ends when you come back to 2ndCare or after 5 minutes.</string>
     <string name="caregiver_exit_confirm">Leave</string>
     <string name="caregiver_exit_failed">I can\'t open the system launcher. Use the Home button.</string>
+
+    <!-- Medication reminders -->
+    <string name="caregiver_medication_title">Medication Reminders</string>
+    <string name="caregiver_medication_explain">Alerts that ring at the chosen time on the chosen days. To stop them, the person must press DONE.</string>
+    <string name="caregiver_medication_add_title">Add a reminder</string>
+    <string name="caregiver_medication_title_hint">Medicine name and dose</string>
+    <string name="caregiver_medication_days_label">Days of the week</string>
+    <string name="caregiver_medication_high_volume">Loud volume for hearing loss</string>
+    <string name="caregiver_medication_add">Add reminder</string>
+    <string name="caregiver_medication_update">Save changes</string>
+    <string name="caregiver_medication_cancel_edit">Cancel changes</string>
+    <string name="caregiver_medication_empty">No reminders yet. Add one below.</string>
+    <string name="caregiver_medication_required_title">Enter the medicine name.</string>
+    <string name="caregiver_medication_required_days">Choose at least one day.</string>
+    <string name="caregiver_medication_saved">Reminder saved</string>
+    <string name="caregiver_medication_updated">Reminder updated</string>
+    <string name="caregiver_medication_deleted">Reminder deleted</string>
+
+    <!-- Shared reminder labels -->
+    <string name="reminder_every_day">Every day</string>
+    <string name="reminder_days_at_time">%1$s at %2$s</string>
+    <string name="reminder_enabled">On</string>
+    <string name="reminder_test_alarm">Test alarm</string>
+    <string name="reminder_edit">Edit</string>
+    <string name="reminder_delete">Delete</string>
+    <string name="reminder_delete_title">Delete this reminder?</string>
+    <string name="reminder_delete_question">Delete “%1$s”?</string>
+
+    <!-- Appointments and visits -->
+    <string name="caregiver_appointment_title">Appointments and Visits</string>
+    <string name="caregiver_appointment_explain">Visits and appointments with a date and time. The advance notice makes the alarm ring before the visit.</string>
+    <string name="caregiver_appointment_add_title">Add an appointment</string>
+    <string name="caregiver_appointment_title_hint">Visit, doctor or place</string>
+    <string name="caregiver_appointment_advance_label">Advance notice</string>
+    <string name="caregiver_appointment_advance_0">On time</string>
+    <string name="caregiver_appointment_advance_30">30 min before</string>
+    <string name="caregiver_appointment_advance_60">1 hour before</string>
+    <string name="caregiver_appointment_advance_120">2 hours before</string>
+    <string name="caregiver_appointment_advance_unknown">%1$d minutes before</string>
+    <string name="caregiver_appointment_high_volume">Loud volume for hearing loss</string>
+    <string name="caregiver_appointment_add">Add appointment</string>
+    <string name="caregiver_appointment_update">Save changes</string>
+    <string name="caregiver_appointment_cancel_edit">Cancel changes</string>
+    <string name="caregiver_appointment_empty">No appointments yet. Add one below.</string>
+    <string name="caregiver_appointment_required_title">Enter the visit, doctor or place.</string>
+    <string name="caregiver_appointment_past">The chosen date is already in the past. Choose a future date.</string>
+    <string name="caregiver_appointment_saved">Appointment saved</string>
+    <string name="caregiver_appointment_updated">Appointment updated</string>
+    <string name="caregiver_appointment_deleted">Appointment deleted</string>
+    <string name="caregiver_appointment_completed">Completed</string>
+    <string name="caregiver_appointment_detail">%1$s at %2$s</string>
+
+    <!-- Alarm screen -->
+    <string name="alarm_medication_header">MEDICATION REMINDER</string>
+    <string name="alarm_appointment_header">APPOINTMENT AND VISIT</string>
+    <string name="alarm_medication_message">It is time for your medicine</string>
+    <string name="alarm_appointment_message">Remember the appointment</string>
+    <string name="alarm_appointment_detail">Visit: %1$s at %2$s</string>
+    <string name="alarm_done">DONE</string>
+    <string name="alarm_medication_speech">It is time for your medicine: %1$s</string>
+    <string name="alarm_appointment_speech">Remember the appointment: %1$s, %2$s at %3$s</string>
 </resources>

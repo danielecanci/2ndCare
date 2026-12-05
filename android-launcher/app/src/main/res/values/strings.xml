@@ -105,4 +105,65 @@
     <string name="caregiver_exit_message">Il tablet tornerà al launcher di sistema o alle Impostazioni. La pausa finisce quando rientri in 2ndCare o dopo 5 minuti.</string>
     <string name="caregiver_exit_confirm">Esci</string>
     <string name="caregiver_exit_failed">Non riesco ad aprire il launcher di sistema. Usa il tasto Home.</string>
+
+    <!-- Promemoria medicine -->
+    <string name="caregiver_medication_title">Promemoria Medicine</string>
+    <string name="caregiver_medication_explain">Avvisi che suonano all\'ora scelta, nei giorni scelti. Per fermarli l\'anziano deve premere HO FATTO.</string>
+    <string name="caregiver_medication_add_title">Aggiungi un promemoria</string>
+    <string name="caregiver_medication_title_hint">Nome del farmaco e dosaggio</string>
+    <string name="caregiver_medication_days_label">Giorni della settimana</string>
+    <string name="caregiver_medication_high_volume">Volume alto per ipoacusia</string>
+    <string name="caregiver_medication_add">Aggiungi promemoria</string>
+    <string name="caregiver_medication_update">Salva modifiche</string>
+    <string name="caregiver_medication_cancel_edit">Annulla modifica</string>
+    <string name="caregiver_medication_empty">Nessun promemoria. Aggiungine uno qui sotto.</string>
+    <string name="caregiver_medication_required_title">Inserisci il nome del farmaco.</string>
+    <string name="caregiver_medication_required_days">Scegli almeno un giorno.</string>
+    <string name="caregiver_medication_saved">Promemoria salvato</string>
+    <string name="caregiver_medication_updated">Promemoria aggiornato</string>
+    <string name="caregiver_medication_deleted">Promemoria eliminato</string>
+
+    <!-- Testi comuni dei promemoria -->
+    <string name="reminder_every_day">Ogni giorno</string>
+    <string name="reminder_days_at_time">%1$s alle %2$s</string>
+    <string name="reminder_enabled">Attivo</string>
+    <string name="reminder_test_alarm">Prova allarme</string>
+    <string name="reminder_edit">Modifica</string>
+    <string name="reminder_delete">Elimina</string>
+    <string name="reminder_delete_title">Eliminare il promemoria?</string>
+    <string name="reminder_delete_question">Eliminare «%1$s»?</string>
+
+    <!-- Appuntamenti e visite -->
+    <string name="caregiver_appointment_title">Appuntamenti e Visite</string>
+    <string name="caregiver_appointment_explain">Visite e appuntamenti con data e ora. Il preavviso fa suonare l\'allarme prima dell\'orario.</string>
+    <string name="caregiver_appointment_add_title">Aggiungi un appuntamento</string>
+    <string name="caregiver_appointment_title_hint">Visita, medico o luogo</string>
+    <string name="caregiver_appointment_advance_label">Preavviso</string>
+    <string name="caregiver_appointment_advance_0">All\'orario</string>
+    <string name="caregiver_appointment_advance_30">30 min prima</string>
+    <string name="caregiver_appointment_advance_60">1 ora prima</string>
+    <string name="caregiver_appointment_advance_120">2 ore prima</string>
+    <string name="caregiver_appointment_advance_unknown">%1$d minuti prima</string>
+    <string name="caregiver_appointment_high_volume">Volume alto per ipoacusia</string>
+    <string name="caregiver_appointment_add">Aggiungi appuntamento</string>
+    <string name="caregiver_appointment_update">Salva modifiche</string>
+    <string name="caregiver_appointment_cancel_edit">Annulla modifica</string>
+    <string name="caregiver_appointment_empty">Nessun appuntamento. Aggiungine uno qui sotto.</string>
+    <string name="caregiver_appointment_required_title">Inserisci la visita, il medico o il luogo.</string>
+    <string name="caregiver_appointment_past">La data scelta è già passata. Scegli una data futura.</string>
+    <string name="caregiver_appointment_saved">Appuntamento salvato</string>
+    <string name="caregiver_appointment_updated">Appuntamento aggiornato</string>
+    <string name="caregiver_appointment_deleted">Appuntamento eliminato</string>
+    <string name="caregiver_appointment_completed">Completato</string>
+    <string name="caregiver_appointment_detail">%1$s alle %2$s</string>
+
+    <!-- Schermata allarme -->
+    <string name="alarm_medication_header">PROMEMORIA MEDICINA</string>
+    <string name="alarm_appointment_header">APPUNTAMENTO E VISITA</string>
+    <string name="alarm_medication_message">È l\'ora della medicina</string>
+    <string name="alarm_appointment_message">Ricorda l\'appuntamento</string>
+    <string name="alarm_appointment_detail">Visita: %1$s alle %2$s</string>
+    <string name="alarm_done">HO FATTO</string>
+    <string name="alarm_medication_speech">È l\'ora della medicina: %1$s</string>
+    <string name="alarm_appointment_speech">Ricorda l\'appuntamento: %1$s, %2$s alle %3$s</string>
 </resources>

@@ -268,6 +268,365 @@
                     android:text="@string/caregiver_hearing_boost_explain"
                     android:textColor="@color/text_primary"
                     android:textSize="@dimen/text_label" />
+
+                <!-- ============ PROMEMORIA MEDICINE ============ -->
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:background="@color/text_primary" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/caregiver_medication_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/caregiver_medication_explain"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_label" />
+
+                <LinearLayout
+                    android:id="@+id/medication_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/medication_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/caregiver_medication_empty"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_label" />
+
+                <LinearLayout
+                    android:id="@+id/medication_form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/caregiver_medication_add_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/medication_title_input"
+                        style="@style/Widget.SecondCare.Input"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:hint="@string/caregiver_medication_title_hint"
+                        android:inputType="textCapSentences"
+                        android:maxLength="80" />
+
+                    <TimePicker
+                        android:id="@+id/medication_time_picker"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:timePickerMode="spinner" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:text="@string/caregiver_medication_days_label"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/medication_day_1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+
+                        <CheckBox
+                            android:id="@+id/medication_day_2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+
+                        <CheckBox
+                            android:id="@+id/medication_day_3"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+
+                        <CheckBox
+                            android:id="@+id/medication_day_4"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/medication_day_5"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+
+                        <CheckBox
+                            android:id="@+id/medication_day_6"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+
+                        <CheckBox
+                            android:id="@+id/medication_day_7"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/medication_high_volume"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:minHeight="@dimen/touch_target_small"
+                        android:text="@string/caregiver_medication_high_volume"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_label" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/medication_save"
+                        style="@style/Widget.SecondCare.SmallButton"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:text="@string/caregiver_medication_add" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/medication_cancel_edit"
+                        style="@style/Widget.SecondCare.SmallButton"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="@string/caregiver_medication_cancel_edit"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/medication_form_error"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:textColor="@color/error"
+                        android:textSize="@dimen/text_label"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- ============ APPUNTAMENTI E VISITE ============ -->
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:background="@color/text_primary" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/caregiver_appointment_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/caregiver_appointment_explain"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_label" />
+
+                <LinearLayout
+                    android:id="@+id/appointment_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/appointment_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/caregiver_appointment_empty"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_label" />
+
+                <LinearLayout
+                    android:id="@+id/appointment_form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/caregiver_appointment_add_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/appointment_title_input"
+                        style="@style/Widget.SecondCare.Input"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:hint="@string/caregiver_appointment_title_hint"
+                        android:inputType="textCapSentences"
+                        android:maxLength="80" />
+
+                    <DatePicker
+                        android:id="@+id/appointment_date_picker"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:calendarViewShown="false"
+                        android:datePickerMode="spinner"
+                        android:spinnersShown="true" />
+
+                    <TimePicker
+                        android:id="@+id/appointment_time_picker"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:timePickerMode="spinner" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:text="@string/caregiver_appointment_advance_label"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/appointment_advance_group"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/appointment_advance_0"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:text="@string/caregiver_appointment_advance_0"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+
+                        <RadioButton
+                            android:id="@+id/appointment_advance_30"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:text="@string/caregiver_appointment_advance_30"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+
+                        <RadioButton
+                            android:id="@+id/appointment_advance_60"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:text="@string/caregiver_appointment_advance_60"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+
+                        <RadioButton
+                            android:id="@+id/appointment_advance_120"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/touch_target_small"
+                            android:text="@string/caregiver_appointment_advance_120"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_label" />
+                    </RadioGroup>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/appointment_high_volume"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:minHeight="@dimen/touch_target_small"
+                        android:text="@string/caregiver_appointment_high_volume"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_label" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/appointment_save"
+                        style="@style/Widget.SecondCare.SmallButton"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:text="@string/caregiver_appointment_add" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/appointment_cancel_edit"
+                        style="@style/Widget.SecondCare.SmallButton"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="@string/caregiver_appointment_cancel_edit"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/appointment_form_error"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:textColor="@color/error"
+                        android:textSize="@dimen/text_label"
+                        android:visibility="gone" />
+                </LinearLayout>
             </LinearLayout>
         </ScrollView>
 

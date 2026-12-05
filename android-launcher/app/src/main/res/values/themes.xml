@@ -11,4 +11,12 @@
         <item name="android:statusBarColor">@color/brand</item>
     </style>
 
+    <style name="Theme.SecondCare.Alarm" parent="Theme.SecondCare">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowBackground">@color/alarm_medication</item>
+    </style>
+
 </resources>

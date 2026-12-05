@@ -39,6 +39,20 @@
         android:required="true" />
 
     <!--
+      Riprogrammazione delle sveglie dopo un riavvio o un aggiornamento dell'APK.
+      Senza questo permesso ogni promemoria sparirebbe al primo boot.
+    -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+      Da Android 12 le sveglie esatte richiedono un'autorizzazione speciale. Su Fire OS 5
+      il permesso non esiste e non viene chiesto; su API 31+ `ReminderScheduler` verifica
+      `canScheduleExactAlarms()` e ripiega su una sveglia inesatta, senza mai perdere il
+      promemoria. Il permesso è dichiarato solo per quel caso.
+    -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <!--
       Da Android 11 la visibilità dei pacchetti è filtrata: senza questa query
       `resolveActivity` non vede il dialer e l'SOS sceglierebbe il fallback sbagliato.
     -->
@@ -126,6 +140,39 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/home_guard_service" />
         </service>
+
+        <!--
+          Allarme a tutto schermo: escluso dalla lista recenti e protetto dal kiosk.
+          Non è esportato: lo apre solo il receiver interno.
+        -->
+        <activity
+            android:name=".ui.ReminderAlarmActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SecondCare.Alarm" />
+
+        <!-- Sveglia esatta: apre la schermata di allarme e riprogramma le medicine. -->
+        <receiver
+            android:name=".service.ReminderAlarmReceiver"
+            android:exported="false" />
+
+        <!--
+          Riavvio, cambio ora/fuso e `adb install -r`: tutte le sveglie vanno ricalcolate,
+          perché AlarmManager non le conserva e non aggiorna il fuso da solo.
+        -->
+        <receiver
+            android:name=".service.ReminderBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>
