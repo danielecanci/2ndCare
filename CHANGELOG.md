@@ -38,6 +38,22 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 
 ### Added
 
+- **Promemoria Medicine**: avvisi ricorrenti a un'ora fissa nei giorni scelti, con elenco
+  nel pannello caregiver, interruttore attivo/spento, modifica ed eliminazione con conferma.
+- **Appuntamenti e Visite**: avvisi una tantum con data, ora e preavviso (all'orario,
+  30 minuti, 1 ora o 2 ore prima), ordinati cronologicamente e con conferma che li chiude
+  definitivamente.
+- **Schermata di allarme a tutto schermo** sopra il blocco: badge e colore distinti per
+  medicina e appuntamento, testo grande ad alto contrasto, un solo pulsante "HO FATTO",
+  voce TTS e, se richiesto, tono sul canale sveglia al 100% per l'ipoacusia. Senza conferma
+  l'allarme tace dopo 2 minuti e si ripete dopo 5, al massimo 3 volte.
+- **Persistenza separata e atomica** in `medications.json` e `appointments.json`, con
+  schema versionato e rifiuto dei file corrotti. Le sveglie vengono ricalcolate dopo
+  riavvio, cambio ora, cambio fuso e aggiornamento dell'APK.
+- **Kiosk**: `ReminderAlarmActivity` è esplicitamente esclusa da Home Guard, così la home
+  non può coprire un allarme attivo.
+- `docs/adr/007-promemoria-medicine-e-appuntamenti.md`: scelte su `AlarmManager`, snooze,
+  persistenza e comportamento sopra il keyguard.
 - **Ritorno automatico a 2ndCare a fine chiamata Linphone**: `HomeGuardService` riconosce
   `org.linphone.call.*` e, quando il client passa al dialer (o a un'altra schermata non di
   chiamata), riapre la home dopo un debounce di 300 ms cancellabile. La pausa caregiver

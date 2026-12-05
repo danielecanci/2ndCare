@@ -30,4 +30,11 @@
 
     <!-- Pulsante ANNULLA premuto: grigio chiaro, testo scuro sempre sopra 12:1. -->
     <color name="sos_cancel_pressed">#E0E0E0</color>
+
+    <!--
+      Sfondi dell'allarme: bianco su questi colori supera 7:1.
+      Il tipo è scritto nel badge, quindi il colore non è l'unico segnale.
+    -->
+    <color name="alarm_medication">#0D47A1</color>
+    <color name="alarm_appointment">#1B5E20</color>
 </resources>

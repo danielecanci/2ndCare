@@ -5,8 +5,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.secondcare.launcher.data.AppPreferences
+import org.secondcare.launcher.data.AppointmentRepository
 import org.secondcare.launcher.data.ContactPhotoStore
 import org.secondcare.launcher.data.ContactRepository
+import org.secondcare.launcher.data.MedicationRepository
+import org.secondcare.launcher.service.ReminderScheduler
 import java.io.File
 
 /**
@@ -50,10 +53,27 @@ object Graph {
         AppPreferences(context)
     }
 
+    /**
+     * Promemoria medicina. File dedicato `medications.json`, separato dagli appuntamenti:
+     * un formato corrotto non deve rendere muti entrambi i tipi di allarme.
+     */
+    val medicationRepository: MedicationRepository by lazy {
+        MedicationRepository(File(context.filesDir, REMINDERS_DIRECTORY))
+    }
+
+    val appointmentRepository: AppointmentRepository by lazy {
+        AppointmentRepository(File(context.filesDir, REMINDERS_DIRECTORY))
+    }
+
+    val reminderScheduler: ReminderScheduler by lazy {
+        ReminderScheduler(context)
+    }
+
     fun init(context: Context) {
         appContext = context.applicationContext
     }
 
     private const val CONTACTS_DIRECTORY = "contacts"
     private const val PHOTOS_DIRECTORY = "contact_photos"
+    private const val REMINDERS_DIRECTORY = "reminders"
 }

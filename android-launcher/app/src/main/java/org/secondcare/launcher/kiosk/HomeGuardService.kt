@@ -37,6 +37,7 @@ class HomeGuardService : AccessibilityService() {
     private var lastLaunchAt = 0L
     private var lastForegroundPackage: String? = null
     private var pauseCheckScheduled = false
+    private var exemptActivityInForeground = false
 
     private val postCallNavigator = PostCallNavigator()
     private val hearingBoost = HearingBoostController()
@@ -97,10 +98,17 @@ class HomeGuardService : AccessibilityService() {
         lastForegroundPackage = foreground
 
         if (foreground == packageName) {
+            // L'allarme è una schermata di 2ndCare ma il kiosk non deve coprirla.
+            // Un evento senza className non deve cancellare un'esenzione già stabilita.
+            if (className != null) {
+                exemptActivityInForeground = KioskExemptions.isExempt(className)
+            }
             cancelPauseCheck()
             resetCallTracking()
             return
         }
+
+        exemptActivityInForeground = false
 
         if (foreground == LinphoneScreens.PACKAGE) {
             onLinphoneWindow(className, now)
@@ -215,6 +223,9 @@ class HomeGuardService : AccessibilityService() {
     private val preferences get() = Graph.preferences
 
     private fun launchHome() {
+        // Whitelist esplicita: un allarme attivo non va mai coperto dalla home.
+        if (exemptActivityInForeground) return
+
         val elapsed = SystemClock.elapsedRealtime()
         if (lastLaunchAt != 0L && elapsed - lastLaunchAt < LAUNCH_DEBOUNCE_MILLIS) return
         lastLaunchAt = elapsed
