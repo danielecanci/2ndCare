@@ -93,6 +93,12 @@
     <string name="caregiver_home_guard_open">Open Accessibility</string>
     <string name="caregiver_home_guard_settings_failed">I can\'t open Settings. Open it from the tablet menu.</string>
 
+    <!-- Caregiver screen: hearing boost for the ringtone -->
+    <string name="caregiver_hearing_boost_title">Hearing boost for the ringtone</string>
+    <string name="caregiver_hearing_boost_explain">Plays a loud high-pitched signal at maximum speaker volume when a call arrives</string>
+    <string name="caregiver_hearing_boost_on">Hearing boost on</string>
+    <string name="caregiver_hearing_boost_off">Hearing boost off</string>
+
     <!-- Caregiver screen: temporary kiosk exit -->
     <string name="caregiver_exit_kiosk">Temporarily leave 2ndCare</string>
     <string name="caregiver_exit_title">Leave 2ndCare?</string>

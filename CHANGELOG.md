@@ -38,6 +38,16 @@ Il progetto è in **alpha**: l'API e il formato dei dati possono cambiare senza 
 
 ### Added
 
+- **Ritorno automatico a 2ndCare a fine chiamata Linphone**: `HomeGuardService` riconosce
+  `org.linphone.call.*` e, quando il client passa al dialer (o a un'altra schermata non di
+  chiamata), riapre la home dopo un debounce di 300 ms cancellabile. La pausa caregiver
+  continua a impedire qualsiasi rientro forzato.
+- **Rinforzo suoneria per ipoacusia**: flag nella schermata caregiver, spento di default e
+  salvato subito. Con il flag attivo, una chiamata in arrivo su Linphone avvia un segnale
+  acuto sul canale sveglia al massimo volume, ripetuto ogni 1,5 s e fermato subito su
+  risposta, fine chiamata, rientro in 2ndCare o dopo un timeout di sicurezza di 45 s.
+- `docs/adr/006-ritorno-chiamata-e-rinforzo-suoneria.md`: comportamento, alternative
+  scartate e limiti dell'osservazione delle Activity di Linphone 4.3.1.
 - Chiamate Wi-Fi senza SIM tramite **Linphone 4.3.1**: indirizzo SIP opzionale per contatto,
   compatibile con il JSON esistente, modificabile dalla schermata caregiver. Il piano di
   chiamata preferisce la SIM e usa il client solo con rete connessa, indirizzo valido e
