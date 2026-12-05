@@ -72,6 +72,7 @@ class CaregiverActivity : AppCompatActivity() {
         binding.callPermissionButton.setOnClickListener { requestCallPermission() }
         updateCallPermission()
         updateHomeGuardStatus()
+        setupHearingBoost()
 
         if (preferences.pinCredential == null) {
             showPinCreation()
@@ -439,6 +440,24 @@ class CaregiverActivity : AppCompatActivity() {
         }
     }
 
+    // --- Rinforzo suoneria ----------------------------------------------------
+
+    /**
+     * Il flag è offline-first e si salva subito: il caregiver non deve premere "Salva"
+     * e il servizio legge lo stesso valore da [Graph.preferences] al prossimo evento.
+     */
+    private fun setupHearingBoost() {
+        binding.hearingBoostSwitch.isChecked = preferences.hearingBoostEnabled
+        binding.hearingBoostSwitch.setOnCheckedChangeListener { _, checked ->
+            preferences.hearingBoostEnabled = checked
+            Toast.makeText(
+                this,
+                if (checked) R.string.caregiver_hearing_boost_on else R.string.caregiver_hearing_boost_off,
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
+    }
+
     // --- Home Guard e uscita temporanea --------------------------------------
 
     private fun updateHomeGuardStatus() {
@@ -507,7 +526,6 @@ class CaregiverActivity : AppCompatActivity() {
             Intent(Settings.ACTION_SETTINGS),
         )
         for (target in targets) {
-            if (target == null) continue
             try {
                 startActivity(target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 finish()

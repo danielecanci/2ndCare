@@ -17,10 +17,19 @@ import android.media.AudioManager
 object CallAudio {
 
     /** `true` solo se tutti i flussi sono stati portati al massimo. */
-    fun raiseForCall(context: Context): Boolean {
+    fun raiseForCall(context: Context): Boolean = raiseStreams(context, CALL_STREAMS)
+
+    /**
+     * Porta al massimo anche [AudioManager.STREAM_ALARM], il canale su cui viaggia il
+     * rinforzo suoneria. Su Fire OS 5 è spesso l'unico flusso che l'anziano sente davvero:
+     * la suoneria di sistema può mancare, la sveglia no.
+     */
+    fun raiseForHearingBoost(context: Context): Boolean = raiseStreams(context, HEARING_BOOST_STREAMS)
+
+    private fun raiseStreams(context: Context, streams: IntArray): Boolean {
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return false
         var allRaised = true
-        for (stream in STREAMS) {
+        for (stream in streams) {
             if (!raise(audio, stream)) allRaised = false
         }
         return allRaised
@@ -43,9 +52,16 @@ object CallAudio {
         false
     }
 
-    private val STREAMS = intArrayOf(
+    private val CALL_STREAMS = intArrayOf(
         AudioManager.STREAM_VOICE_CALL,
         AudioManager.STREAM_MUSIC,
         AudioManager.STREAM_RING,
+    )
+
+    private val HEARING_BOOST_STREAMS = intArrayOf(
+        AudioManager.STREAM_ALARM,
+        AudioManager.STREAM_MUSIC,
+        AudioManager.STREAM_RING,
+        AudioManager.STREAM_VOICE_CALL,
     )
 }

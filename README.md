@@ -111,6 +111,11 @@ da 1 GB di RAM, gira ovunque.
   opzionale per contatto, avvio diretto da contatto e da SOS, con fallback a nome e numero
   quando client, rete o indirizzo non sono disponibili (integrazione sperimentale, vedi
   [`docs/adr/005-chiamate-wifi-senza-sim.md`](docs/adr/005-chiamate-wifi-senza-sim.md));
+- il **ritorno automatico a 2ndCare** quando una chiamata Linphone termina e il client
+  resta sul dialer, più il **rinforzo suoneria per ipoacusia** attivabile dal caregiver:
+  segnale acuto sul canale sveglia, fermato su risposta o fine chiamata e comunque dopo
+  45 secondi (vedi
+  [`docs/adr/006-ritorno-chiamata-e-rinforzo-suoneria.md`](docs/adr/006-ritorno-chiamata-e-rinforzo-suoneria.md));
 - la documentazione di provisioning per il Fire 7 7ª gen, incluse le impostazioni audio,
   trasporto e codec del client SIP.
 

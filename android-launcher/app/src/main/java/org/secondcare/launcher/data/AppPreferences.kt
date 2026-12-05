@@ -10,10 +10,26 @@ import android.content.SharedPreferences
  * Le chiavi crescono con le funzioni: qui aggiungiamo solo ciò che serve davvero, il resto
  * arriva con gli step che lo usano.
  */
-class AppPreferences(context: Context) {
+class AppPreferences(context: Context) : HearingBoostPreference.Storage {
 
     private val preferences: SharedPreferences =
         context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE)
+
+    /** Rinforzo suoneria: spento di default, si attiva dal caregiver con un tocco. */
+    private val hearingBoost = HearingBoostPreference(this)
+
+    var hearingBoostEnabled: Boolean
+        get() = hearingBoost.enabled
+        set(value) {
+            hearingBoost.enabled = value
+        }
+
+    override fun readBoolean(key: String, defaultValue: Boolean): Boolean =
+        preferences.getBoolean(key, defaultValue)
+
+    override fun writeBoolean(key: String, value: Boolean) {
+        preferences.edit().putBoolean(key, value).apply()
+    }
 
     /** `null` finché il caregiver non ha creato un PIN. */
     var pinCredential: PinCredential?

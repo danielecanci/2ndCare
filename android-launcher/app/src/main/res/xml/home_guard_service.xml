@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Configurazione minima: solo il cambio di finestra, nessun contenuto letto.
+  Configurazione minima: cambio di finestra e notifiche, nessun contenuto letto.
   `canRetrieveWindowContent=false` è deliberato: il servizio deve vedere soltanto
-  quale app è in primo piano, non cosa mostra.
+  quale app è in primo piano, non cosa mostra. Le notifiche servono a riconoscere
+  una chiamata Linphone in arrivo quando lo schermo è bloccato.
 -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeNotificationStateChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:accessibilityFlags="flagDefault"
     android:canRetrieveWindowContent="false"

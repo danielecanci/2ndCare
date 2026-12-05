@@ -93,6 +93,12 @@
     <string name="caregiver_home_guard_open">Apri Accessibilità</string>
     <string name="caregiver_home_guard_settings_failed">Non riesco ad aprire le Impostazioni. Aprilo dal menu del tablet.</string>
 
+    <!-- Schermata caregiver: rinforzo suoneria per ipoacusia -->
+    <string name="caregiver_hearing_boost_title">Rinforzo suoneria per ipoacusia</string>
+    <string name="caregiver_hearing_boost_explain">Emette un segnale acuto al massimo volume sull\'altoparlante all\'arrivo di una chiamata</string>
+    <string name="caregiver_hearing_boost_on">Rinforzo suoneria attivo</string>
+    <string name="caregiver_hearing_boost_off">Rinforzo suoneria disattivato</string>
+
     <!-- Schermata caregiver: uscita temporanea dal kiosk -->
     <string name="caregiver_exit_kiosk">Esci temporaneamente da 2ndCare</string>
     <string name="caregiver_exit_title">Uscire da 2ndCare?</string>

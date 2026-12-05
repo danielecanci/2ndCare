@@ -210,8 +210,36 @@ L'SOS resta una chiamata a un familiare, **non** un servizio di emergenza garant
 - Tocco su un contatto → Linphone parte direttamente, senza Skype.
 - SOS fino alla scadenza del countdown → stessa chiamata.
 - Durante la conversazione Home Guard **non** deve riportare 2ndCare davanti.
-- A fine chiamata il tablet torna su 2ndCare e il kiosk resta attivo.
+- A fine chiamata — anche se chiude l'interlocutore remoto — il tablet torna su 2ndCare
+  entro circa un secondo e il kiosk resta attivo.
 - Prova anche il video bidirezionale se configurato.
+
+### 7.6 Chiamate in arrivo e rinforzo suoneria
+
+2ndCare **non** risponde alle chiamate: squillo e risposta restano di Linphone. Con Home
+Guard attivo, 2ndCare osserva le Activity del client e, quando la chiamata finisce, riporta
+la home davanti. La pausa caregiver di 5 minuti sospende questo ritorno.
+
+Nella schermata caregiver, sotto **Blocco del tasto Home**, c'è l'interruttore **Rinforzo
+suoneria per ipoacusia** (spento di default). Quando è attivo, all'arrivo di una chiamata
+Linphone 2ndCare:
+
+1. porta al massimo i flussi `STREAM_ALARM`, `STREAM_MUSIC`, `STREAM_RING` e
+   `STREAM_VOICE_CALL`;
+2. ripete un tono acuto sul canale sveglia ogni 1,5 secondi;
+3. ferma il tono appena la chiamata viene risposta, rifiutata o termina, e comunque dopo
+   45 secondi.
+
+Verifica sul Fire 7:
+
+- Chiama il tablet da un altro client con lo schermo acceso e con lo schermo bloccato.
+- Il segnale acuto deve partire in entrambi i casi e fermarsi subito quando rispondi.
+- Rifiuta una chiamata e verifica che il tono si fermi e che 2ndCare torni davanti.
+- Lascia squillare senza rispondere: dopo 45 secondi il tono deve fermarsi da solo.
+- Con il flag spento non deve esserci alcun segnale aggiuntivo.
+
+Il tono può essere attenuato da **Non disturbare** o da una policy del dispositivo: non è
+un sostituto della suoneria di Linphone né di un servizio di emergenza.
 
 ## 8. Checklist finale
 
@@ -227,4 +255,6 @@ L'SOS resta una chiamata a un familiare, **non** un servizio di emergenza garant
 - [ ] Trasporto, cifratura media e codec allineati con il client del familiare (§7.2)
 - [ ] Guadagno di riproduzione di Linphone a +10/+15 dB per l'anziano ipoacusico (§7.3)
 - [ ] Prova di chiamata reale da contatto e da SOS, con ritorno a 2ndCare (§7.5)
+- [ ] Prova di chiamata in arrivo con e senza **Rinforzo suoneria per ipoacusia**, e
+      verifica che il tono si fermi su risposta, rifiuto e timeout (§7.6)
 - [ ] Prova di riavvio: l'app deve tornare su da sola entro pochi secondi

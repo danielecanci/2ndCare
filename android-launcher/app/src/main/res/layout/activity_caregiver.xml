@@ -243,6 +243,31 @@
                     style="@style/Widget.SecondCare.SmallButton"
                     android:layout_marginTop="@dimen/space_s"
                     android:text="@string/caregiver_home_guard_open" />
+
+                <!--
+                  Il titolo è il testo dello switch: TalkBack annuncia insieme etichetta
+                  e stato. La descrizione resta separata e leggibile a font 200%.
+                -->
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/hearing_boost_switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:minHeight="@dimen/touch_target_small"
+                    android:paddingTop="@dimen/space_s"
+                    android:paddingBottom="@dimen/space_s"
+                    android:text="@string/caregiver_hearing_boost_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/caregiver_hearing_boost_explain"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_label" />
             </LinearLayout>
         </ScrollView>
 

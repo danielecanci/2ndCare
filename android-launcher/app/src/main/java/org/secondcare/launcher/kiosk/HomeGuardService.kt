@@ -15,11 +15,17 @@ import org.secondcare.launcher.core.Graph
 import org.secondcare.launcher.ui.HomeActivity
 
 /**
- * Riporta 2ndCare in primo piano quando compare un launcher di sistema.
+ * Riporta 2ndCare in primo piano quando compare un launcher di sistema e gestisce il
+ * ritorno a fine chiamata Linphone.
  *
  * Su Fire OS 5 il launcher Amazon è protetto: `pm disable-user` e `pm hide` falliscono
  * anche da ADB, e `pm set-home-activity` non esiste su API 22. L'unico modo senza root è
  * un servizio di accessibilità che osserva solo il package in primo piano.
+ *
+ * Dalla PR #14 il servizio segue anche `org.linphone`: a fine chiamata il client resta
+ * bloccato su `DialerActivity`, quindi 2ndCare lo riporta davanti dopo un breve debounce.
+ * Con il flag "Rinforzo suoneria per ipoacusia" attivo, lo stesso flusso avvia un segnale
+ * acuto sul canale sveglia e lo ferma appena la chiamata viene risposta o termina.
  *
  * Privacy: `canRetrieveWindowContent` è `false` nel file `res/xml/home_guard_service.xml`.
  * Il servizio non legge testo, non registra schermate e non fa rete.
@@ -31,6 +37,10 @@ class HomeGuardService : AccessibilityService() {
     private var lastLaunchAt = 0L
     private var lastForegroundPackage: String? = null
     private var pauseCheckScheduled = false
+
+    private val postCallNavigator = PostCallNavigator()
+    private val hearingBoost = HearingBoostController()
+    private val alarmPlayer by lazy { IncomingCallAlarmPlayer(this) }
 
     private val launcherPackages: Set<String> by lazy {
         val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
@@ -51,13 +61,49 @@ class HomeGuardService : AccessibilityService() {
         if (shouldReturnHome(foreground)) launchHome()
     }
 
+    /** Ritorno a 2ndCare dopo la fine di una chiamata Linphone. */
+    private val returnAfterCall = Runnable {
+        val now = System.currentTimeMillis()
+        if (isCaregiverPaused(now)) {
+            postCallNavigator.reset()
+            return@Runnable
+        }
+        if (postCallNavigator.onTimer(now)) launchHome()
+    }
+
+    /** Rete di sicurezza: nessun segnale acuto può durare più del timeout. */
+    private val hearingBoostTimeout = Runnable {
+        if (hearingBoost.onTimeout(System.currentTimeMillis()) == HearingBoostAction.STOP) {
+            stopAlarm()
+        }
+    }
+
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
-        val foreground = event.packageName?.toString() ?: return
+        val current = event ?: return
+        val foreground = current.packageName?.toString() ?: return
+        when (current.eventType) {
+            AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ->
+                onWindowStateChanged(foreground, current.className?.toString())
+
+            AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED ->
+                onNotification(foreground)
+
+            else -> Unit
+        }
+    }
+
+    private fun onWindowStateChanged(foreground: String, className: String?) {
+        val now = System.currentTimeMillis()
         lastForegroundPackage = foreground
 
         if (foreground == packageName) {
             cancelPauseCheck()
+            resetCallTracking()
+            return
+        }
+
+        if (foreground == LinphoneScreens.PACKAGE) {
+            onLinphoneWindow(className, now)
             return
         }
 
@@ -68,12 +114,90 @@ class HomeGuardService : AccessibilityService() {
         }
     }
 
+    /**
+     * Linphone può notificare una chiamata in arrivo prima di mostrare la finestra,
+     * soprattutto a schermo bloccato. Il flag del caregiver decide se avviare il segnale;
+     * una notifica della chiamata già in corso viene ignorata dal controller.
+     */
+    private fun onNotification(foreground: String) {
+        if (foreground != LinphoneScreens.PACKAGE) return
+        applyHearingBoost(hearingBoost.onNotification(preferences.hearingBoostEnabled, System.currentTimeMillis()))
+    }
+
+    private fun onLinphoneWindow(className: String?, now: Long) {
+        applyHearingBoost(hearingBoost.onWindowState(preferences.hearingBoostEnabled, className, now))
+
+        val paused = isCaregiverPaused(now)
+        when (val decision = postCallNavigator.onWindowState(className, paused, now)) {
+            is PostCallDecision.InCall -> cancelReturnAfterCall()
+
+            is PostCallDecision.ReturnHomeAfter -> {
+                handler.removeCallbacks(returnAfterCall)
+                handler.postDelayed(returnAfterCall, decision.delayMillis)
+            }
+
+            PostCallDecision.None -> {
+                // Durante la pausa caregiver nessun ritorno deve restare in coda.
+                if (paused) cancelReturnAfterCall()
+            }
+        }
+    }
+
+    private fun applyHearingBoost(action: HearingBoostAction) {
+        when (action) {
+            HearingBoostAction.START -> startAlarm()
+            HearingBoostAction.STOP -> stopAlarm()
+            HearingBoostAction.NONE -> Unit
+        }
+    }
+
+    private fun startAlarm() {
+        if (!alarmPlayer.start()) {
+            // Audio non disponibile: non lasciare lo stato "in squillo" acceso per 45 s.
+            hearingBoost.reset()
+            return
+        }
+        handler.removeCallbacks(hearingBoostTimeout)
+        handler.postDelayed(hearingBoostTimeout, HearingBoostController.DEFAULT_SAFETY_TIMEOUT_MILLIS)
+    }
+
+    private fun stopAlarm() {
+        handler.removeCallbacks(hearingBoostTimeout)
+        alarmPlayer.stop()
+    }
+
+    private fun resetCallTracking() {
+        postCallNavigator.reset()
+        hearingBoost.reset()
+        cancelReturnAfterCall()
+        stopAlarm()
+    }
+
+    private fun cancelReturnAfterCall() {
+        handler.removeCallbacks(returnAfterCall)
+    }
+
     override fun onInterrupt() {
         // Il servizio non ha operazioni in corso: reagisce solo agli eventi di finestra.
     }
 
+    override fun onUnbind(intent: Intent?): Boolean {
+        // Disattivazione da Accessibilità: nessun tono deve sopravvivere al servizio.
+        postCallNavigator.reset()
+        hearingBoost.reset()
+        cancelReturnAfterCall()
+        handler.removeCallbacks(hearingBoostTimeout)
+        stopAlarm()
+        return super.onUnbind(intent)
+    }
+
     override fun onDestroy() {
         cancelPauseCheck()
+        cancelReturnAfterCall()
+        handler.removeCallbacks(hearingBoostTimeout)
+        postCallNavigator.reset()
+        hearingBoost.reset()
+        alarmPlayer.stop()
         super.onDestroy()
     }
 
@@ -82,9 +206,13 @@ class HomeGuardService : AccessibilityService() {
             foregroundPackage = foreground,
             ownPackage = packageName,
             launcherPackages = launcherPackages,
-            pausedUntil = Graph.preferences.kioskPausedUntil,
+            pausedUntil = preferences.kioskPausedUntil,
             now = System.currentTimeMillis(),
         )
+
+    private fun isCaregiverPaused(now: Long): Boolean = preferences.kioskPausedUntil > now
+
+    private val preferences get() = Graph.preferences
 
     private fun launchHome() {
         val elapsed = SystemClock.elapsedRealtime()
@@ -105,7 +233,7 @@ class HomeGuardService : AccessibilityService() {
 
     private fun schedulePauseCheck(foreground: String) {
         if (pauseCheckScheduled || foreground !in launcherPackages) return
-        val pausedUntil = Graph.preferences.kioskPausedUntil
+        val pausedUntil = preferences.kioskPausedUntil
         val remaining = pausedUntil - System.currentTimeMillis()
         if (remaining <= 0L) return
         pauseCheckScheduled = true
